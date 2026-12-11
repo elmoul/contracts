@@ -16,6 +16,18 @@ Fixes/clarifications bump patch.
 
 ---
 
+## v0.72.0 - 2026-12-11
+
+**Digest kind `site-content` on the deployment receipt** (tag `v0.72.0`). Java, TypeScript and Python versions at 0.72.0. Fulfils demand `conventions-20261211-contracts-deployment-receipt-site-content-digest`. Additive: one new enum value, nothing existing changed.
+
+- **Added** `site-content` to `digestKind` in `schemas/delivery/delivery.deployment-receipt.json`: a sha256 over a static site's served files. The launcher's app-environment tool has written it since 2026-10-21.
+- A receipt carrying it is refused by every older copy of the schema, so a consumer must re-pin before it can read a static site's environment.
+- Not changed: `observed` still requires `appIdentity`. The static-site receipts the launcher stores omit it, so they stay invalid until the launcher writes it.
+- TypeScript (incl. dist) and Python (`DigestKind.site_content`) bindings. No Java binding exists for the delivery schemas.
+- Tests: static-site review receipt cases in `tests/validate_delivery.py`.
+
+---
+
 ## v0.71.0 - 2026-10-29
 
 **Optional `design` on the registry app summary** (tag `v0.71.0`). Java, TypeScript and Python versions at 0.71.0. Fulfils demand `factory-20261029-contracts-registry-app-design`. Additive: one new optional property on `registry.entry` `app`, nothing existing changed.

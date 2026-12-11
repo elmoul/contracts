@@ -529,7 +529,9 @@ one, and only by re-observing, so its result is `unknown` or `failed`, never `pa
   (see §Binding caveat).
 - `imageDigests` has one entry per component (plantpal: `backend`, `frontend`), and
   `digestKind` says what the digests are. plantpal's are `local-image-id`: the local
-  engine's image id, meaningful only on the deploying host and never pushed.
+  engine's image id, meaningful only on the deploying host and never pushed. A
+  static site has no image: its digests are `site-content` (v0.72.0), a sha256 over
+  the served site's files.
 - `observed` is the running app's `app/deployment-identity`, copied as reported,
   mismatches included. `null` means the endpoint could not be read at all.
 - `environment.name` is `const: dev` (D113). `environment.url` is the URL actually

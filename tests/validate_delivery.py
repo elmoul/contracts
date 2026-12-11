@@ -708,6 +708,45 @@ GOOD_RECEIPT_REVIEW_NO_DOCS = {**GOOD_RECEIPT_REVIEW, "environment": {"name": "r
 GOOD_RECEIPT_REVIEW_BRANCH_ONLY = {**GOOD_RECEIPT_REVIEW, "review": {"pullRequest": None, "pullRequestUrl": None}}
 GOOD_RECEIPT_DEV_EXPLICIT_MERGED = {**GOOD_RECEIPT_PASSED, "revisionRole": "merged"}
 
+# v0.72.0: a static site's review environment. Modelled on the receipt the launcher stored
+# for note-taker on 2026-12-11. It has no image, so the digest is over the served files.
+SITE_REV = "9389e1ce48cef8beded3e5c6054042a56d9cf993"
+SITE_ID = "rev-not-9389e1ce48ce-14fcfa"
+GOOD_RECEIPT_REVIEW_STATIC_SITE = {
+    "deploymentId": SITE_ID,
+    "kind": "deploy",
+    "repository": "note-taker",
+    "branch": "feature/NOTE-19-show-the-number-of-notes-above-the-notes",
+    "mergedRevision": SITE_REV,
+    "imageDigests": {"site": "sha256:70fe56e292608c56af3bb506f0007c7991b12c37f20dcbe5429ce83bf23f7aaa"},
+    "digestKind": "site-content",
+    "result": "passed",
+    "exitCode": 0,
+    "startedAt": "2026-12-11T02:23:56.178Z",
+    "finishedAt": "2026-12-11T02:23:56.309Z",
+    "observedAt": "2026-12-11T02:23:56.309Z",
+    "environment": {"name": "review", "url": "http://review.note-taker.platform.localhost/", "apiDocsUrl": None},
+    "observed": {"appIdentity": "note-taker", "revision": SITE_REV, "deploymentId": SITE_ID, "environment": "review"},
+    "checks": [
+        {"name": "identity:revision", "criterionId": None, "outcome": "passed", "exitCode": None},
+        {"name": "serves:index", "criterionId": None, "outcome": "passed", "exitCode": None},
+        {"name": "route:named", "criterionId": None, "outcome": "passed", "exitCode": None},
+    ],
+    "correlation": {"deliveryId": None, "operationKey": None},
+    "rollback": None,
+    "rollbackOf": None,
+    "restores": None,
+    "nativeRef": f"note-taker:deployments/{SITE_ID}",
+    "revisionRole": "task",
+    "review": {"pullRequest": 12, "pullRequestUrl": "https://github.com/elmoul/note-taker/pull/12"},
+}
+# As actually stored: `observed` omits `appIdentity`. Still refused (the launcher's to fix).
+BAD_RECEIPT_STATIC_SITE_NO_APP_IDENTITY = {
+    **GOOD_RECEIPT_REVIEW_STATIC_SITE,
+    "observed": {k: v for k, v in GOOD_RECEIPT_REVIEW_STATIC_SITE["observed"].items() if k != "appIdentity"},
+}
+BAD_RECEIPT_UNKNOWN_DIGEST_KIND = {**GOOD_RECEIPT_REVIEW_STATIC_SITE, "digestKind": "file-hash"}
+
 BAD_RECEIPT_REVIEW_MERGED_ROLE = {**GOOD_RECEIPT_REVIEW, "revisionRole": "merged"}
 BAD_RECEIPT_REVIEW_NO_ROLE = {k: v for k, v in GOOD_RECEIPT_REVIEW.items() if k != "revisionRole"}
 BAD_RECEIPT_REVIEW_NO_REFERENCE = {k: v for k, v in GOOD_RECEIPT_REVIEW.items() if k != "review"}
@@ -948,6 +987,9 @@ CASES = [
     ("delivery.deployment-receipt.json", GOOD_RECEIPT_REVIEW_MISMATCH, True),
     ("delivery.deployment-receipt.json", GOOD_RECEIPT_REVIEW_UNREPORTED, True),
     ("delivery.deployment-receipt.json", GOOD_RECEIPT_REVIEW_NO_DOCS, True),
+    ("delivery.deployment-receipt.json", GOOD_RECEIPT_REVIEW_STATIC_SITE, True),
+    ("delivery.deployment-receipt.json", BAD_RECEIPT_STATIC_SITE_NO_APP_IDENTITY, False),
+    ("delivery.deployment-receipt.json", BAD_RECEIPT_UNKNOWN_DIGEST_KIND, False),
     ("delivery.deployment-receipt.json", GOOD_RECEIPT_REVIEW_BRANCH_ONLY, True),
     ("delivery.deployment-receipt.json", GOOD_RECEIPT_DEV_EXPLICIT_MERGED, True),
     ("delivery.deployment-receipt.json", BAD_RECEIPT_REVIEW_MERGED_ROLE, False),

@@ -36,9 +36,9 @@ export type DeliveryDeploymentReceipt = {
   review?: DeliveryReviewReference;
   imageDigests: DeliveryImageDigests;
   /**
-   * What the digests are. `local-image-id`: the local container engine's image id (sha256 of the image config). It identifies the image only on the deploying host and was never pushed. `registry-manifest`: a pushed manifest digest. A rollback verifies digests of this same kind.
+   * What the digests are. `local-image-id`: the local container engine's image id (sha256 of the image config). It identifies the image only on the deploying host and was never pushed. `registry-manifest`: a pushed manifest digest. `site-content` (v0.72.0): a sha256 over the served site's files, for a static site, which has no image. It identifies the content on the deploying host. A rollback verifies digests of this same kind.
    */
-  digestKind: "local-image-id" | "registry-manifest";
+  digestKind: "local-image-id" | "registry-manifest" | "site-content";
   /**
    * Same meanings as `delivery.producer-result.outcome`. `passed` only when the stack came up (exit 0) and every gating check passed. Any gating `unknown` makes the result `unknown`, never `passed`.
    */

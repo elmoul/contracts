@@ -46,6 +46,7 @@ class Review(BaseModel):
 class DigestKind(StrEnum):
     local_image_id = 'local-image-id'
     registry_manifest = 'registry-manifest'
+    site_content = 'site-content'
 
 
 class Result(StrEnum):
@@ -168,7 +169,7 @@ class DeliveryDeploymentReceipt(BaseModel):
     imageDigests: ImageDigests
     digestKind: DigestKind = Field(
         ...,
-        description="What the digests are. `local-image-id`: the local container engine's image id (sha256 of the image config). It identifies the image only on the deploying host and was never pushed. `registry-manifest`: a pushed manifest digest. A rollback verifies digests of this same kind.",
+        description="What the digests are. `local-image-id`: the local container engine's image id (sha256 of the image config). It identifies the image only on the deploying host and was never pushed. `registry-manifest`: a pushed manifest digest. `site-content` (v0.72.0): a sha256 over the served site's files, for a static site, which has no image. It identifies the content on the deploying host. A rollback verifies digests of this same kind.",
     )
     result: Result = Field(
         ...,
