@@ -1,42 +1,34 @@
 [
   {
-    "id": "fact-mismatch-b4a6b6b2",
+    "id": "fact-mismatch-a9f9d287",
     "kind": "fact-mismatch",
-    "summary": "spec decisions ['D002', 'D007', 'D009', 'D010', 'D014', 'D015', 'D022', 'D023', 'D029', 'D031', 'D042', 'D043', 'D054', 'D115', 'D140', 'D143', 'D144', 'D145', 'D146'] differ from HEXAGON.md's ['D002', 'D007', 'D009', 'D010', 'D015', 'D022', 'D029']",
+    "summary": "spec decisions ['D002', 'D007', 'D009', 'D010', 'D014', 'D015', 'D022', 'D023', 'D029', 'D031', 'D042', 'D043', 'D054', 'D115', 'D140', 'D143', 'D144', 'D145', 'D146', 'D157'] differ from HEXAGON.md's ['D002', 'D007', 'D009', 'D010', 'D015', 'D022', 'D029']",
     "file": "HEXAGON.md",
     "line": null,
     "contractSection": "front matter"
   },
   {
-    "id": "code-vs-contract-6f90fa1e",
+    "id": "code-vs-contract-15dd9c7a",
     "kind": "code-vs-contract",
-    "summary": "HEXAGON.md lists the responsibility 'Generate and publish language bindings (Maven artifact, npm package, pip package)'. The contract (§3, D031) says there is no registry and no publish step.",
-    "file": "HEXAGON.md",
+    "summary": "§10 lists the app-studio schema family (`app.mission`, `app.task-plan`) as retired, but its generated bindings are still tracked in the repo: `gen/python/platform_contracts/app_studio/app_mission.py`, `app_task_plan.py`, `gen/ts/app-mission.ts`, `gen/ts/app-task-plan.ts` and the Java events `AppMissionEvent` and `AppMissionPayload`. §8 says removal comes with the next minor release.",
+    "file": "gen/python/platform_contracts/app_studio/app_mission.py",
     "line": null,
-    "contractSection": "3. Boundaries"
+    "contractSection": "10. Retired"
   },
   {
-    "id": "code-vs-contract-3efaaf6f",
+    "id": "code-vs-contract-1b610f34",
     "kind": "code-vs-contract",
-    "summary": "HEXAGON.md says 'Version each contract independently (semver)'. The contract (§2) says there is one repo-wide semver per tag, not per contract.",
+    "summary": "HEXAGON.md says each contract is versioned independently, publishes bindings as Maven, npm and pip packages, and carries a 'No theme references (D002)' boundary. §2 and §3 say there is one repo-wide semver per tag and no publish step. CHANGELOG.md's header also says the repo is not versioned per contract.",
     "file": "HEXAGON.md",
     "line": null,
     "contractSection": "2. Responsibilities"
   },
   {
-    "id": "code-vs-contract-3c1cb20d",
+    "id": "code-vs-contract-bbbc7b54",
     "kind": "code-vs-contract",
-    "summary": "The CHANGELOG.md header says version files are bumped only for the languages whose output changed. It also says per-contract versioning was only an original intent. The contract (§2) says all three binding version files move at every tag.",
-    "file": "CHANGELOG.md",
-    "line": 3,
-    "contractSection": "2. Responsibilities"
-  },
-  {
-    "id": "code-vs-contract-8130bc1d",
-    "kind": "code-vs-contract",
-    "summary": "HEXAGON.md points open questions to spec-contracts.md §8. In the contract, §8 is 'Planned, not built' and open questions are in §9.",
+    "summary": "HEXAGON.md still says the `state.projection.guest` stub was removed in v0.68.0. §10 records its retirement as 2026-10-28 under D146. The release that dropped it cannot be checked from the sources shown.",
     "file": "HEXAGON.md",
     "line": null,
-    "contractSection": "9. Open owner questions"
+    "contractSection": "10. Retired"
   }
 ]
