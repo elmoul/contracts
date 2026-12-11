@@ -2,17 +2,17 @@
 demandId: conventions-20261211-contracts-deployment-receipt-site-content-digest
 worker: contracts
 date: 2026-12-11
-status: blocked
-shipped: ["commit 8c71a3f on main (local, not pushed)", "tag v0.72.0 (local, not pushed)", "worktree ../contracts-worktrees/v0.72.0", "schemas/delivery/delivery.deployment-receipt.json: digestKind gains site-content", "TypeScript (incl. dist) and Python bindings; versions 0.72.0; CHANGELOG v0.72.0", "origin demand contracts-20261211-conventions-adopt-site-content-digest (local commit)"]
+status: done
+shipped: ["commit 8c71a3f on main (on origin)", "tag v0.72.0 (on origin)", "worktree ../contracts-worktrees/v0.72.0", "schemas/delivery/delivery.deployment-receipt.json: digestKind gains site-content", "TypeScript (incl. dist) and Python bindings; versions 0.72.0; CHANGELOG v0.72.0", "origin demand contracts-20261211-conventions-adopt-site-content-digest (local commit)"]
 ---
 
 # Fulfilment - `site-content` digest kind on the deployment receipt
 
 Checked first: not shipped (the enum had two values; latest tag v0.71.0).
 
-**Blocked on one thing: the owner's push.** The work is done and committed, but v0.72.0 is not on origin, so no consumer can pin it from GitHub. Run `git push origin main v0.72.0`.
+main and v0.72.0 are on origin: `git ls-remote --tags origin v0.72.0` prints `8c71a3fd7c1243562bb563b0651d0ce44ab59066	refs/tags/v0.72.0`, and `origin/main` contains 8c71a3f.
 
-**NOTE-19 will not pass on this release alone.** Its receipt has a second fault, in the launcher (below).
+**NOTE-19 will not pass on this release alone.** Its receipt has a second fault, in the launcher (below). Launcher commit 38589ca (app-env: a static site's served identity names the app) now writes `appIdentity`, so the remaining step for NOTE-19 is outside contracts.
 
 ## Acceptance criteria
 
