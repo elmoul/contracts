@@ -9,7 +9,7 @@ acceptance-criteria:
   - "Factory's re-pin to v0.72.0 is carried by conventions-20261211-factory-accepts-static-site-review-receipt"
   - "A demand to launcher covers the second fault: tools/app-env/app-env.js writes observed without appIdentity, which delivery.deployment-receipt requires, so every static-site receipt stays invalid at v0.72.0"
 needs-owner: true
-status: open
+status: archived
 ---
 
 # Demand - conventions: adopt the site-content digest kind
