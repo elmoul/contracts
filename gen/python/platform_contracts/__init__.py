@@ -12,7 +12,7 @@ from platform_contracts.app import (
 from platform_contracts.ai_gateway import request, preflight, model_manifest, job, research
 from platform_contracts.state_feed import state_event
 from platform_contracts.ci_runner import build_command, build_result
-from platform_contracts.control_plane import hexagon_descriptor, registry_entry
+from platform_contracts.control_plane import hexagon_commands, hexagon_descriptor, registry_entry
 from platform_contracts.connector import (
     connector_vocabulary,
     connector_invoke_request,
@@ -125,6 +125,7 @@ __all__ = [
     "state_event",
     "build_command",
     "build_result",
+    "hexagon_commands",
     "hexagon_descriptor",
     "registry_entry",
     "connector_vocabulary",

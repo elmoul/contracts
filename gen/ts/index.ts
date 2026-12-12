@@ -27,6 +27,7 @@ export type {
   AppMissionEvent, AppMissionPayload,
 } from "./state-event";
 export type { HexagonDescriptor } from "./hexagon-descriptor";
+export type { HexagonCommands } from "./hexagon-commands";
 export type { RegistryEntry } from "./registry-entry";
 export type { ConnectorVocabulary, Verb } from "./connector-vocabulary";
 export type { ConnectorInvokeRequest } from "./connector-invoke-request";

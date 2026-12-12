@@ -1,0 +1,5 @@
+schema: hexagon.commands/1
+commands:
+  test: [mvn, test]
+  env:
+    TOKEN: x

@@ -1,0 +1,4 @@
+schema: hexagon.commands/1
+commands:
+  test: [python, tests/run_all.py]
+  testTimeoutMs: 1200000

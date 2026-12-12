@@ -16,6 +16,18 @@ Fixes/clarifications bump patch.
 
 ---
 
+## v0.74.0 - 2026-12-12
+
+**`hexagon.commands/1`, the hexagon test declaration** (tag `v0.74.0`, local; the owner pushes). Java, TypeScript and Python versions at 0.74.0. Fulfils demand `conventions-20261212-contracts-hexagon-commands` (Factory roadmap Phase 2, D166). Additive: one new schema; nothing existing changed.
+
+- **Added** `schemas/control-plane/hexagon.commands.json` (`HexagonCommands`): the optional `hexagon.yaml` a hexagon carries at the root of its own repository. Required `schema` (`hexagon.commands/1`); optional `commands.test` (argv array, at least one non-empty string, never a shell string) and `commands.testTimeoutMs` (integer, at least 60000, default 600000). Closed everywhere: no extra keys, no env map, nothing that can hold a secret.
+- **Meaning**, word for word compatible with `app.descriptor` `commands.test` (v0.73.0): runs at the ROOT of a clean export of the hexagon's own repository at the commit under test, with no shell and a scrubbed environment (no secret, no forge credential); exit 0 within the limit is the only pass. No `hexagon.yaml`, or no `commands.test`, declares no test command: the verification job reports `not-declared`, a gap, never a pass. agent-runner reads the file at the commit under test.
+- **`HEXAGON.md` and `hexagon.descriptor` are unchanged**: the front-matter schema stays closed, so no other reader of HEXAGON.md has to re-pin.
+- Bindings: Java (`controlplane.HexagonCommands`, added to the control-plane execution in `gen/java/pom.xml`), TypeScript (`hexagon-commands.ts`, exported from `index.ts`, `dist/` rebuilt), Python (`platform_contracts.control_plane.hexagon_commands`).
+- Tests: `tests/validate_hexagon_commands.py` (added to `run_all.py`) with fixtures in `tests/fixtures/hexagon-commands/`: valid (schema only, empty commands, test, timeout, timeout at the floor) and invalid (shell string, empty argv, empty program, timeout 59999, timeout as string, extra top-level key, extra `commands` key, env map, missing and wrong `schema`).
+
+---
+
 ## v0.73.0 - 2026-12-12
 
 **Shapes of the shared verification job** (tag `v0.73.0`). Java, TypeScript and Python versions at 0.73.0. Fulfils demand `conventions-20261212-contracts-verification-shapes` (Factory roadmap Phase 2, D166 point 4). Additive: five new schemas and one optional descriptor field; nothing existing changed, every descriptor and evidence record valid today stays valid.

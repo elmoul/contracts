@@ -6,7 +6,7 @@
 
     <groupId>io.platform</groupId>
     <artifactId>contracts</artifactId>
-    <version>0.73.0</version>
+    <version>0.74.0</version>
     <packaging>jar</packaging>
 
     <name>platform-contracts</name>
@@ -133,6 +133,7 @@
                         <configuration>
                             <sourcePaths>
                                 <sourcePath>${project.basedir}/../../schemas/control-plane/hexagon.descriptor.json</sourcePath>
+                                <sourcePath>${project.basedir}/../../schemas/control-plane/hexagon.commands.json</sourcePath>
                                 <sourcePath>${project.basedir}/../../schemas/control-plane/registry.entry.json</sourcePath>
                             </sourcePaths>
                             <targetPackage>io.platform.contracts.controlplane</targetPackage>

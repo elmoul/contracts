@@ -1,0 +1,4 @@
+schema: hexagon.commands/1
+commands:
+  test: [mvn, test]
+  testTimeoutMs: "600000"

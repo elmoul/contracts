@@ -11,6 +11,7 @@ export type { BuildCommand } from "./build-command";
 export type { BuildResult } from "./build-result";
 export type { StateEvent, ComponentHealthEvent, ComponentHealthPayload, LoadEvent, LoadPayload, CostTickEvent, CostTickPayload, CiRunEvent, CiRunPayload, CiRunStep, CiRunStepStatus, CiRunStepConclusion, AppStatusEvent, AppStatusPayload, ActivityCountEvent, ActivityCountPayload, JobProgressEvent, JobProgressPayload, AgentRunEvent, AgentRunPayload, DesignMissionEvent, DesignMissionPayload, DesignSystemEvent, DesignSystemPayload, AppMissionEvent, AppMissionPayload, } from "./state-event";
 export type { HexagonDescriptor } from "./hexagon-descriptor";
+export type { HexagonCommands } from "./hexagon-commands";
 export type { RegistryEntry } from "./registry-entry";
 export type { ConnectorVocabulary, Verb } from "./connector-vocabulary";
 export type { ConnectorInvokeRequest } from "./connector-invoke-request";

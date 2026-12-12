@@ -1,3 +1,3 @@
-from . import hexagon_descriptor, registry_entry
+from . import hexagon_commands, hexagon_descriptor, registry_entry
 
-__all__ = ["hexagon_descriptor", "registry_entry"]
+__all__ = ["hexagon_commands", "hexagon_descriptor", "registry_entry"]

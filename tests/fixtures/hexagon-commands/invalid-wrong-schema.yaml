@@ -1,0 +1,3 @@
+schema: hexagon.commands/2
+commands:
+  test: [mvn, test]

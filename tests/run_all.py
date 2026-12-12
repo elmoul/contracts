@@ -39,6 +39,7 @@ VALIDATORS = [
     "validate_questions.py",
     "validate_conventions.py",
     "validate_verification.py",
+    "validate_hexagon_commands.py",
     "check_state_event_sync.py",
 ]
 
