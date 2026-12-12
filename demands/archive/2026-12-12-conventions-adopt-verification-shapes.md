@@ -9,7 +9,7 @@ acceptance-criteria:
   - "The D031 clean install from the GitHub URL of v0.73.0 passes in Python, TypeScript and Java (only the local-tag install was run before the push)"
   - "The consumers named in conventions-20261212-contracts-verification-shapes (agent-runner, launcher, note-taker, then factory and dashboard) re-pin to v0.73.0 and adopt: agent-runner serves verification.request and verification.result, launcher answers checks.read-result, note-taker declares commands.test"
 needs-owner: true
-status: open
+status: archived
 ---
 
 # Demand - conventions: adopt the verification shapes
