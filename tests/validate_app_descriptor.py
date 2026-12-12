@@ -39,9 +39,13 @@ EXPECTED_VALID = {
     "valid-wrapped-third-party-push-fork-null.yaml",
     "valid-in-repo-design-minimal.yaml",
     "valid-wrapped-design-full.yaml",
+    "valid-in-repo-test-timeout.yaml",
+    "valid-in-repo-test-timeout-minimum.yaml",
 }
 EXPECTED_INVALID = {
     "invalid-design-pack-parent.yaml",
+    "invalid-test-timeout-below-minimum.yaml",
+    "invalid-test-timeout-string.yaml",
     "invalid-design-surface-absolute.yaml",
     "invalid-design-version-v-prefix.yaml",
     "invalid-design-system-uppercase.yaml",
@@ -109,6 +113,11 @@ def main():
     on_disk = {p.name for p in FIXTURES.glob("*.yaml")}
     assert on_disk == EXPECTED_VALID | EXPECTED_INVALID, f"fixture set drifted: {on_disk ^ (EXPECTED_VALID | EXPECTED_INVALID)}"
     assert "NOT `app.manifest`" in DESCRIPTOR["description"], "description must say it is distinct from app.manifest"
+    commands_desc = DESCRIPTOR["properties"]["commands"]["description"]
+    for phrase in ("clean export", "workingDirectory", "no secret", "Exit code 0 within the time limit", "600000"):
+        assert phrase in commands_desc, f"commands description must state: {phrase}"
+    timeout = DESCRIPTOR["properties"]["commands"]["properties"]["testTimeoutMs"]
+    assert timeout["minimum"] == 60000 and timeout["default"] == 600000, "testTimeoutMs bounds drifted"
 
     for name in sorted(EXPECTED_VALID):
         expect_valid(DESCRIPTOR, load(name), f"app.descriptor: {name}")

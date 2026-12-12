@@ -38,6 +38,7 @@ VALIDATORS = [
     "validate_brain.py",
     "validate_questions.py",
     "validate_conventions.py",
+    "validate_verification.py",
     "check_state_event_sync.py",
 ]
 

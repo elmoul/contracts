@@ -122,6 +122,15 @@ export type { CommandRequest } from "./command-request";
 export type { CommandResult } from "./command-result";
 export type { CommandError } from "./command-error";
 
+// Shared verification job (demand conventions-20261212-contracts-verification-shapes).
+// verification-result.ts also inlines copies of TestReceipt, VerificationRecord and their parts (cross-file
+// $refs, same duplication as noted above); the canonical exports are the owning modules.
+export type { TestReceipt, TestReceiptResult } from "./verification-test-receipt";
+export type { VerificationRecord, VerificationCriterion, VerificationFinding, VerificationReceiptRef } from "./verification-record";
+export type { VerificationRequest } from "./verification-request";
+export type { VerificationResult, VerificationOutcome } from "./verification-result";
+export type { ChecksReadResult, RequiredCheckState } from "./checks-read-result";
+
 // app.descriptor (app.yaml) — distinct from app.manifest.
 export type { AppDescriptor } from "./app-descriptor";
 export type { PlannerBriefProjectRequest } from "./planner-brief-project-request";

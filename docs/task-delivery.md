@@ -383,6 +383,28 @@ owner, so:
   approval and issue sync. Only a `delivery.decision` of kind `owner-acceptance`
   (candidate + deployment + at least one evidence hash) can back a `resolve`.
 
+### Test receipt and verification record as evidence (v0.73.0)
+
+The shared verification job (`agent-runner`; shapes in `schemas/agent-runner/verification.*.json`) produces a
+**test receipt** and a **verification record**. Both are carried as `delivery.evidence` **by reference**, which the
+schema already allows; it was not extended.
+
+| Evidence | `stage` | `basis` | `source.recordRef` | `source.artifactRef` |
+|---|---|---|---|---|
+| test receipt | `tests` | `machine-observation` | `agent-runner:verifications/<key>#receipt` | `sha256:<hex>` of the receipt's canonical JSON |
+| verification record | `quality` | `machine-observation` | `agent-runner:verifications/<key>#record` | `sha256:<hex>` of the record's canonical JSON |
+
+`result` maps from the receipt: `passed` to `passed`; `failed` and `timed-out` to `failed`; `could-not-run` to
+`unknown`; `not-declared` to `unavailable` (a gap, never a pass). `exitCode` is the receipt's, `null` when it never ran.
+For a record, `result` is `passed` only when the job's `outcome.pass` is true; `could-not-run` maps to `unknown`.
+
+**Why by reference, not embedded.** (1) `delivery.evidence` is a closed shape: an embedded receipt or record would be
+refused by every consumer that has not re-pinned, while a reference is valid for all of them. (2) A receipt carries up
+to 4,000 characters of log tail and a record carries findings with evidence text; evidence rows are listed and hashed
+often, and stay small. (3) agent-runner serves both by key, and `artifactRef` pins the exact bytes, so a reader can
+detect a swapped copy without the evidence row holding it. A consumer that needs the body fetches it by `recordRef`
+and compares the digest.
+
 ### Historical receipts and compatibility
 
 - `factory.evidence-receipt` (v0.25.0) is **unchanged**. Its

@@ -1,0 +1,150 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://platform/contracts/agent-runner/verification.test-receipt",
+  "title": "TestReceipt",
+  "description": "What `agent-runner` observed when it ran an app's declared test command (`app.descriptor` `commands.test`) at one commit, in a clean export of the product repository, under a time limit. Part of the shared verification job (Factory roadmap Phase 2, D166 point 4). Fulfils demand `conventions-20261212-contracts-verification-shapes`.\n\n**`passed` means exit code 0 within the time limit, nothing else.** Not 'the output looked fine', not 'the reviewer said so', not 'the command printed no error'. Every other outcome is not a pass: `failed` (the command ran and exited non-zero), `timed-out` (the time limit ended it), `not-declared` (the app declares no `commands.test`; a gap, not a failure and never a pass), `could-not-run` (the command could not be started or the export could not be made; the cause is in `reason`).\n\n**`exitCode`** is the process's exit status. It is `null` when the command never ran (`not-declared`, `could-not-run`) and may be `null` for `timed-out` when the process was killed and reported no status. `null` means 'not reported', NEVER 0. A consumer must never read a missing exit code as success.\n\n**`command`** is the argv exactly as run (program first). It is an empty array for `not-declared`, and for a `could-not-run` where no argv was resolved.\n\n**`log`** points at the full captured output (`location` is meaningful to agent-runner, which serves it by key), with its SHA-256 and byte length so a reader can detect a swapped or truncated copy. `tail` is the last part of the output, at most 4,000 characters, for display and for the correction prompt; it is never the evidence itself. A receipt with no output carries `bytes: 0` and the SHA-256 of the empty input (`e3b0c442...b855`).\n\n**Conditional rules in this schema** (`if`/`then`; the generated TypeScript and Python types do not enforce them, so a consumer that needs them validates against the schema): `reason` is required unless `result` is `passed`; `passed` requires `exitCode: 0` and `timedOut: false`; `failed` requires a non-zero integer `exitCode`; `timed-out` requires `timedOut: true`; `not-declared` and `could-not-run` require `exitCode: null` and `timedOut: false`.",
+  "type": "object",
+  "required": ["receiptId", "repository", "commit", "command", "timeoutMs", "exitCode", "timedOut", "durationMs", "result", "log", "startedAt", "finishedAt", "producer"],
+  "additionalProperties": false,
+  "properties": {
+    "receiptId": {
+      "type": "string",
+      "pattern": "^[A-Za-z0-9][A-Za-z0-9._:-]{7,199}$",
+      "description": "Identifier minted by agent-runner for this receipt (a UUID fits). Unique per receipt; a re-run at the same commit is a new receipt."
+    },
+    "repository": {
+      "type": "string",
+      "pattern": "^[a-z][a-z0-9-]{1,79}$",
+      "description": "Registry name (functional name, D002) of the repository the command ran in."
+    },
+    "commit": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{40}$",
+      "description": "Full 40-hex commit the clean export was taken at. Short SHAs are not accepted."
+    },
+    "command": {
+      "type": "array",
+      "items": { "type": "string", "minLength": 1 },
+      "description": "The argv as run, program first, never a shell string. Empty only when no command ran (`not-declared`, or a `could-not-run` before the argv was resolved)."
+    },
+    "timeoutMs": {
+      "type": "integer",
+      "minimum": 1,
+      "description": "The time limit applied to the command, in milliseconds (the descriptor's `commands.testTimeoutMs`, or the default when it declares none)."
+    },
+    "exitCode": {
+      "type": ["integer", "null"],
+      "description": "Exit status of the command. `null` when the command never ran or reported no status; never 0 for 'not reported'."
+    },
+    "timedOut": {
+      "type": "boolean",
+      "description": "True when the time limit ended the command."
+    },
+    "durationMs": {
+      "type": "integer",
+      "minimum": 0,
+      "description": "Wall-clock time the command ran, in milliseconds; 0 when it never ran."
+    },
+    "result": {
+      "$ref": "#/$defs/result"
+    },
+    "reason": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 1000,
+      "description": "Why the result is not `passed`: the exit code in words, the limit that was hit, the missing declaration, or the cause the command could not run. Required unless `result` is `passed`."
+    },
+    "log": {
+      "type": "object",
+      "required": ["location", "sha256", "bytes", "tail"],
+      "additionalProperties": false,
+      "properties": {
+        "location": {
+          "type": "string",
+          "minLength": 1,
+          "description": "Where agent-runner keeps the full output (a path or a URL it serves); opaque to consumers beyond showing it."
+        },
+        "sha256": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{64}$",
+          "description": "Lowercase hex SHA-256 of the full captured output."
+        },
+        "bytes": {
+          "type": "integer",
+          "minimum": 0,
+          "description": "Length of the full captured output in bytes."
+        },
+        "tail": {
+          "type": "string",
+          "maxLength": 4000,
+          "description": "The last part of the output, at most 4,000 characters."
+        }
+      }
+    },
+    "startedAt": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "finishedAt": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "producer": {
+      "type": "string",
+      "const": "agent-runner",
+      "description": "Only agent-runner produces a test receipt."
+    }
+  },
+  "allOf": [
+    {
+      "if": { "properties": { "result": { "not": { "const": "passed" } } }, "required": ["result"] },
+      "then": { "required": ["reason"] }
+    },
+    {
+      "if": { "properties": { "result": { "const": "passed" } }, "required": ["result"] },
+      "then": {
+        "properties": {
+          "exitCode": { "const": 0 },
+          "timedOut": { "const": false },
+          "command": { "minItems": 1 }
+        }
+      }
+    },
+    {
+      "if": { "properties": { "result": { "const": "failed" } }, "required": ["result"] },
+      "then": {
+        "properties": {
+          "exitCode": { "type": "integer", "not": { "const": 0 } },
+          "timedOut": { "const": false },
+          "command": { "minItems": 1 }
+        }
+      }
+    },
+    {
+      "if": { "properties": { "result": { "const": "timed-out" } }, "required": ["result"] },
+      "then": {
+        "properties": {
+          "timedOut": { "const": true },
+          "command": { "minItems": 1 }
+        }
+      }
+    },
+    {
+      "if": { "properties": { "result": { "enum": ["not-declared", "could-not-run"] } }, "required": ["result"] },
+      "then": {
+        "properties": {
+          "exitCode": { "type": "null" },
+          "timedOut": { "const": false }
+        }
+      }
+    }
+  ],
+  "$defs": {
+    "result": {
+      "title": "TestReceiptResult",
+      "type": "string",
+      "enum": ["passed", "failed", "timed-out", "not-declared", "could-not-run"],
+      "description": "`passed`: exit code 0 within the time limit, nothing else. `failed`: ran, exited non-zero. `timed-out`: ended by the time limit. `not-declared`: the app declares no test command. `could-not-run`: the command could not be started."
+    }
+  }
+}

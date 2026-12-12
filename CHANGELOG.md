@@ -16,6 +16,23 @@ Fixes/clarifications bump patch.
 
 ---
 
+## v0.73.0 - 2026-12-12
+
+**Shapes of the shared verification job** (tag `v0.73.0`). Java, TypeScript and Python versions at 0.73.0. Fulfils demand `conventions-20261212-contracts-verification-shapes` (Factory roadmap Phase 2, D166 point 4). Additive: five new schemas and one optional descriptor field; nothing existing changed, every descriptor and evidence record valid today stays valid.
+
+- **Added** `schemas/agent-runner/verification.test-receipt.json` (`TestReceipt`): what agent-runner observed running an app's `commands.test` at a commit. `passed` means exit code 0 within the time limit, nothing else; `exitCode` is `null` when the command never ran; `reason` is required unless `passed`; `log` carries location, sha256, bytes and a tail of at most 4,000 characters.
+- **Added** `verification.record.json` (`VerificationRecord`): the D129 record widened, with `subject`, `promise`, `criteria[]` (evidence required and non-blank for `checked-ok`), `findings[]` (stable `id` = SHA-256 of file, rule and summary; `blocking` or `advisory`), the `receipt` the reviewer was given, and the `reviewer`. The old `commands[]` list is not carried.
+- **Added** `verification.request.json` (`VerificationRequest`): idempotent `key`, repository, commit, optional base, promise (criteria, plan bounded at 20,000 characters), `steps` (at least one true), `correlation`. It carries no command, no prompt and no model.
+- **Added** `verification.result.json` (`VerificationResult`): state `queued`, `running`, `finished` or `failed`, the receipt, the record, `reviewRunId` and the mechanical `outcome`. `pass` holds only when tests passed or were not asked, the record is valid, the workspace is untouched, no criterion is `checked-failed` and no finding is `blocking`.
+- **Added** `schemas/launcher/checks.read-result.json` (`ChecksReadResult`): the launcher's read of required checks at a commit. The green rule is the merge command's: a required check that only skipped is not green. `forge-unsupported` is a reason for `readable: false`.
+- **Added** `commands.testTimeoutMs` to `schemas/app/descriptor.json` (integer, at least 60000, default 600000), and the meaning of `commands.test` in the `commands` description: it runs at the root of a clean export of the product repository at the commit under test, `commands.workingDirectory` does not apply to it, its environment holds no secret and no forge credential, exit 0 within the limit is the only pass. A descriptor with an unknown `testTimeoutMs` type or a value below 60000 is now refused.
+- **Delivery evidence needed no change.** A test receipt is carried as stage `tests` and a verification record as stage `quality`, by reference (`source.recordRef` plus `source.artifactRef` as the sha256 of the canonical JSON); embedding was not added, because the evidence shape is closed and an embedded body would be refused by every consumer that has not re-pinned. See `docs/task-delivery.md`.
+- **Conditionals** (`if`/`then`) are not generated into TypeScript or Python, as before: `reason` required unless pass, per-result receipt rules, `finished` needs an `outcome`, `readable: false` rules. They are tested against the schemas in `tests/validate_verification.py`.
+- **Bindings:** TypeScript (incl. dist) and Python (`verification_*` in `agent_runner`, `checks_read_result` in `launcher`, descriptor hand-edited in TypeScript). No Java binding exists for these schemas, so Java only changed version.
+- **Tests:** `tests/validate_verification.py` (127 cases plus Python binding round trips), descriptor fixtures for `testTimeoutMs`, evidence by-reference cases in `tests/validate_delivery.py`.
+
+---
+
 ## v0.72.0 - 2026-12-11
 
 **Digest kind `site-content` on the deployment receipt** (tag `v0.72.0`). Java, TypeScript and Python versions at 0.72.0. Fulfils demand `conventions-20261211-contracts-deployment-receipt-site-content-digest`. Additive: one new enum value, nothing existing changed.

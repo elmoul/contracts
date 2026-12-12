@@ -432,6 +432,52 @@ GOOD_EVIDENCE_FROM_LEGACY = {
     "legacyReceipt": {"id": "6f8f2e2a-2c8b-4a8b-9b3d-2f7e5b6c1a10", "hash": SHA_B},
 }
 
+# Verification job (v0.73.0): a test receipt is carried as stage `tests`, a verification record as stage `quality`,
+# BY REFERENCE: agent-runner serves both by key, and `source.artifactRef` pins the exact bytes (sha256 of the
+# canonical JSON). The schema needs no change for this; embedding is deliberately not offered (see docs/task-delivery.md).
+GOOD_EVIDENCE_TEST_RECEIPT_REF = {
+    **GOOD_EVIDENCE_CI_TASK,
+    "stage": "tests",
+    "basis": "machine-observation",
+    "result": "passed",
+    "exitCode": 0,
+    "source": {
+        "producer": "agent-runner",
+        "recordRef": "agent-runner:verifications/factory-verification:9f0e2b1a-1111-2222-3333-444455556666#receipt",
+        "runId": None,
+        "artifactRef": "sha256:" + "e" * 64,
+        "url": None,
+    },
+    "summary": "Test receipt 9f0e2b1a: exit code 0 in 41 s at the task head (mvn -B test)",
+}
+GOOD_EVIDENCE_TEST_RECEIPT_FAILED_REF = {
+    **GOOD_EVIDENCE_TEST_RECEIPT_REF,
+    "result": "failed",
+    "exitCode": 1,
+    "summary": "Test receipt 9f0e2b1a: exit code 1 at the task head (3 tests failed)",
+}
+GOOD_EVIDENCE_TEST_RECEIPT_NOT_DECLARED_REF = {
+    **GOOD_EVIDENCE_TEST_RECEIPT_REF,
+    "result": "unavailable",
+    "exitCode": None,
+    "summary": "Test receipt 9f0e2b1a: the app declares no commands.test (a gap, not a pass)",
+}
+GOOD_EVIDENCE_VERIFICATION_RECORD_REF = {
+    **GOOD_EVIDENCE_TEST_RECEIPT_REF,
+    "stage": "quality",
+    "exitCode": None,
+    "source": {
+        "producer": "agent-runner",
+        "recordRef": "agent-runner:verifications/factory-verification:9f0e2b1a-1111-2222-3333-444455556666#record",
+        "runId": "run-77",
+        "artifactRef": "sha256:" + "f" * 64,
+        "url": None,
+    },
+    "summary": "Reviewed: 1 criterion checked ok, 0 blocking findings, 1 advisory at the task head",
+}
+# An embedded receipt or record is refused: the evidence shape is closed.
+BAD_EVIDENCE_EMBEDDED_RECEIPT = {**GOOD_EVIDENCE_TEST_RECEIPT_REF, "receipt": {"receiptId": "9f0e2b1a-1111", "result": "passed"}}
+
 BAD_EVIDENCE_LIVE_NO_ENV = {**GOOD_EVIDENCE_LIVE, "environment": None}
 BAD_EVIDENCE_LIVE_TASK_REVISION = {**GOOD_EVIDENCE_LIVE, "revisionRole": "task"}
 BAD_EVIDENCE_MERGE_TASK_REVISION = {**GOOD_EVIDENCE_CI_TASK, "stage": "merge", "revisionRole": "task"}
@@ -930,6 +976,11 @@ CASES = [
     ("delivery.evidence.json", GOOD_EVIDENCE_LIVE, True),
     ("delivery.evidence.json", GOOD_EVIDENCE_WORKER_CLAIM_UNKNOWN, True),
     ("delivery.evidence.json", GOOD_EVIDENCE_FROM_LEGACY, True),
+    ("delivery.evidence.json", GOOD_EVIDENCE_TEST_RECEIPT_REF, True),
+    ("delivery.evidence.json", GOOD_EVIDENCE_TEST_RECEIPT_FAILED_REF, True),
+    ("delivery.evidence.json", GOOD_EVIDENCE_TEST_RECEIPT_NOT_DECLARED_REF, True),
+    ("delivery.evidence.json", GOOD_EVIDENCE_VERIFICATION_RECORD_REF, True),
+    ("delivery.evidence.json", BAD_EVIDENCE_EMBEDDED_RECEIPT, False),
     ("delivery.evidence.json", BAD_EVIDENCE_LIVE_NO_ENV, False),
     ("delivery.evidence.json", BAD_EVIDENCE_LIVE_TASK_REVISION, False),
     ("delivery.evidence.json", BAD_EVIDENCE_MERGE_TASK_REVISION, False),

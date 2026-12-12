@@ -1,0 +1,95 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://platform/contracts/agent-runner/verification.request",
+  "title": "VerificationRequest",
+  "description": "The request a caller (Factory, later `demand-coordinator`) sends `agent-runner` to start the shared verification job on one commit: run the app's declared tests, have the reviewer role examine the commit against a promise, or both. Part of the shared verification job (Factory roadmap Phase 2, D166 point 4). Fulfils demand `conventions-20261212-contracts-verification-shapes`.\n\n**It carries no command, no prompt and no model.** The runner reads the declared test command from the app's `app.descriptor` (`commands.test`) at `commit`, and the reviewer's runtime, model and effort from its own reviewer role setting. A caller cannot choose either, which is the point: the same job gives the same kind of answer for every caller.\n\n**Idempotency.** `key` is caller-minted, 8-200 characters (same pattern as `runner.dispatch-request.dispatchKey`; a `<caller>-verification:<uuid>` token fits). Mint it once per intended verification and reuse it for every retry; a repeat with the same key and the same request replays the existing job, never a second one. The answer is `verification.result`, read by key.\n\n**Steps.** `steps.test` asks for the test receipt, `steps.review` for the reviewer's record. At least one is true.\n\n**Promise.** `promise.criteria[]` are the acceptance criteria the reviewer must give a status each; `plan` is the task's plan text when the promise is a Factory task, bounded at 20,000 characters.",
+  "type": "object",
+  "required": ["key", "repository", "commit", "promise", "steps", "correlation"],
+  "additionalProperties": false,
+  "properties": {
+    "key": {
+      "type": "string",
+      "pattern": "^[A-Za-z0-9][A-Za-z0-9._:-]{7,199}$",
+      "description": "Caller-minted idempotency key for this intended verification."
+    },
+    "repository": {
+      "type": "string",
+      "pattern": "^[a-z][a-z0-9-]{1,79}$",
+      "description": "Registry name (functional name, D002) of the allow-listed repository to verify."
+    },
+    "commit": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{40}$",
+      "description": "Full 40-hex commit to verify."
+    },
+    "base": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{40}$",
+      "description": "Full 40-hex commit to diff against, when the review is of a range (for example the integration branch head the task started from)."
+    },
+    "promise": {
+      "type": "object",
+      "required": ["kind", "id", "title", "criteria"],
+      "additionalProperties": false,
+      "properties": {
+        "kind": {
+          "type": "string",
+          "enum": ["factory-task", "demand"]
+        },
+        "id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 200,
+          "description": "The task id or the demand id."
+        },
+        "title": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 300
+        },
+        "criteria": {
+          "type": "array",
+          "maxItems": 200,
+          "items": { "type": "string", "minLength": 1, "maxLength": 2000 },
+          "description": "The acceptance criteria, one string each, in order."
+        },
+        "plan": {
+          "type": "string",
+          "maxLength": 20000,
+          "description": "The plan text of a Factory task, bounded in size. Absent for a demand."
+        }
+      }
+    },
+    "steps": {
+      "type": "object",
+      "required": ["test", "review"],
+      "additionalProperties": false,
+      "properties": {
+        "test": { "type": "boolean", "description": "Run the declared test command and produce a test receipt." },
+        "review": { "type": "boolean", "description": "Run the reviewer role and produce a verification record." }
+      },
+      "not": {
+        "required": ["test", "review"],
+        "properties": { "test": { "const": false }, "review": { "const": false } }
+      }
+    },
+    "correlation": {
+      "type": "object",
+      "additionalProperties": false,
+      "description": "Where the caller can find this verification again. Both members are optional; the object itself is always present.",
+      "properties": {
+        "demandId": {
+          "type": "string",
+          "pattern": "^[a-z][a-z0-9-]+-\\d{8}-[a-z0-9-]+$",
+          "description": "The demand this verification is for, when there is one (same shape as `demand.json`'s `id`)."
+        },
+        "taskId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 200,
+          "description": "The Factory task this verification is for, when there is one."
+        }
+      }
+    }
+  }
+}

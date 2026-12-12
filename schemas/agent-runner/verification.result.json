@@ -1,0 +1,146 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://platform/contracts/agent-runner/verification.result",
+  "title": "VerificationResult",
+  "description": "What `agent-runner` serves, by `key`, for a verification job started with a `verification.request`: the job's state, the test receipt, the reviewer's record and the mechanical outcome. Part of the shared verification job (Factory roadmap Phase 2, D166 point 4). Fulfils demand `conventions-20261212-contracts-verification-shapes`.\n\n**States.** `queued`: accepted, not started. `running`: the test or the review is in progress (`receipt` may already be present). `finished`: both asked-for steps ended; `outcome` is present and says whether the job passed. `failed`: the job itself broke (the runner could not complete it); `outcome` is `null` and `reason` says why. A `failed` job is a gap, never a pass.\n\n**`pass` is mechanical.** `outcome.pass` is true only when ALL of these hold: the tests passed or were not asked (`outcome.tests` is `passed` or `skipped`); `recordValid` (the reviewer's record validated against `verification.record`, or no review was asked); `workspaceUntouched` (the runner checked after the review that the reviewer changed nothing in the workspace); no criterion is `checked-failed` (`criteriaFailed` is 0); and no finding is `blocking` (`blocking` is 0). Nothing else enters it: not the reviewer's own `result`, not advisory findings, not a `not-checkable` criterion. What a pass allows, and what a red receipt or a blocking finding refuses, stays with each caller.\n\n**`outcome.tests`** is the receipt's `result`, or `skipped` when `steps.test` was false. A `not-declared` or `could-not-run` receipt is a gap and makes `pass` false.\n\n**`reason`** is required when the job `failed` or when `outcome.pass` is false, and says in one or two sentences which of the rules above did not hold.\n\n**Conditional rules in this schema** (`if`/`then`; generated TypeScript and Python types do not enforce them): `finished` requires a non-null `outcome`; `failed` requires `reason`; `outcome.pass: true` requires `tests` in (`passed`, `skipped`), `recordValid` true, `workspaceUntouched` true, `criteriaFailed` 0 and `blocking` 0; `outcome.pass: false` requires `reason`.",
+  "type": "object",
+  "required": ["key", "state", "repository", "commit", "receipt", "record", "reviewRunId", "outcome", "startedAt", "finishedAt"],
+  "additionalProperties": false,
+  "properties": {
+    "key": {
+      "type": "string",
+      "pattern": "^[A-Za-z0-9][A-Za-z0-9._:-]{7,199}$",
+      "description": "The request's idempotency key."
+    },
+    "state": {
+      "type": "string",
+      "enum": ["queued", "running", "finished", "failed"]
+    },
+    "repository": {
+      "type": "string",
+      "pattern": "^[a-z][a-z0-9-]{1,79}$"
+    },
+    "commit": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{40}$"
+    },
+    "receipt": {
+      "oneOf": [
+        { "$ref": "verification.test-receipt.json" },
+        { "type": "null" }
+      ],
+      "description": "The test receipt, once the test step ended; `null` before that, or when `steps.test` was false."
+    },
+    "record": {
+      "oneOf": [
+        { "$ref": "verification.record.json" },
+        { "type": "null" }
+      ],
+      "description": "The reviewer's verification record, once the review ended and the record was accepted; `null` before that, when `steps.review` was false, or when the reviewer produced no valid record (`outcome.recordValid` is then false)."
+    },
+    "reviewRunId": {
+      "type": ["string", "null"],
+      "description": "The agent-runner run id of the reviewer session, for finding its transcript; `null` when no review was started."
+    },
+    "outcome": {
+      "oneOf": [
+        { "$ref": "#/$defs/outcome" },
+        { "type": "null" }
+      ],
+      "description": "The mechanical outcome. Non-null when `state` is `finished`; `null` otherwise."
+    },
+    "reason": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 4000,
+      "description": "Why the job failed or did not pass. Required when `state` is `failed` or `outcome.pass` is false."
+    },
+    "startedAt": {
+      "type": ["string", "null"],
+      "format": "date-time",
+      "description": "When the job started running; `null` while `queued`."
+    },
+    "finishedAt": {
+      "type": ["string", "null"],
+      "format": "date-time",
+      "description": "When the job reached `finished` or `failed`; `null` before that."
+    }
+  },
+  "allOf": [
+    {
+      "if": { "properties": { "state": { "const": "finished" } }, "required": ["state"] },
+      "then": { "properties": { "outcome": { "type": "object" } } }
+    },
+    {
+      "if": { "properties": { "state": { "enum": ["queued", "running", "failed"] } }, "required": ["state"] },
+      "then": { "properties": { "outcome": { "type": "null" } } }
+    },
+    {
+      "if": { "properties": { "state": { "const": "failed" } }, "required": ["state"] },
+      "then": { "required": ["reason"] }
+    },
+    {
+      "if": {
+        "properties": { "outcome": { "type": "object", "properties": { "pass": { "const": false } }, "required": ["pass"] } },
+        "required": ["outcome"]
+      },
+      "then": { "required": ["reason"] }
+    }
+  ],
+  "$defs": {
+    "outcome": {
+      "title": "VerificationOutcome",
+      "type": "object",
+      "required": ["tests", "criteriaFailed", "blocking", "advisory", "recordValid", "workspaceUntouched", "pass"],
+      "additionalProperties": false,
+      "properties": {
+        "tests": {
+          "type": "string",
+          "enum": ["passed", "failed", "timed-out", "not-declared", "could-not-run", "skipped"],
+          "description": "The receipt's `result`, or `skipped` when tests were not asked."
+        },
+        "criteriaFailed": {
+          "type": "integer",
+          "minimum": 0,
+          "description": "Number of criteria with status `checked-failed`."
+        },
+        "blocking": {
+          "type": "integer",
+          "minimum": 0,
+          "description": "Number of findings with severity `blocking`."
+        },
+        "advisory": {
+          "type": "integer",
+          "minimum": 0,
+          "description": "Number of findings with severity `advisory`."
+        },
+        "recordValid": {
+          "type": "boolean",
+          "description": "The reviewer's record validated against `verification.record` (true as well when no review was asked)."
+        },
+        "workspaceUntouched": {
+          "type": "boolean",
+          "description": "The runner checked after the review that the reviewer left the workspace unchanged (true as well when no review was asked)."
+        },
+        "pass": {
+          "type": "boolean",
+          "description": "True only when tests passed or were not asked, `recordValid`, `workspaceUntouched`, `criteriaFailed` is 0 and `blocking` is 0."
+        }
+      },
+      "allOf": [
+        {
+          "if": { "properties": { "pass": { "const": true } }, "required": ["pass"] },
+          "then": {
+            "properties": {
+              "tests": { "enum": ["passed", "skipped"] },
+              "recordValid": { "const": true },
+              "workspaceUntouched": { "const": true },
+              "criteriaFailed": { "const": 0 },
+              "blocking": { "const": 0 }
+            }
+          }
+        }
+      ]
+    }
+  }
+}

@@ -55,11 +55,16 @@ from platform_contracts.agent_runner import (
     questions_question,
     questions_draft,
     questions_send_result,
+    verification_test_receipt,
+    verification_record,
+    verification_request,
+    verification_result,
 )
 from platform_contracts.launcher import (
     command_request,
     command_result,
     command_error,
+    checks_read_result,
 )
 from platform_contracts.youtrack import (
     planner_project,
@@ -161,9 +166,14 @@ __all__ = [
     "questions_question",
     "questions_draft",
     "questions_send_result",
+    "verification_test_receipt",
+    "verification_record",
+    "verification_request",
+    "verification_result",
     "command_request",
     "command_result",
     "command_error",
+    "checks_read_result",
     "planner_project",
     "planner_model",
     "planner_plan_request",

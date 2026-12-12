@@ -16,6 +16,7 @@
  * - `delivery.pr: draft` or `hold` requires `delivery.mode: pr-only`.
  * - `delivery.requiredChecks: []` requires `delivery.mode: pr-only` (`full` needs at least one required check).
  * - `code.layout: in-repo` holds exactly when `code.appRoot` is `"."`; `wrapped` means `appRoot: "app"`.
+ * - `commands.test` has a defined meaning (v0.73.0): see the `commands` property description. It runs at the root of a clean export at the commit under test, `commands.testTimeoutMs` bounds it, exit 0 within the limit is the only pass.
  * - Every command is an argv array (program then arguments), never a single shell string; the working directory is set by `commands.workingDirectory` (default: the hexagon root).
  * - No property can hold a secret: there is no free-form env map and no additional properties anywhere. Platform wiring is injected as environment by the launcher at run time.
  *
@@ -142,12 +143,19 @@ export type AppDescriptor = {
     dev?: string;
     production?: string;
   };
+  /**
+   * **`commands.test` (the test command, an argv)** runs at the ROOT of a clean export of the product repository at the commit under test; `commands.workingDirectory` does NOT apply to it. Its environment holds no secret and no forge credential. Exit code 0 within the time limit means passed, and nothing else does (`verification.test-receipt`). The time limit is `commands.testTimeoutMs`: at least 60000, default 600000 (ten minutes). A descriptor with no `commands.test` declares no test command, which the verification job reports as `not-declared`, a gap and never a pass.
+   */
   commands?: {
     /**
      * Directory the review, deploy and cleanup commands run in. `hexagon` (the default when absent) is the hexagon repository root; `app` is `<hexagon>/<code.appRoot>`, so a wrapped app's product-owned tools run inside the product repository. For `code.layout: in-repo`, `appRoot` is `.` and both values resolve to the same directory. The resolved directory is always inside the hexagon (`appRoot` is only `.` or `app`), which is what the launcher's trust rule relies on.
      */
     workingDirectory?: "hexagon" | "app";
     test?: Argv;
+    /**
+     * Time limit for `commands.test`, in milliseconds, at least 60000 (one minute). Absent means the default, 600000 (ten minutes). A test that runs past the limit is ended and reported as timed out, never as passed.
+     */
+    testTimeoutMs?: number;
     review?: {
       start: Argv;
       stop: Argv;
