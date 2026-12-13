@@ -1,0 +1,25 @@
+{
+  "app": "calculator-j",
+  "branch": "feature/CALC-1-button-color-palette",
+  "exists": true,
+  "headSha": "0123456789abcdef0123456789abcdef01234567",
+  "baseBranch": "main",
+  "baseSha": null,
+  "baseFetchedAt": null,
+  "mergeBase": null,
+  "ahead": null,
+  "behind": null,
+  "clean": null,
+  "checkedOut": null,
+  "onRemote": false,
+  "clonePath": "C:\\Users\\owner\\apps\\calculator-j",
+  "workspace": null,
+  "files": [],
+  "truncated": false,
+  "totals": {
+    "files": 0,
+    "additions": 0,
+    "deletions": 0
+  },
+  "filesUnreadable": true
+}

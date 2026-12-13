@@ -1,0 +1,17 @@
+{
+  "commandKey": "factory-publish:a214b5e7-0fa3-419f-a2b5-a74aa3652c74:82e09eb88765:1",
+  "command": "publish-branch",
+  "app": "calculator-j",
+  "repo": "chaimoul-group/calculator-j",
+  "branch": "feature/CALC-1-button-color-palette",
+  "sha": "0123456789abcdef0123456789abcdef01234567",
+  "draft": false,
+  "state": "failed",
+  "pushed": null,
+  "pullRequest": null,
+  "exitCode": 7,
+  "reason": "the push outcome is unknown (timeout or kill); inspect the remote branch before retrying",
+  "startedAt": "2026-12-13T10:00:00.000Z",
+  "finishedAt": "2026-12-13T10:00:05.000Z",
+  "detail": "Connection timed out"
+}

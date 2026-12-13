@@ -1,0 +1,1837 @@
+{
+  "app": "calculator-j",
+  "branch": "feature/CALC-1-button-color-palette",
+  "exists": true,
+  "headSha": "0123456789abcdef0123456789abcdef01234567",
+  "baseBranch": "main",
+  "baseSha": "fedcba9876543210fedcba9876543210fedcba98",
+  "baseFetchedAt": "2026-12-13T10:00:00.000Z",
+  "mergeBase": "fedcba9876543210fedcba9876543210fedcba98",
+  "ahead": 2,
+  "behind": 0,
+  "clean": true,
+  "checkedOut": true,
+  "onRemote": false,
+  "clonePath": "C:\\Users\\owner\\apps\\calculator-j",
+  "workspace": {
+    "path": "C:\\Temp\\ws\\t1",
+    "kind": "task-worktree",
+    "state": "active",
+    "id": "ws-1",
+    "task": "CALC-1"
+  },
+  "files": [
+    {
+      "path": "f0",
+      "status": "A",
+      "additions": 1,
+      "deletions": 0
+    },
+    {
+      "path": "f1",
+      "status": "A",
+      "additions": 1,
+      "deletions": 0
+    },
+    {
+      "path": "f2",
+      "status": "A",
+      "additions": 1,
+      "deletions": 0
+    },
+    {
+      "path": "f3",
+      "status": "A",
+      "additions": 1,
+      "deletions": 0
+    },
+    {
+      "path": "f4",
+      "status": "A",
+      "additions": 1,
+      "deletions": 0
+    },
+    {
+      "path": "f5",
+      "status": "A",
+      "additions": 1,
+      "deletions": 0
+    },
+    {
+      "path": "f6",
+      "status": "A",
+      "additions": 1,
+      "deletions": 0
+    },
+    {
+      "path": "f7",
+      "status": "A",
+      "additions": 1,
+      "deletions": 0
+    },
+    {
+      "path": "f8",
+      "status": "A",
+      "additions": 1,
+      "deletions": 0
+    },
+    {
+      "path": "f9",
+      "status": "A",
+      "additions": 1,
+      "deletions": 0
+    },
+    {
+      "path": "f10",
+      "status": "A",
+      "additions": 1,
+      "deletions": 0
+    },
+    {
+      "path": "f11",
+      "status": "A",
+      "additions": 1,
+      "deletions": 0
+    },
+    {
+      "path": "f12",
+      "status": "A",
+      "additions": 1,
+      "deletions": 0
+    },
+    {
+      "path": "f13",
+      "status": "A",
+      "additions": 1,
+      "deletions": 0
+    },
+    {
+      "path": "f14",
+      "status": "A",
+      "additions": 1,
+      "deletions": 0
+    },
+    {
+      "path": "f15",
+      "status": "A",
+      "additions": 1,
+      "deletions": 0
+    },
+    {
+      "path": "f16",
+      "status": "A",
+      "additions": 1,
+      "deletions": 0
+    },
+    {
+      "path": "f17",
+      "status": "A",
+      "additions": 1,
+      "deletions": 0
+    },
+    {
+      "path": "f18",
+      "status": "A",
+      "additions": 1,
+      "deletions": 0
+    },
+    {
+      "path": "f19",
+      "status": "A",
+      "additions": 1,
+      "deletions": 0
+    },
+    {
+      "path": "f20",
+      "status": "A",
+      "additions": 1,
+      "deletions": 0
+    },
+    {
+      "path": "f21",
+      "status": "A",
+      "additions": 1,
+      "deletions": 0
+    },
+    {
+      "path": "f22",
+      "status": "A",
+      "additions": 1,
+      "deletions": 0
+    },
+    {
+      "path": "f23",
+      "status": "A",
+      "additions": 1,
+      "deletions": 0
+    },
+    {
+      "path": "f24",
+      "status": "A",
+      "additions": 1,
+      "deletions": 0
+    },
+    {
+      "path": "f25",
+      "status": "A",
+      "additions": 1,
+      "deletions": 0
+    },
+    {
+      "path": "f26",
+      "status": "A",
+      "additions": 1,
+      "deletions": 0
+    },
+    {
+      "path": "f27",
+      "status": "A",
+      "additions": 1,
+      "deletions": 0
+    },
+    {
+      "path": "f28",
+      "status": "A",
+      "additions": 1,
+      "deletions": 0
+    },
+    {
+      "path": "f29",
+      "status": "A",
+      "additions": 1,
+      "deletions": 0
+    },
+    {
+      "path": "f30",
+      "status": "A",
+      "additions": 1,
+      "deletions": 0
+    },
+    {
+      "path": "f31",
+      "status": "A",
+      "additions": 1,
+      "deletions": 0
+    },
+    {
+      "path": "f32",
+      "status": "A",
+      "additions": 1,
+      "deletions": 0
+    },
+    {
+      "path": "f33",
+      "status": "A",
+      "additions": 1,
+      "deletions": 0
+    },
+    {
+      "path": "f34",
+      "status": "A",
+      "additions": 1,
+      "deletions": 0
+    },
+    {
+      "path": "f35",
+      "status": "A",
+      "additions": 1,
+      "deletions": 0
+    },
+    {
+      "path": "f36",
+      "status": "A",
+      "additions": 1,
+      "deletions": 0
+    },
+    {
+      "path": "f37",
+      "status": "A",
+      "additions": 1,
+      "deletions": 0
+    },
+    {
+      "path": "f38",
+      "status": "A",
+      "additions": 1,
+      "deletions": 0
+    },
+    {
+      "path": "f39",
+      "status": "A",
+      "additions": 1,
+      "deletions": 0
+    },
+    {
+      "path": "f40",
+      "status": "A",
+      "additions": 1,
+      "deletions": 0
+    },
+    {
+      "path": "f41",
+      "status": "A",
+      "additions": 1,
+      "deletions": 0
+    },
+    {
+      "path": "f42",
+      "status": "A",
+      "additions": 1,
+      "deletions": 0
+    },
+    {
+      "path": "f43",
+      "status": "A",
+      "additions": 1,
+      "deletions": 0
+    },
+    {
+      "path": "f44",
+      "status": "A",
+      "additions": 1,
+      "deletions": 0
+    },
+    {
+      "path": "f45",
+      "status": "A",
+      "additions": 1,
+      "deletions": 0
+    },
+    {
+      "path": "f46",
+      "status": "A",
+      "additions": 1,
+      "deletions": 0
+    },
+    {
+      "path": "f47",
+      "status": "A",
+      "additions": 1,
+      "deletions": 0
+    },
+    {
+      "path": "f48",
+      "status": "A",
+      "additions": 1,
+      "deletions": 0
+    },
+    {
+      "path": "f49",
+      "status": "A",
+      "additions": 1,
+      "deletions": 0
+    },
+    {
+      "path": "f50",
+      "status": "A",
+      "additions": 1,
+      "deletions": 0
+    },
+    {
+      "path": "f51",
+      "status": "A",
+      "additions": 1,
+      "deletions": 0
+    },
+    {
+      "path": "f52",
+      "status": "A",
+      "additions": 1,
+      "deletions": 0
+    },
+    {
+      "path": "f53",
+      "status": "A",
+      "additions": 1,
+      "deletions": 0
+    },
+    {
+      "path": "f54",
+      "status": "A",
+      "additions": 1,
+      "deletions": 0
+    },
+    {
+      "path": "f55",
+      "status": "A",
+      "additions": 1,
+      "deletions": 0
+    },
+    {
+      "path": "f56",
+      "status": "A",
+      "additions": 1,
+      "deletions": 0
+    },
+    {
+      "path": "f57",
+      "status": "A",
+      "additions": 1,
+      "deletions": 0
+    },
+    {
+      "path": "f58",
+      "status": "A",
+      "additions": 1,
+      "deletions": 0
+    },
+    {
+      "path": "f59",
+      "status": "A",
+      "additions": 1,
+      "deletions": 0
+    },
+    {
+      "path": "f60",
+      "status": "A",
+      "additions": 1,
+      "deletions": 0
+    },
+    {
+      "path": "f61",
+      "status": "A",
+      "additions": 1,
+      "deletions": 0
+    },
+    {
+      "path": "f62",
+      "status": "A",
+      "additions": 1,
+      "deletions": 0
+    },
+    {
+      "path": "f63",
+      "status": "A",
+      "additions": 1,
+      "deletions": 0
+    },
+    {
+      "path": "f64",
+      "status": "A",
+      "additions": 1,
+      "deletions": 0
+    },
+    {
+      "path": "f65",
+      "status": "A",
+      "additions": 1,
+      "deletions": 0
+    },
+    {
+      "path": "f66",
+      "status": "A",
+      "additions": 1,
+      "deletions": 0
+    },
+    {
+      "path": "f67",
+      "status": "A",
+      "additions": 1,
+      "deletions": 0
+    },
+    {
+      "path": "f68",
+      "status": "A",
+      "additions": 1,
+      "deletions": 0
+    },
+    {
+      "path": "f69",
+      "status": "A",
+      "additions": 1,
+      "deletions": 0
+    },
+    {
+      "path": "f70",
+      "status": "A",
+      "additions": 1,
+      "deletions": 0
+    },
+    {
+      "path": "f71",
+      "status": "A",
+      "additions": 1,
+      "deletions": 0
+    },
+    {
+      "path": "f72",
+      "status": "A",
+      "additions": 1,
+      "deletions": 0
+    },
+    {
+      "path": "f73",
+      "status": "A",
+      "additions": 1,
+      "deletions": 0
+    },
+    {
+      "path": "f74",
+      "status": "A",
+      "additions": 1,
+      "deletions": 0
+    },
+    {
+      "path": "f75",
+      "status": "A",
+      "additions": 1,
+      "deletions": 0
+    },
+    {
+      "path": "f76",
+      "status": "A",
+      "additions": 1,
+      "deletions": 0
+    },
+    {
+      "path": "f77",
+      "status": "A",
+      "additions": 1,
+      "deletions": 0
+    },
+    {
+      "path": "f78",
+      "status": "A",
+      "additions": 1,
+      "deletions": 0
+    },
+    {
+      "path": "f79",
+      "status": "A",
+      "additions": 1,
+      "deletions": 0
+    },
+    {
+      "path": "f80",
+      "status": "A",
+      "additions": 1,
+      "deletions": 0
+    },
+    {
+      "path": "f81",
+      "status": "A",
+      "additions": 1,
+      "deletions": 0
+    },
+    {
+      "path": "f82",
+      "status": "A",
+      "additions": 1,
+      "deletions": 0
+    },
+    {
+      "path": "f83",
+      "status": "A",
+      "additions": 1,
+      "deletions": 0
+    },
+    {
+      "path": "f84",
+      "status": "A",
+      "additions": 1,
+      "deletions": 0
+    },
+    {
+      "path": "f85",
+      "status": "A",
+      "additions": 1,
+      "deletions": 0
+    },
+    {
+      "path": "f86",
+      "status": "A",
+      "additions": 1,
+      "deletions": 0
+    },
+    {
+      "path": "f87",
+      "status": "A",
+      "additions": 1,
+      "deletions": 0
+    },
+    {
+      "path": "f88",
+      "status": "A",
+      "additions": 1,
+      "deletions": 0
+    },
+    {
+      "path": "f89",
+      "status": "A",
+      "additions": 1,
+      "deletions": 0
+    },
+    {
+      "path": "f90",
+      "status": "A",
+      "additions": 1,
+      "deletions": 0
+    },
+    {
+      "path": "f91",
+      "status": "A",
+      "additions": 1,
+      "deletions": 0
+    },
+    {
+      "path": "f92",
+      "status": "A",
+      "additions": 1,
+      "deletions": 0
+    },
+    {
+      "path": "f93",
+      "status": "A",
+      "additions": 1,
+      "deletions": 0
+    },
+    {
+      "path": "f94",
+      "status": "A",
+      "additions": 1,
+      "deletions": 0
+    },
+    {
+      "path": "f95",
+      "status": "A",
+      "additions": 1,
+      "deletions": 0
+    },
+    {
+      "path": "f96",
+      "status": "A",
+      "additions": 1,
+      "deletions": 0
+    },
+    {
+      "path": "f97",
+      "status": "A",
+      "additions": 1,
+      "deletions": 0
+    },
+    {
+      "path": "f98",
+      "status": "A",
+      "additions": 1,
+      "deletions": 0
+    },
+    {
+      "path": "f99",
+      "status": "A",
+      "additions": 1,
+      "deletions": 0
+    },
+    {
+      "path": "f100",
+      "status": "A",
+      "additions": 1,
+      "deletions": 0
+    },
+    {
+      "path": "f101",
+      "status": "A",
+      "additions": 1,
+      "deletions": 0
+    },
+    {
+      "path": "f102",
+      "status": "A",
+      "additions": 1,
+      "deletions": 0
+    },
+    {
+      "path": "f103",
+      "status": "A",
+      "additions": 1,
+      "deletions": 0
+    },
+    {
+      "path": "f104",
+      "status": "A",
+      "additions": 1,
+      "deletions": 0
+    },
+    {
+      "path": "f105",
+      "status": "A",
+      "additions": 1,
+      "deletions": 0
+    },
+    {
+      "path": "f106",
+      "status": "A",
+      "additions": 1,
+      "deletions": 0
+    },
+    {
+      "path": "f107",
+      "status": "A",
+      "additions": 1,
+      "deletions": 0
+    },
+    {
+      "path": "f108",
+      "status": "A",
+      "additions": 1,
+      "deletions": 0
+    },
+    {
+      "path": "f109",
+      "status": "A",
+      "additions": 1,
+      "deletions": 0
+    },
+    {
+      "path": "f110",
+      "status": "A",
+      "additions": 1,
+      "deletions": 0
+    },
+    {
+      "path": "f111",
+      "status": "A",
+      "additions": 1,
+      "deletions": 0
+    },
+    {
+      "path": "f112",
+      "status": "A",
+      "additions": 1,
+      "deletions": 0
+    },
+    {
+      "path": "f113",
+      "status": "A",
+      "additions": 1,
+      "deletions": 0
+    },
+    {
+      "path": "f114",
+      "status": "A",
+      "additions": 1,
+      "deletions": 0
+    },
+    {
+      "path": "f115",
+      "status": "A",
+      "additions": 1,
+      "deletions": 0
+    },
+    {
+      "path": "f116",
+      "status": "A",
+      "additions": 1,
+      "deletions": 0
+    },
+    {
+      "path": "f117",
+      "status": "A",
+      "additions": 1,
+      "deletions": 0
+    },
+    {
+      "path": "f118",
+      "status": "A",
+      "additions": 1,
+      "deletions": 0
+    },
+    {
+      "path": "f119",
+      "status": "A",
+      "additions": 1,
+      "deletions": 0
+    },
+    {
+      "path": "f120",
+      "status": "A",
+      "additions": 1,
+      "deletions": 0
+    },
+    {
+      "path": "f121",
+      "status": "A",
+      "additions": 1,
+      "deletions": 0
+    },
+    {
+      "path": "f122",
+      "status": "A",
+      "additions": 1,
+      "deletions": 0
+    },
+    {
+      "path": "f123",
+      "status": "A",
+      "additions": 1,
+      "deletions": 0
+    },
+    {
+      "path": "f124",
+      "status": "A",
+      "additions": 1,
+      "deletions": 0
+    },
+    {
+      "path": "f125",
+      "status": "A",
+      "additions": 1,
+      "deletions": 0
+    },
+    {
+      "path": "f126",
+      "status": "A",
+      "additions": 1,
+      "deletions": 0
+    },
+    {
+      "path": "f127",
+      "status": "A",
+      "additions": 1,
+      "deletions": 0
+    },
+    {
+      "path": "f128",
+      "status": "A",
+      "additions": 1,
+      "deletions": 0
+    },
+    {
+      "path": "f129",
+      "status": "A",
+      "additions": 1,
+      "deletions": 0
+    },
+    {
+      "path": "f130",
+      "status": "A",
+      "additions": 1,
+      "deletions": 0
+    },
+    {
+      "path": "f131",
+      "status": "A",
+      "additions": 1,
+      "deletions": 0
+    },
+    {
+      "path": "f132",
+      "status": "A",
+      "additions": 1,
+      "deletions": 0
+    },
+    {
+      "path": "f133",
+      "status": "A",
+      "additions": 1,
+      "deletions": 0
+    },
+    {
+      "path": "f134",
+      "status": "A",
+      "additions": 1,
+      "deletions": 0
+    },
+    {
+      "path": "f135",
+      "status": "A",
+      "additions": 1,
+      "deletions": 0
+    },
+    {
+      "path": "f136",
+      "status": "A",
+      "additions": 1,
+      "deletions": 0
+    },
+    {
+      "path": "f137",
+      "status": "A",
+      "additions": 1,
+      "deletions": 0
+    },
+    {
+      "path": "f138",
+      "status": "A",
+      "additions": 1,
+      "deletions": 0
+    },
+    {
+      "path": "f139",
+      "status": "A",
+      "additions": 1,
+      "deletions": 0
+    },
+    {
+      "path": "f140",
+      "status": "A",
+      "additions": 1,
+      "deletions": 0
+    },
+    {
+      "path": "f141",
+      "status": "A",
+      "additions": 1,
+      "deletions": 0
+    },
+    {
+      "path": "f142",
+      "status": "A",
+      "additions": 1,
+      "deletions": 0
+    },
+    {
+      "path": "f143",
+      "status": "A",
+      "additions": 1,
+      "deletions": 0
+    },
+    {
+      "path": "f144",
+      "status": "A",
+      "additions": 1,
+      "deletions": 0
+    },
+    {
+      "path": "f145",
+      "status": "A",
+      "additions": 1,
+      "deletions": 0
+    },
+    {
+      "path": "f146",
+      "status": "A",
+      "additions": 1,
+      "deletions": 0
+    },
+    {
+      "path": "f147",
+      "status": "A",
+      "additions": 1,
+      "deletions": 0
+    },
+    {
+      "path": "f148",
+      "status": "A",
+      "additions": 1,
+      "deletions": 0
+    },
+    {
+      "path": "f149",
+      "status": "A",
+      "additions": 1,
+      "deletions": 0
+    },
+    {
+      "path": "f150",
+      "status": "A",
+      "additions": 1,
+      "deletions": 0
+    },
+    {
+      "path": "f151",
+      "status": "A",
+      "additions": 1,
+      "deletions": 0
+    },
+    {
+      "path": "f152",
+      "status": "A",
+      "additions": 1,
+      "deletions": 0
+    },
+    {
+      "path": "f153",
+      "status": "A",
+      "additions": 1,
+      "deletions": 0
+    },
+    {
+      "path": "f154",
+      "status": "A",
+      "additions": 1,
+      "deletions": 0
+    },
+    {
+      "path": "f155",
+      "status": "A",
+      "additions": 1,
+      "deletions": 0
+    },
+    {
+      "path": "f156",
+      "status": "A",
+      "additions": 1,
+      "deletions": 0
+    },
+    {
+      "path": "f157",
+      "status": "A",
+      "additions": 1,
+      "deletions": 0
+    },
+    {
+      "path": "f158",
+      "status": "A",
+      "additions": 1,
+      "deletions": 0
+    },
+    {
+      "path": "f159",
+      "status": "A",
+      "additions": 1,
+      "deletions": 0
+    },
+    {
+      "path": "f160",
+      "status": "A",
+      "additions": 1,
+      "deletions": 0
+    },
+    {
+      "path": "f161",
+      "status": "A",
+      "additions": 1,
+      "deletions": 0
+    },
+    {
+      "path": "f162",
+      "status": "A",
+      "additions": 1,
+      "deletions": 0
+    },
+    {
+      "path": "f163",
+      "status": "A",
+      "additions": 1,
+      "deletions": 0
+    },
+    {
+      "path": "f164",
+      "status": "A",
+      "additions": 1,
+      "deletions": 0
+    },
+    {
+      "path": "f165",
+      "status": "A",
+      "additions": 1,
+      "deletions": 0
+    },
+    {
+      "path": "f166",
+      "status": "A",
+      "additions": 1,
+      "deletions": 0
+    },
+    {
+      "path": "f167",
+      "status": "A",
+      "additions": 1,
+      "deletions": 0
+    },
+    {
+      "path": "f168",
+      "status": "A",
+      "additions": 1,
+      "deletions": 0
+    },
+    {
+      "path": "f169",
+      "status": "A",
+      "additions": 1,
+      "deletions": 0
+    },
+    {
+      "path": "f170",
+      "status": "A",
+      "additions": 1,
+      "deletions": 0
+    },
+    {
+      "path": "f171",
+      "status": "A",
+      "additions": 1,
+      "deletions": 0
+    },
+    {
+      "path": "f172",
+      "status": "A",
+      "additions": 1,
+      "deletions": 0
+    },
+    {
+      "path": "f173",
+      "status": "A",
+      "additions": 1,
+      "deletions": 0
+    },
+    {
+      "path": "f174",
+      "status": "A",
+      "additions": 1,
+      "deletions": 0
+    },
+    {
+      "path": "f175",
+      "status": "A",
+      "additions": 1,
+      "deletions": 0
+    },
+    {
+      "path": "f176",
+      "status": "A",
+      "additions": 1,
+      "deletions": 0
+    },
+    {
+      "path": "f177",
+      "status": "A",
+      "additions": 1,
+      "deletions": 0
+    },
+    {
+      "path": "f178",
+      "status": "A",
+      "additions": 1,
+      "deletions": 0
+    },
+    {
+      "path": "f179",
+      "status": "A",
+      "additions": 1,
+      "deletions": 0
+    },
+    {
+      "path": "f180",
+      "status": "A",
+      "additions": 1,
+      "deletions": 0
+    },
+    {
+      "path": "f181",
+      "status": "A",
+      "additions": 1,
+      "deletions": 0
+    },
+    {
+      "path": "f182",
+      "status": "A",
+      "additions": 1,
+      "deletions": 0
+    },
+    {
+      "path": "f183",
+      "status": "A",
+      "additions": 1,
+      "deletions": 0
+    },
+    {
+      "path": "f184",
+      "status": "A",
+      "additions": 1,
+      "deletions": 0
+    },
+    {
+      "path": "f185",
+      "status": "A",
+      "additions": 1,
+      "deletions": 0
+    },
+    {
+      "path": "f186",
+      "status": "A",
+      "additions": 1,
+      "deletions": 0
+    },
+    {
+      "path": "f187",
+      "status": "A",
+      "additions": 1,
+      "deletions": 0
+    },
+    {
+      "path": "f188",
+      "status": "A",
+      "additions": 1,
+      "deletions": 0
+    },
+    {
+      "path": "f189",
+      "status": "A",
+      "additions": 1,
+      "deletions": 0
+    },
+    {
+      "path": "f190",
+      "status": "A",
+      "additions": 1,
+      "deletions": 0
+    },
+    {
+      "path": "f191",
+      "status": "A",
+      "additions": 1,
+      "deletions": 0
+    },
+    {
+      "path": "f192",
+      "status": "A",
+      "additions": 1,
+      "deletions": 0
+    },
+    {
+      "path": "f193",
+      "status": "A",
+      "additions": 1,
+      "deletions": 0
+    },
+    {
+      "path": "f194",
+      "status": "A",
+      "additions": 1,
+      "deletions": 0
+    },
+    {
+      "path": "f195",
+      "status": "A",
+      "additions": 1,
+      "deletions": 0
+    },
+    {
+      "path": "f196",
+      "status": "A",
+      "additions": 1,
+      "deletions": 0
+    },
+    {
+      "path": "f197",
+      "status": "A",
+      "additions": 1,
+      "deletions": 0
+    },
+    {
+      "path": "f198",
+      "status": "A",
+      "additions": 1,
+      "deletions": 0
+    },
+    {
+      "path": "f199",
+      "status": "A",
+      "additions": 1,
+      "deletions": 0
+    },
+    {
+      "path": "f200",
+      "status": "A",
+      "additions": 1,
+      "deletions": 0
+    },
+    {
+      "path": "f201",
+      "status": "A",
+      "additions": 1,
+      "deletions": 0
+    },
+    {
+      "path": "f202",
+      "status": "A",
+      "additions": 1,
+      "deletions": 0
+    },
+    {
+      "path": "f203",
+      "status": "A",
+      "additions": 1,
+      "deletions": 0
+    },
+    {
+      "path": "f204",
+      "status": "A",
+      "additions": 1,
+      "deletions": 0
+    },
+    {
+      "path": "f205",
+      "status": "A",
+      "additions": 1,
+      "deletions": 0
+    },
+    {
+      "path": "f206",
+      "status": "A",
+      "additions": 1,
+      "deletions": 0
+    },
+    {
+      "path": "f207",
+      "status": "A",
+      "additions": 1,
+      "deletions": 0
+    },
+    {
+      "path": "f208",
+      "status": "A",
+      "additions": 1,
+      "deletions": 0
+    },
+    {
+      "path": "f209",
+      "status": "A",
+      "additions": 1,
+      "deletions": 0
+    },
+    {
+      "path": "f210",
+      "status": "A",
+      "additions": 1,
+      "deletions": 0
+    },
+    {
+      "path": "f211",
+      "status": "A",
+      "additions": 1,
+      "deletions": 0
+    },
+    {
+      "path": "f212",
+      "status": "A",
+      "additions": 1,
+      "deletions": 0
+    },
+    {
+      "path": "f213",
+      "status": "A",
+      "additions": 1,
+      "deletions": 0
+    },
+    {
+      "path": "f214",
+      "status": "A",
+      "additions": 1,
+      "deletions": 0
+    },
+    {
+      "path": "f215",
+      "status": "A",
+      "additions": 1,
+      "deletions": 0
+    },
+    {
+      "path": "f216",
+      "status": "A",
+      "additions": 1,
+      "deletions": 0
+    },
+    {
+      "path": "f217",
+      "status": "A",
+      "additions": 1,
+      "deletions": 0
+    },
+    {
+      "path": "f218",
+      "status": "A",
+      "additions": 1,
+      "deletions": 0
+    },
+    {
+      "path": "f219",
+      "status": "A",
+      "additions": 1,
+      "deletions": 0
+    },
+    {
+      "path": "f220",
+      "status": "A",
+      "additions": 1,
+      "deletions": 0
+    },
+    {
+      "path": "f221",
+      "status": "A",
+      "additions": 1,
+      "deletions": 0
+    },
+    {
+      "path": "f222",
+      "status": "A",
+      "additions": 1,
+      "deletions": 0
+    },
+    {
+      "path": "f223",
+      "status": "A",
+      "additions": 1,
+      "deletions": 0
+    },
+    {
+      "path": "f224",
+      "status": "A",
+      "additions": 1,
+      "deletions": 0
+    },
+    {
+      "path": "f225",
+      "status": "A",
+      "additions": 1,
+      "deletions": 0
+    },
+    {
+      "path": "f226",
+      "status": "A",
+      "additions": 1,
+      "deletions": 0
+    },
+    {
+      "path": "f227",
+      "status": "A",
+      "additions": 1,
+      "deletions": 0
+    },
+    {
+      "path": "f228",
+      "status": "A",
+      "additions": 1,
+      "deletions": 0
+    },
+    {
+      "path": "f229",
+      "status": "A",
+      "additions": 1,
+      "deletions": 0
+    },
+    {
+      "path": "f230",
+      "status": "A",
+      "additions": 1,
+      "deletions": 0
+    },
+    {
+      "path": "f231",
+      "status": "A",
+      "additions": 1,
+      "deletions": 0
+    },
+    {
+      "path": "f232",
+      "status": "A",
+      "additions": 1,
+      "deletions": 0
+    },
+    {
+      "path": "f233",
+      "status": "A",
+      "additions": 1,
+      "deletions": 0
+    },
+    {
+      "path": "f234",
+      "status": "A",
+      "additions": 1,
+      "deletions": 0
+    },
+    {
+      "path": "f235",
+      "status": "A",
+      "additions": 1,
+      "deletions": 0
+    },
+    {
+      "path": "f236",
+      "status": "A",
+      "additions": 1,
+      "deletions": 0
+    },
+    {
+      "path": "f237",
+      "status": "A",
+      "additions": 1,
+      "deletions": 0
+    },
+    {
+      "path": "f238",
+      "status": "A",
+      "additions": 1,
+      "deletions": 0
+    },
+    {
+      "path": "f239",
+      "status": "A",
+      "additions": 1,
+      "deletions": 0
+    },
+    {
+      "path": "f240",
+      "status": "A",
+      "additions": 1,
+      "deletions": 0
+    },
+    {
+      "path": "f241",
+      "status": "A",
+      "additions": 1,
+      "deletions": 0
+    },
+    {
+      "path": "f242",
+      "status": "A",
+      "additions": 1,
+      "deletions": 0
+    },
+    {
+      "path": "f243",
+      "status": "A",
+      "additions": 1,
+      "deletions": 0
+    },
+    {
+      "path": "f244",
+      "status": "A",
+      "additions": 1,
+      "deletions": 0
+    },
+    {
+      "path": "f245",
+      "status": "A",
+      "additions": 1,
+      "deletions": 0
+    },
+    {
+      "path": "f246",
+      "status": "A",
+      "additions": 1,
+      "deletions": 0
+    },
+    {
+      "path": "f247",
+      "status": "A",
+      "additions": 1,
+      "deletions": 0
+    },
+    {
+      "path": "f248",
+      "status": "A",
+      "additions": 1,
+      "deletions": 0
+    },
+    {
+      "path": "f249",
+      "status": "A",
+      "additions": 1,
+      "deletions": 0
+    },
+    {
+      "path": "f250",
+      "status": "A",
+      "additions": 1,
+      "deletions": 0
+    },
+    {
+      "path": "f251",
+      "status": "A",
+      "additions": 1,
+      "deletions": 0
+    },
+    {
+      "path": "f252",
+      "status": "A",
+      "additions": 1,
+      "deletions": 0
+    },
+    {
+      "path": "f253",
+      "status": "A",
+      "additions": 1,
+      "deletions": 0
+    },
+    {
+      "path": "f254",
+      "status": "A",
+      "additions": 1,
+      "deletions": 0
+    },
+    {
+      "path": "f255",
+      "status": "A",
+      "additions": 1,
+      "deletions": 0
+    },
+    {
+      "path": "f256",
+      "status": "A",
+      "additions": 1,
+      "deletions": 0
+    },
+    {
+      "path": "f257",
+      "status": "A",
+      "additions": 1,
+      "deletions": 0
+    },
+    {
+      "path": "f258",
+      "status": "A",
+      "additions": 1,
+      "deletions": 0
+    },
+    {
+      "path": "f259",
+      "status": "A",
+      "additions": 1,
+      "deletions": 0
+    },
+    {
+      "path": "f260",
+      "status": "A",
+      "additions": 1,
+      "deletions": 0
+    },
+    {
+      "path": "f261",
+      "status": "A",
+      "additions": 1,
+      "deletions": 0
+    },
+    {
+      "path": "f262",
+      "status": "A",
+      "additions": 1,
+      "deletions": 0
+    },
+    {
+      "path": "f263",
+      "status": "A",
+      "additions": 1,
+      "deletions": 0
+    },
+    {
+      "path": "f264",
+      "status": "A",
+      "additions": 1,
+      "deletions": 0
+    },
+    {
+      "path": "f265",
+      "status": "A",
+      "additions": 1,
+      "deletions": 0
+    },
+    {
+      "path": "f266",
+      "status": "A",
+      "additions": 1,
+      "deletions": 0
+    },
+    {
+      "path": "f267",
+      "status": "A",
+      "additions": 1,
+      "deletions": 0
+    },
+    {
+      "path": "f268",
+      "status": "A",
+      "additions": 1,
+      "deletions": 0
+    },
+    {
+      "path": "f269",
+      "status": "A",
+      "additions": 1,
+      "deletions": 0
+    },
+    {
+      "path": "f270",
+      "status": "A",
+      "additions": 1,
+      "deletions": 0
+    },
+    {
+      "path": "f271",
+      "status": "A",
+      "additions": 1,
+      "deletions": 0
+    },
+    {
+      "path": "f272",
+      "status": "A",
+      "additions": 1,
+      "deletions": 0
+    },
+    {
+      "path": "f273",
+      "status": "A",
+      "additions": 1,
+      "deletions": 0
+    },
+    {
+      "path": "f274",
+      "status": "A",
+      "additions": 1,
+      "deletions": 0
+    },
+    {
+      "path": "f275",
+      "status": "A",
+      "additions": 1,
+      "deletions": 0
+    },
+    {
+      "path": "f276",
+      "status": "A",
+      "additions": 1,
+      "deletions": 0
+    },
+    {
+      "path": "f277",
+      "status": "A",
+      "additions": 1,
+      "deletions": 0
+    },
+    {
+      "path": "f278",
+      "status": "A",
+      "additions": 1,
+      "deletions": 0
+    },
+    {
+      "path": "f279",
+      "status": "A",
+      "additions": 1,
+      "deletions": 0
+    },
+    {
+      "path": "f280",
+      "status": "A",
+      "additions": 1,
+      "deletions": 0
+    },
+    {
+      "path": "f281",
+      "status": "A",
+      "additions": 1,
+      "deletions": 0
+    },
+    {
+      "path": "f282",
+      "status": "A",
+      "additions": 1,
+      "deletions": 0
+    },
+    {
+      "path": "f283",
+      "status": "A",
+      "additions": 1,
+      "deletions": 0
+    },
+    {
+      "path": "f284",
+      "status": "A",
+      "additions": 1,
+      "deletions": 0
+    },
+    {
+      "path": "f285",
+      "status": "A",
+      "additions": 1,
+      "deletions": 0
+    },
+    {
+      "path": "f286",
+      "status": "A",
+      "additions": 1,
+      "deletions": 0
+    },
+    {
+      "path": "f287",
+      "status": "A",
+      "additions": 1,
+      "deletions": 0
+    },
+    {
+      "path": "f288",
+      "status": "A",
+      "additions": 1,
+      "deletions": 0
+    },
+    {
+      "path": "f289",
+      "status": "A",
+      "additions": 1,
+      "deletions": 0
+    },
+    {
+      "path": "f290",
+      "status": "A",
+      "additions": 1,
+      "deletions": 0
+    },
+    {
+      "path": "f291",
+      "status": "A",
+      "additions": 1,
+      "deletions": 0
+    },
+    {
+      "path": "f292",
+      "status": "A",
+      "additions": 1,
+      "deletions": 0
+    },
+    {
+      "path": "f293",
+      "status": "A",
+      "additions": 1,
+      "deletions": 0
+    },
+    {
+      "path": "f294",
+      "status": "A",
+      "additions": 1,
+      "deletions": 0
+    },
+    {
+      "path": "f295",
+      "status": "A",
+      "additions": 1,
+      "deletions": 0
+    },
+    {
+      "path": "f296",
+      "status": "A",
+      "additions": 1,
+      "deletions": 0
+    },
+    {
+      "path": "f297",
+      "status": "A",
+      "additions": 1,
+      "deletions": 0
+    },
+    {
+      "path": "f298",
+      "status": "A",
+      "additions": 1,
+      "deletions": 0
+    },
+    {
+      "path": "f299",
+      "status": "A",
+      "additions": 1,
+      "deletions": 0
+    },
+    {
+      "path": "f300",
+      "status": "A",
+      "additions": 1,
+      "deletions": 0
+    }
+  ],
+  "truncated": false,
+  "totals": {
+    "files": 2,
+    "additions": 12,
+    "deletions": 3
+  }
+}

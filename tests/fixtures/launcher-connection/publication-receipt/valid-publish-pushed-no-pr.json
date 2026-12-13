@@ -1,0 +1,17 @@
+{
+  "commandKey": "factory-publish:a214b5e7-0fa3-419f-a2b5-a74aa3652c74:82e09eb88765:1",
+  "command": "publish-branch",
+  "app": "calculator-j",
+  "repo": "chaimoul-group/calculator-j",
+  "branch": "feature/CALC-1-button-color-palette",
+  "sha": "0123456789abcdef0123456789abcdef01234567",
+  "draft": false,
+  "state": "pushed",
+  "pushed": true,
+  "pullRequest": null,
+  "exitCode": 5,
+  "reason": "pushed, merge request not created: the remote answer carried no merge request URL. Open it by hand: https://gitlab.com/x",
+  "startedAt": "2026-12-13T10:00:00.000Z",
+  "finishedAt": "2026-12-13T10:00:05.000Z",
+  "manualLink": "https://gitlab.com/x/-/merge_requests/new"
+}

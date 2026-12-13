@@ -1,0 +1,9 @@
+{
+  "name": "legacy",
+  "complete": false,
+  "forge": {
+    "kind": "gitlab",
+    "host": "gitlab.com"
+  },
+  "reason": "no identity, no attribution"
+}

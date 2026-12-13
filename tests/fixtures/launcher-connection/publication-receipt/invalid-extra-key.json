@@ -1,0 +1,20 @@
+{
+  "commandKey": "factory-publish:a214b5e7-0fa3-419f-a2b5-a74aa3652c74:82e09eb88765:1",
+  "command": "publish-branch",
+  "app": "calculator-j",
+  "repo": "chaimoul-group/calculator-j",
+  "branch": "feature/CALC-1-button-color-palette",
+  "sha": "0123456789abcdef0123456789abcdef01234567",
+  "draft": false,
+  "state": "pr-opened",
+  "pushed": true,
+  "pullRequest": {
+    "number": 1,
+    "url": "https://gitlab.com/chaimoul-group/calculator-j/-/merge_requests/1"
+  },
+  "exitCode": 0,
+  "reason": "merge request opened.",
+  "startedAt": "2026-12-13T10:00:00.000Z",
+  "finishedAt": "2026-12-13T10:00:05.000Z",
+  "token": "ghp_secret"
+}

@@ -80,6 +80,11 @@ export type { VerificationRecord, VerificationCriterion, VerificationFinding, Ve
 export type { VerificationRequest } from "./verification-request";
 export type { VerificationResult, VerificationOutcome } from "./verification-result";
 export type { ChecksReadResult, RequiredCheckState } from "./checks-read-result";
+export type { LauncherConnection } from "./launcher-connection";
+export type { LauncherConnectionTest } from "./launcher-connection-test";
+export type { LauncherConnectionRun } from "./launcher-connection-run";
+export type { LauncherBranchStatus } from "./launcher-branch-status";
+export type { LauncherPublicationReceipt, PublishDiscardReceipt, MergeReceipt } from "./launcher-publication-receipt";
 export type { AppDescriptor } from "./app-descriptor";
 export type { PlannerBriefProjectRequest } from "./planner-brief-project-request";
 export type { PlannerBriefProjectResponse } from "./planner-brief-project-response";

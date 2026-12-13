@@ -1,0 +1,43 @@
+{
+  "app": "calculator-j",
+  "branch": "feature/CALC-1-button-color-palette",
+  "exists": false,
+  "headSha": "0123456789abcdef0123456789abcdef01234567",
+  "baseBranch": "main",
+  "baseSha": "fedcba9876543210fedcba9876543210fedcba98",
+  "baseFetchedAt": "2026-12-13T10:00:00.000Z",
+  "mergeBase": "fedcba9876543210fedcba9876543210fedcba98",
+  "ahead": 2,
+  "behind": 0,
+  "clean": true,
+  "checkedOut": true,
+  "onRemote": false,
+  "clonePath": "C:\\Users\\owner\\apps\\calculator-j",
+  "workspace": {
+    "path": "C:\\Temp\\ws\\t1",
+    "kind": "task-worktree",
+    "state": "active",
+    "id": "ws-1",
+    "task": "CALC-1"
+  },
+  "files": [
+    {
+      "path": "src/palette.js",
+      "status": "M",
+      "additions": 12,
+      "deletions": 3
+    },
+    {
+      "path": "logo.png",
+      "status": "A",
+      "additions": null,
+      "deletions": null
+    }
+  ],
+  "truncated": false,
+  "totals": {
+    "files": 2,
+    "additions": 12,
+    "deletions": 3
+  }
+}

@@ -131,6 +131,12 @@ export type { VerificationRecord, VerificationCriterion, VerificationFinding, Ve
 export type { VerificationRequest } from "./verification-request";
 export type { VerificationResult, VerificationOutcome } from "./verification-result";
 export type { ChecksReadResult, RequiredCheckState } from "./checks-read-result";
+// Launcher connection shapes (demand conventions-20261213-contracts-launcher-connection-shapes, Factory roadmap Phase 1 reduced).
+export type { LauncherConnection } from "./launcher-connection";
+export type { LauncherConnectionTest } from "./launcher-connection-test";
+export type { LauncherConnectionRun } from "./launcher-connection-run";
+export type { LauncherBranchStatus } from "./launcher-branch-status";
+export type { LauncherPublicationReceipt, PublishDiscardReceipt, MergeReceipt } from "./launcher-publication-receipt";
 
 // app.descriptor (app.yaml) — distinct from app.manifest.
 export type { AppDescriptor } from "./app-descriptor";

@@ -1,0 +1,10 @@
+{
+  "name": "client-acme",
+  "complete": true,
+  "forge": {
+    "kind": "github",
+    "host": "github.com"
+  },
+  "sshKey": "/home/owner/.ssh/acme_ed25519",
+  "attribution": "named"
+}

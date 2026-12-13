@@ -1,0 +1,14 @@
+{
+  "name": "client-acme",
+  "complete": false,
+  "forge": {
+    "kind": "github",
+    "host": "github.com"
+  },
+  "identity": {
+    "name": "Acme Dev",
+    "email": "dev@acme.example"
+  },
+  "sshKey": "/home/owner/.ssh/acme_ed25519",
+  "reason": "attribution is not set"
+}

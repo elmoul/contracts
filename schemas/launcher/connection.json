@@ -1,0 +1,91 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://platform/contracts/launcher/connection",
+  "title": "LauncherConnection",
+  "description": "One client connection record kept by `launcher` (`launcher.connection/1`): who an app's commits are made as, and which forge account and SSH key the owner expects to push with. Factory roadmap Phase 1 reduced (D166, D127 extension 2026-12-10). Fulfils demand `conventions-20261213-contracts-launcher-connection-shapes`.\n\n**No secret value ever appears in this record.** `sshKey` is the absolute path of a key file on the launcher's host, never the key. `readToken.path` is the absolute path of a file outside any repository, a reference and never the token. Nothing here may carry a password, a token, a private key or a key passphrase, and a reader that finds one must treat the record as invalid.\n\n**`name`** is the value an app puts in `app.descriptor` `code.credential` to select this connection.\n\n**Complete.** `identity` (name and e-mail, both required once present), `sshKey` and `attribution` are all optional in the record so an incomplete connection can be stored and shown; `complete` is derived and is true only when `identity`, `sshKey` and `attribution` are all present. `attribution` has no default: absent means the connection is incomplete. `named` means commits carry the connection's identity as author and committer with the agent named in the trailer; `not-named` means they carry the identity alone. A run on an app that names an incomplete connection is refused (see `launcher.connection-run`).\n\n**Source.** `connections` is a record created through the launcher's connection store; `legacy-credentials` is one derived from the older `credentials.json` entry of the same name, which carries no identity, so it is never complete until the owner completes it.\n\nForges with a port in the host name, and HTTPS token access, are out of scope: `forge.host` is a lowercase DNS name without a port.\n\n**Conditional rule in this schema** (`if`/`then`; generated TypeScript and Python types do not enforce it): `complete: true` requires `identity`, `sshKey` and `attribution`.",
+  "type": "object",
+  "required": ["name", "forge", "account", "complete", "source", "createdAt", "updatedAt"],
+  "additionalProperties": false,
+  "properties": {
+    "name": {
+      "type": "string",
+      "pattern": "^[a-z][a-z0-9-]*$",
+      "maxLength": 64,
+      "description": "The connection's name: the value apps put in `app.descriptor` `code.credential`."
+    },
+    "forge": {
+      "type": "object",
+      "description": "The forge the connection pushes to.",
+      "required": ["kind", "host"],
+      "additionalProperties": false,
+      "properties": {
+        "kind": {
+          "type": "string",
+          "enum": ["github", "gitlab"],
+          "description": "Which forge software."
+        },
+        "host": {
+          "type": "string",
+          "pattern": "^[a-z0-9]([a-z0-9-]*[a-z0-9])?(\\.[a-z0-9]([a-z0-9-]*[a-z0-9])?)*$",
+          "maxLength": 253,
+          "description": "The forge's host name: lowercase DNS name, no port, no scheme, no path (for example `github.com`)."
+        }
+      }
+    },
+    "account": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 100,
+      "description": "The forge user name the owner expects this connection to authenticate as. The Test compares it with the account the forge reports."
+    },
+    "identity": {
+      "type": "object",
+      "description": "The git identity commits are made as. Both fields are required once the block is present; the block itself is absent while the connection is being set up.",
+      "required": ["name", "email"],
+      "additionalProperties": false,
+      "properties": {
+        "name": { "type": "string", "minLength": 1, "maxLength": 200, "description": "Git author and committer name." },
+        "email": { "type": "string", "minLength": 3, "maxLength": 254, "pattern": "^[^\\s@]+@[^\\s@]+$", "description": "Git author and committer e-mail." }
+      }
+    },
+    "sshKey": {
+      "type": "string",
+      "minLength": 1,
+      "pattern": "^(/|[A-Za-z]:[\\\\/])",
+      "description": "Absolute path of the SSH private key file on the launcher's host (POSIX or Windows drive path). The path only, never the key."
+    },
+    "readToken": {
+      "type": "object",
+      "description": "Optional reference to a read-only forge token. A reference, never the token.",
+      "required": ["path"],
+      "additionalProperties": false,
+      "properties": {
+        "path": {
+          "type": "string",
+          "minLength": 1,
+          "pattern": "^(/|[A-Za-z]:[\\\\/])",
+          "description": "Absolute path of a file holding the token, outside any repository. The path only, never the token."
+        }
+      }
+    },
+    "attribution": {
+      "type": "string",
+      "enum": ["named", "not-named"],
+      "description": "Whether commits name the agent. No default: absent means the connection is incomplete."
+    },
+    "complete": {
+      "type": "boolean",
+      "description": "Derived by the launcher, never set by a client: true only when `identity`, `sshKey` and `attribution` are all present."
+    },
+    "source": {
+      "type": "string",
+      "enum": ["connections", "legacy-credentials"],
+      "description": "Where the record comes from: the connection store, or an older credentials.json entry of the same name."
+    },
+    "createdAt": { "type": "string", "format": "date-time", "description": "When the record was first stored." },
+    "updatedAt": { "type": "string", "format": "date-time", "description": "When the record last changed." },
+    "testedAt": { "type": "string", "format": "date-time", "description": "When the last Test (`launcher.connection-test`) finished. Absent when never tested." }
+  },
+  "if": { "properties": { "complete": { "const": true } }, "required": ["complete"] },
+  "then": { "required": ["identity", "sshKey", "attribution"] }
+}

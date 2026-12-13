@@ -1,0 +1,73 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://platform/contracts/launcher/connection-run",
+  "title": "LauncherConnectionRun",
+  "description": "What `agent-runner` reads from `launcher` before a run on an app whose descriptor names a connection (`code.credential`) (`launcher.connection-run/1`): only the facts a run needs to commit as the right identity, and nothing else. Factory roadmap Phase 1 reduced (D166). Fulfils demand `conventions-20261213-contracts-launcher-connection-shapes`.\n\n**No token and no token path appear here**, and no secret value of any kind. `sshKey` is the path of the key file, never the key.\n\nWhen `complete` is false the run is refused, and `reason` says why in one short line (for example that the identity or attribution is missing). When `complete` is true, `identity`, `sshKey` and `attribution` are all present. Absent `attribution` is never defaulted.\n\n**Conditional rule in this schema** (`if`/`then`; generated TypeScript and Python types do not enforce it): `complete: true` requires `identity`, `sshKey` and `attribution`; `complete: false` requires `reason`.",
+  "type": "object",
+  "required": ["name", "complete", "forge"],
+  "additionalProperties": false,
+  "properties": {
+    "name": {
+      "type": "string",
+      "pattern": "^[a-z][a-z0-9-]*$",
+      "maxLength": 64,
+      "description": "The connection's name (`launcher.connection` `name`)."
+    },
+    "complete": {
+      "type": "boolean",
+      "description": "True only when identity, sshKey and attribution are all present (`launcher.connection` `complete`)."
+    },
+    "identity": {
+      "type": "object",
+      "description": "The git identity the run commits as. Present when the connection has one.",
+      "required": ["name", "email"],
+      "additionalProperties": false,
+      "properties": {
+        "name": { "type": "string", "minLength": 1, "maxLength": 200, "description": "Git author and committer name." },
+        "email": { "type": "string", "minLength": 3, "maxLength": 254, "pattern": "^[^\\s@]+@[^\\s@]+$", "description": "Git author and committer e-mail." }
+      }
+    },
+    "forge": {
+      "type": "object",
+      "description": "The forge the connection pushes to.",
+      "required": ["kind", "host"],
+      "additionalProperties": false,
+      "properties": {
+        "kind": { "type": "string", "enum": ["github", "gitlab"], "description": "Which forge software." },
+        "host": {
+          "type": "string",
+          "pattern": "^[a-z0-9]([a-z0-9-]*[a-z0-9])?(\\.[a-z0-9]([a-z0-9-]*[a-z0-9])?)*$",
+          "maxLength": 253,
+          "description": "Lowercase DNS name, no port."
+        }
+      }
+    },
+    "sshKey": {
+      "type": "string",
+      "minLength": 1,
+      "pattern": "^(/|[A-Za-z]:[\\\\/])",
+      "description": "Absolute path of the SSH private key file. The path only, never the key."
+    },
+    "attribution": {
+      "type": "string",
+      "enum": ["named", "not-named"],
+      "description": "Whether commits name the agent. Absent when the connection never chose one; never defaulted."
+    },
+    "reason": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 300,
+      "description": "Why the connection is not complete. Required when `complete` is false."
+    }
+  },
+  "allOf": [
+    {
+      "if": { "properties": { "complete": { "const": true } }, "required": ["complete"] },
+      "then": { "required": ["identity", "sshKey", "attribution"] }
+    },
+    {
+      "if": { "properties": { "complete": { "const": false } }, "required": ["complete"] },
+      "then": { "required": ["reason"] }
+    }
+  ]
+}

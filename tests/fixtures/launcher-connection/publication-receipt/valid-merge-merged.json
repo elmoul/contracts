@@ -1,0 +1,16 @@
+{
+  "ok": true,
+  "command": "merge-pull-request",
+  "commandKey": "factory-merge:095f16ee-154c-46ce-82e5-30dd2bcf5290:f9d7bef43328:2",
+  "app": "note-taker",
+  "repo": "elmoul/note-taker",
+  "number": 18,
+  "sha": "0123456789abcdef0123456789abcdef01234567",
+  "base": "master",
+  "state": "merged",
+  "code": "merged",
+  "reason": "pull request #18 merged into master with a merge commit",
+  "mergeCommit": "fedcba9876543210fedcba9876543210fedcba98",
+  "time": "2026-12-13T10:00:00.000Z",
+  "exitCode": 0
+}

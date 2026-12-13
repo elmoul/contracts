@@ -1,0 +1,69 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://platform/contracts/launcher/connection-test",
+  "title": "LauncherConnectionTest",
+  "description": "The result of testing one launcher connection (`launcher.connection-test/1`) against its forge. Factory roadmap Phase 1 reduced (D166). Fulfils demand `conventions-20261213-contracts-launcher-connection-shapes`.\n\nFour answers: `whoAmI` (which account the forge says the connection is), `read` (the repository can be read), `push` and `email` (the identity's e-mail belongs to the account). **`push` is a dry run that writes nothing**: no branch, tag or commit reaches the forge. Each answer's `result` is `ok`, `failed` or `not-checked`. **`not-checked` is never counted as `ok`**: a reader that wants to say the connection works needs every answer it relies on to be `ok`, and a `not-checked` answer is a gap, not a pass (for example `email` is `not-checked` when the forge offers no way to read the account's e-mails with the credentials held).\n\n`detail` is the forge's own words, bounded to 300 characters and scrubbed of file paths and tokens before it is stored. `observed` is what the forge reported: for `whoAmI` the account name, for `email` the address checked.\n\nNo secret value ever appears in this record.",
+  "type": "object",
+  "required": ["connection", "repository", "startedAt", "finishedAt", "whoAmI", "read", "push", "email"],
+  "additionalProperties": false,
+  "properties": {
+    "connection": {
+      "type": "string",
+      "pattern": "^[a-z][a-z0-9-]*$",
+      "maxLength": 64,
+      "description": "The name of the connection tested (`launcher.connection` `name`)."
+    },
+    "repository": {
+      "type": "string",
+      "pattern": "^[A-Za-z0-9._-]+(/[A-Za-z0-9._-]+)+$",
+      "maxLength": 200,
+      "description": "The repository the test ran against, as a host-neutral slug (`owner/name` or `group/subgroup/project`), with no host and no scheme."
+    },
+    "startedAt": { "type": "string", "format": "date-time", "description": "When the Test started." },
+    "finishedAt": { "type": "string", "format": "date-time", "description": "When the Test finished." },
+    "whoAmI": {
+      "type": "object",
+      "description": "Which account the forge says the connection authenticates as. `observed` is that account name; the Test compares it with `launcher.connection` `account`.",
+      "required": ["result"],
+      "additionalProperties": false,
+      "properties": {
+        "result": { "type": "string", "enum": ["ok", "failed", "not-checked"], "description": "`not-checked` is never counted as `ok`." },
+        "detail": { "type": "string", "maxLength": 300, "description": "The forge's own words, bounded, scrubbed of paths and tokens." },
+        "observed": { "type": "string", "maxLength": 200, "description": "The account the forge reported." }
+      }
+    },
+    "read": {
+      "type": "object",
+      "description": "Whether the connection can read the repository.",
+      "required": ["result"],
+      "additionalProperties": false,
+      "properties": {
+        "result": { "type": "string", "enum": ["ok", "failed", "not-checked"], "description": "`not-checked` is never counted as `ok`." },
+        "detail": { "type": "string", "maxLength": 300, "description": "The forge's own words, bounded, scrubbed of paths and tokens." },
+        "observed": { "type": "string", "maxLength": 200, "description": "What the check observed, when it has something to say." }
+      }
+    },
+    "push": {
+      "type": "object",
+      "description": "Whether the connection may push to the repository. A dry run that writes nothing: no branch, tag or commit reaches the forge.",
+      "required": ["result"],
+      "additionalProperties": false,
+      "properties": {
+        "result": { "type": "string", "enum": ["ok", "failed", "not-checked"], "description": "`not-checked` is never counted as `ok`." },
+        "detail": { "type": "string", "maxLength": 300, "description": "The forge's own words, bounded, scrubbed of paths and tokens." },
+        "observed": { "type": "string", "maxLength": 200, "description": "What the check observed, when it has something to say." }
+      }
+    },
+    "email": {
+      "type": "object",
+      "description": "Whether the identity's e-mail belongs to the account. `observed` is the address checked.",
+      "required": ["result"],
+      "additionalProperties": false,
+      "properties": {
+        "result": { "type": "string", "enum": ["ok", "failed", "not-checked"], "description": "`not-checked` is never counted as `ok`." },
+        "detail": { "type": "string", "maxLength": 300, "description": "The forge's own words, bounded, scrubbed of paths and tokens." },
+        "observed": { "type": "string", "maxLength": 254, "description": "The e-mail address checked." }
+      }
+    }
+  }
+}

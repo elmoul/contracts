@@ -1,0 +1,22 @@
+{
+  "connection": "client-acme",
+  "repository": "acme/shop",
+  "startedAt": "2026-12-13T10:00:00.000Z",
+  "finishedAt": "2026-12-13T10:00:05.000Z",
+  "whoAmI": {
+    "result": "failed",
+    "detail": "Permission denied (publickey).",
+    "observed": "someone-else"
+  },
+  "read": {
+    "result": "not-checked"
+  },
+  "push": {
+    "result": "not-checked"
+  },
+  "email": {
+    "result": "not-checked",
+    "detail": "the forge offers no e-mail read with these credentials",
+    "observed": "dev@acme.example"
+  }
+}

@@ -1,0 +1,21 @@
+{
+  "connection": "client-acme",
+  "repository": "shop",
+  "startedAt": "2026-12-13T10:00:00.000Z",
+  "finishedAt": "2026-12-13T10:00:05.000Z",
+  "whoAmI": {
+    "result": "ok",
+    "observed": "acme-dev"
+  },
+  "read": {
+    "result": "ok"
+  },
+  "push": {
+    "result": "ok",
+    "detail": "dry run: Everything up-to-date"
+  },
+  "email": {
+    "result": "ok",
+    "observed": "dev@acme.example"
+  }
+}

@@ -1,0 +1,114 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://platform/contracts/launcher/branch-status",
+  "title": "LauncherBranchStatus",
+  "description": "What `launcher` answers on `GET /api/apps/<app>/branches/<branch>` for a branch that exists (`launcher.branch-status/1`): what an unpushed task branch of an app contains, from local refs only (no network, no file contents). The fields are those `branches.js` `branchStatus` returns, plus `workspace` as `workspaces.enrich` completes it, plus the new optional `identity` block. Factory roadmap Phase 1 reduced (D166). Fulfils demand `conventions-20261213-contracts-launcher-connection-shapes`. Factory reads this today without a schema (`hold.py`, `task_hold.py`).\n\n**Not this schema.** A branch the clone does not have is answered HTTP 404 with `{exists: false, error: {code: unknown_branch, message}}`, and other refusals (bad app or branch name, unknown app) with `{error: {code, message}}`; neither is a `launcher.branch-status`.\n\n**Facts.** `headSha` is the local branch head. `baseBranch` is the app's integration branch; `baseSha` is its remote-tracking tip, null when the clone has none; `baseFetchedAt` is when that ref was last fetched (null when unknown); `mergeBase`, `ahead` and `behind` are null when there is no base to compare. `clean` is the working tree of the tree that holds the branch (null when git could not say). `checkedOut` is whether any tree holds the branch (null when git could not say). `onRemote` is whether `origin/<branch>` is at `headSha`. `files` lists at most 300 changed files (`truncated` is true past that) and `totals` counts every changed file; `filesUnreadable` is present and true only when the diff could not be read. `workspace` is the tree that holds the branch, null when none; for a task worktree `state` is the agent-runner's word, `unknown` (with `note`) when the runner is unreachable or has no record.\n\n**`identity`** (new) is the result of checking every commit of the branch not on the base against the connection the app names (`code.credential`): `ok` is true only when `offending` is empty; `checked` is how many commits were examined; each offender gives the commit, its author and committer, and `reason`: `author` (author is not the connection's identity), `committer` (committer is not), or `attribution` (the commit's attribution disagrees with the connection's `attribution` setting). The block is absent when the app names no connection. A reader treats an absent block as \"nothing was checked\", never as \"identity is fine\" for an app that does name a connection.\n\nNo secret value ever appears in this record.",
+  "type": "object",
+  "required": ["app", "branch", "exists", "headSha", "baseBranch", "baseSha", "baseFetchedAt", "mergeBase", "ahead", "behind", "clean", "checkedOut", "onRemote", "clonePath", "workspace", "files", "truncated", "totals"],
+  "additionalProperties": false,
+  "properties": {
+    "app": { "type": "string", "pattern": "^[a-z][a-z0-9-]{1,79}$", "description": "The app's registry name." },
+    "branch": { "type": "string", "minLength": 1, "description": "The task branch asked about (`feature/<TRACKER-KEY>[-slug]`)." },
+    "exists": { "const": true, "description": "Always true in this answer; a missing branch is the 404 described above." },
+    "headSha": { "type": "string", "pattern": "^[0-9a-f]{40}$", "description": "The local branch head." },
+    "baseBranch": { "type": "string", "minLength": 1, "description": "The app's integration branch." },
+    "baseSha": { "type": ["string", "null"], "pattern": "^[0-9a-f]{40}$", "description": "Tip of `refs/remotes/origin/<baseBranch>` in the clone; null when the clone has none." },
+    "baseFetchedAt": { "type": ["string", "null"], "format": "date-time", "description": "When the base ref was last fetched; null when unknown." },
+    "mergeBase": { "type": ["string", "null"], "pattern": "^[0-9a-f]{40}$", "description": "Merge base of the branch and the base; null when there is no base to compare." },
+    "ahead": { "type": ["integer", "null"], "minimum": 0, "description": "Commits on the branch not on the base; null when there is no base to compare." },
+    "behind": { "type": ["integer", "null"], "minimum": 0, "description": "Commits on the base not on the branch; null when there is no base to compare." },
+    "clean": { "type": ["boolean", "null"], "description": "True when the tree holding the branch has no uncommitted or untracked changes; null when git could not say." },
+    "checkedOut": { "type": ["boolean", "null"], "description": "True when some working tree holds the branch; null when git could not say." },
+    "onRemote": { "type": "boolean", "description": "True when `origin/<branch>` is at `headSha`." },
+    "clonePath": { "type": "string", "minLength": 1, "description": "Path of the app's clone on the launcher's host." },
+    "workspace": {
+      "type": ["object", "null"],
+      "description": "The working tree that holds the branch; null when none does.",
+      "required": ["path", "kind", "state"],
+      "additionalProperties": false,
+      "properties": {
+        "path": { "type": "string", "minLength": 1, "description": "Path of the tree." },
+        "kind": { "type": "string", "enum": ["clone", "task-worktree", "linked-worktree"], "description": "Which kind of tree holds the branch." },
+        "state": { "type": "string", "description": "For a task worktree the agent-runner's state (`active`, `parked`, `releasable`, `orphan`, or `unknown` when the runner cannot say); `checked-out` for any other tree." },
+        "id": { "type": "string", "description": "The agent-runner's workspace id, present once the runner has answered for a task worktree." },
+        "task": { "description": "The agent-runner's task reference for the workspace, present with `id`; its shape is the runner's." },
+        "note": { "type": "string", "description": "Why `state` is `unknown`, when it is." }
+      }
+    },
+    "files": {
+      "type": "array",
+      "maxItems": 300,
+      "description": "The changed files between the merge base and the head, at most 300.",
+      "items": {
+        "type": "object",
+        "required": ["path", "status", "additions", "deletions"],
+        "additionalProperties": false,
+        "properties": {
+          "path": { "type": "string", "minLength": 1, "description": "Repository-relative path." },
+          "status": { "type": "string", "minLength": 1, "maxLength": 1, "description": "git's one-letter name-status (`A`, `M`, `D`, `T`, ...)." },
+          "additions": { "type": ["integer", "null"], "minimum": 0, "description": "Lines added; null for a binary file." },
+          "deletions": { "type": ["integer", "null"], "minimum": 0, "description": "Lines deleted; null for a binary file." }
+        }
+      }
+    },
+    "truncated": { "type": "boolean", "description": "True when more than 300 files changed and `files` holds the first 300." },
+    "totals": {
+      "type": "object",
+      "description": "Counts over `files` as listed.",
+      "required": ["files", "additions", "deletions"],
+      "additionalProperties": false,
+      "properties": {
+        "files": { "type": "integer", "minimum": 0, "description": "Changed files." },
+        "additions": { "type": "integer", "minimum": 0, "description": "Lines added." },
+        "deletions": { "type": "integer", "minimum": 0, "description": "Lines deleted." }
+      }
+    },
+    "filesUnreadable": { "const": true, "description": "Present and true only when the diff could not be read, so `files` is empty for want of a reading, not for want of changes." },
+    "identity": {
+      "type": "object",
+      "description": "New. The identity check of the branch's commits against the app's connection; absent when the app names no connection.",
+      "required": ["connection", "ok", "checked", "offending"],
+      "additionalProperties": false,
+      "properties": {
+        "connection": { "type": "string", "pattern": "^[a-z][a-z0-9-]*$", "maxLength": 64, "description": "The connection the app names (`launcher.connection` `name`)." },
+        "ok": { "type": "boolean", "description": "True only when `offending` is empty." },
+        "checked": { "type": "integer", "minimum": 0, "description": "How many commits were examined." },
+        "offending": {
+          "type": "array",
+          "description": "The commits that do not match the connection.",
+          "items": {
+            "type": "object",
+            "required": ["sha", "author", "committer", "reason"],
+            "additionalProperties": false,
+            "properties": {
+              "sha": { "type": "string", "pattern": "^[0-9a-f]{40}$", "description": "The commit." },
+              "author": {
+                "type": "object",
+                "required": ["name", "email"],
+                "additionalProperties": false,
+                "properties": { "name": { "type": "string", "description": "Author name as recorded." }, "email": { "type": "string", "description": "Author e-mail as recorded." } }
+              },
+              "committer": {
+                "type": "object",
+                "required": ["name", "email"],
+                "additionalProperties": false,
+                "properties": { "name": { "type": "string", "description": "Committer name as recorded." }, "email": { "type": "string", "description": "Committer e-mail as recorded." } }
+              },
+              "reason": { "type": "string", "enum": ["author", "committer", "attribution"], "description": "What does not match: the author, the committer, or the attribution setting." }
+            }
+          }
+        }
+      }
+    }
+  },
+  "allOf": [
+    {
+      "if": { "properties": { "identity": { "properties": { "ok": { "const": true } }, "required": ["ok"] } }, "required": ["identity"] },
+      "then": { "properties": { "identity": { "properties": { "offending": { "maxItems": 0 } } } } }
+    },
+    {
+      "if": { "properties": { "identity": { "properties": { "ok": { "const": false } }, "required": ["ok"] } }, "required": ["identity"] },
+      "then": { "properties": { "identity": { "properties": { "offending": { "minItems": 1 } } } } }
+    }
+  ]
+}

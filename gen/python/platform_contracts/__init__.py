@@ -65,6 +65,11 @@ from platform_contracts.launcher import (
     command_result,
     command_error,
     checks_read_result,
+    connection as launcher_connection,
+    connection_test as launcher_connection_test,
+    connection_run as launcher_connection_run,
+    branch_status as launcher_branch_status,
+    publication_receipt as launcher_publication_receipt,
 )
 from platform_contracts.youtrack import (
     planner_project,
@@ -175,6 +180,11 @@ __all__ = [
     "command_result",
     "command_error",
     "checks_read_result",
+    "launcher_connection",
+    "launcher_connection_test",
+    "launcher_connection_run",
+    "launcher_branch_status",
+    "launcher_publication_receipt",
     "planner_project",
     "planner_model",
     "planner_plan_request",
