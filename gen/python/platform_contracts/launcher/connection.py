@@ -86,7 +86,9 @@ class LauncherConnection(BaseModel):
             pattern='^[a-z][a-z0-9-]*$',
         ),
     ]
-    forge: Annotated[Forge, Field(description='The forge the connection pushes to.')]
+    forge: Annotated[
+        Forge | None, Field(description='The forge the connection pushes to.')
+    ] = None
     account: Annotated[
         str,
         Field(
@@ -94,7 +96,7 @@ class LauncherConnection(BaseModel):
             max_length=100,
             min_length=1,
         ),
-    ]
+    ] = None
     identity: Annotated[
         Identity | None,
         Field(

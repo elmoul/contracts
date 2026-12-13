@@ -16,7 +16,9 @@
  *
  * Forges with a port in the host name, and HTTPS token access, are out of scope: `forge.host` is a lowercase DNS name without a port.
  *
- * **Conditional rule in this schema** (`if`/`then`; generated TypeScript and Python types do not enforce it): `complete: true` requires `identity`, `sshKey` and `attribution`.
+ * **Legacy entries (v0.75.1).** `forge` and `account` are required only when `source` is `connections` or `complete` is true. A `legacy-credentials` record with `complete` false carries only `name`, `sshKey`, `complete`, `source`, `createdAt` and `updatedAt`: the older `credentials.json` entry has a name and a key path and nothing else, and the launcher must not invent a forge or an account for it.
+ *
+ * **Conditional rules in this schema** (`allOf` of `if`/`then`; generated TypeScript, Python and Java types do not enforce them): `complete: true` requires `identity`, `sshKey` and `attribution`; `source: connections` or `complete: true` requires `forge` and `account`.
  */
 export interface LauncherConnection {
     /**
@@ -26,7 +28,7 @@ export interface LauncherConnection {
     /**
      * The forge the connection pushes to.
      */
-    forge: {
+    forge?: {
         /**
          * Which forge software.
          */
@@ -39,7 +41,7 @@ export interface LauncherConnection {
     /**
      * The forge user name the owner expects this connection to authenticate as. The Test compares it with the account the forge reports.
      */
-    account: string;
+    account?: string;
     /**
      * The git identity commits are made as. Both fields are required once the block is present; the block itself is absent while the connection is being set up.
      */

@@ -1,0 +1,13 @@
+{
+  "name": "client-acme",
+  "identity": {
+    "name": "Acme Dev",
+    "email": "dev@acme.example"
+  },
+  "sshKey": "/home/owner/.ssh/acme_ed25519",
+  "attribution": "named",
+  "complete": true,
+  "source": "legacy-credentials",
+  "createdAt": "2026-12-13T10:00:00.000Z",
+  "updatedAt": "2026-12-13T10:00:05.000Z"
+}

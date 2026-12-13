@@ -16,6 +16,16 @@ Fixes/clarifications bump patch.
 
 ---
 
+## v0.75.1 - 2026-12-13
+
+**`launcher.connection/1` can describe a legacy credentials entry** (tag `v0.75.1`, local; the owner pushes). Java, TypeScript and Python versions at 0.75.1. Fulfils demand `conventions-20261213-contracts-connection-legacy-entry`. Patch: it only relaxes a requirement for one source; everything else in v0.75.0 is unchanged.
+
+- **Changed** `schemas/launcher/connection.json`: `forge` and `account` are no longer unconditionally required. They are required only when `source` is `connections` or `complete` is true (second `if`/`then` in an `allOf`, beside the existing `complete: true` rule). A `legacy-credentials` record with `complete` false needs only `name`, `sshKey`, `complete`, `source`, `createdAt` and `updatedAt`, so the launcher need not invent a forge or an account for an older `credentials.json` entry.
+- Bindings: TypeScript and Python types now have `forge` and `account` optional (hand-edited, a small relaxation; `dist/` updated); Java regenerates from the schema. The if/then rules are not enforced by the generated types.
+- Tests: fixtures in `tests/fixtures/launcher-connection/connection/`: valid legacy entry with name and key only; invalid `connections` record without `forge`, without `account`, incomplete `connections` record without either, and a complete legacy entry without them.
+
+---
+
 ## v0.75.0 - 2026-12-13
 
 **Launcher connection shapes** (tag `v0.75.0`, local; the owner pushes). Java, TypeScript and Python versions at 0.75.0. Fulfils demand `conventions-20261213-contracts-launcher-connection-shapes` (Factory roadmap Phase 1 reduced, D166, D127 extension 2026-12-10). Additive: five new schemas under `schemas/launcher/`; nothing existing changed.
