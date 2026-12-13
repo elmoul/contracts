@@ -6,5 +6,29 @@
     "file": "HEXAGON.md",
     "line": null,
     "contractSection": "front matter"
+  },
+  {
+    "id": "code-vs-contract-da6c9cde",
+    "kind": "code-vs-contract",
+    "summary": "HEXAGON.md says each contract is versioned independently, and that bindings are published. Spec section 2 and section 3 say one repo-wide semver per tag and no registry or publish step.",
+    "file": "HEXAGON.md",
+    "line": null,
+    "contractSection": "2. Responsibilities"
+  },
+  {
+    "id": "code-vs-contract-f25eeffd",
+    "kind": "code-vs-contract",
+    "summary": "The Java bindings still include the retired app-studio events (AppMissionEvent, AppMissionPayload) and the app-studio Python package (app_mission, app_task_plan). Section 10 lists the app-studio family as retired on 2026-10-28.",
+    "file": "gen/java/src/main/java/io/platform/contracts/events/AppMissionEvent.java",
+    "line": null,
+    "contractSection": "10. Retired"
+  },
+  {
+    "id": "fact-mismatch-c8247532",
+    "kind": "fact-mismatch",
+    "summary": "DEPLOYMENT.md consumption examples pin v0.7.0, but the latest tag and all binding versions are v0.75.0.",
+    "file": "DEPLOYMENT.md",
+    "line": null,
+    "contractSection": "3. Boundaries"
   }
 ]
