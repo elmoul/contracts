@@ -8,7 +8,7 @@ acceptance-criteria:
   - "factory re-pins contracts to v0.78.0 (once the tag is on origin)"
   - "The release close-out sends payload.acceptance = {kind: owner-release, basis: derived-from-owner-release, releaseId, tag, toRevision, decidedAt} for a released task that has no owner-acceptance decision, and keeps sending the owner-acceptance reference for tasks that have one"
 needs-owner: false
-status: open
+status: archived
 ---
 
 # Demand - factory: re-pin v0.78.0 and adopt the owner-release resolve basis
