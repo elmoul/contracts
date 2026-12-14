@@ -8,7 +8,7 @@ acceptance-criteria:
   - "youtrack re-pins contracts to v0.77.0 (tag is on origin) and vendors the updated planner.plan-run schema"
   - "The planner serves dependencyCheck {state, proposalId?, at, detail} on confirmed plan runs and the conformance test accepts it"
 needs-owner: false
-status: open
+status: archived
 ---
 
 # Demand - youtrack: re-pin v0.77.0 and adopt dependencyCheck
