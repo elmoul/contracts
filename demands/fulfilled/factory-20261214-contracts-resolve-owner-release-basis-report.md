@@ -2,34 +2,31 @@
 demandId: factory-20261214-contracts-resolve-owner-release-basis
 worker: contracts
 date: 2026-12-14
-status: blocked
-shipped: ["v0.78.0 (local tag, not pushed; peeled 70d745d)", "70d745d feat(delivery): owner-release reference as a resolve basis (v0.78.0)", "ee0b530 demand: factory re-pin v0.78.0 and adopt owner-release resolve basis (committed locally, awaiting owner push)"]
-blockers:
-  - kind: runtime-step
-    text: "git push origin main v0.78.0 is the owner's step (D149, D144 5a). Until the tag is on origin the pin bump is not published and the D031 clean-install acceptance from the tagged URL cannot run."
+status: done
+shipped: ["v0.78.0 (tag on origin, peeled 70d745d)", "70d745d feat(delivery): owner-release reference as a resolve basis (v0.78.0)", "ee0b530 demand: factory re-pin v0.78.0 and adopt owner-release resolve basis (on origin/main)"]
 ---
 
 # Fulfillment - the owner's release as the basis of a resolve (contracts leg)
 
-The capability was not shipped before: at v0.77.0 `resolvePayload.acceptance` accepted only the owner-acceptance reference.
+The earlier blocker is resolved: the owner pushed `main` and `v0.78.0`. `git ls-remote --tags origin` shows `v0.78.0` (peeled `70d745d`), and `origin/main` equals local `main` and contains `70d745d`.
 
-## What was built (local commit on main, local annotated tag `v0.78.0`)
+## What was built (unchanged from the earlier report)
 
-- `schemas/delivery/delivery.sync-request.json`: `resolvePayload.acceptance` is now `oneOf` the existing `acceptanceRef` (unchanged: `kind: owner-acceptance`, `basis: owner`) and a new `releaseRef` (`DeliveryReleaseRef`): `{kind: owner-release, basis: derived-from-owner-release, releaseId, tag, toRevision, decidedAt}`. It is closed and every field is required. The `releaseId`, `tag` and `toRevision` patterns are copied from `release.record/1`. `acceptance` stays required, so a resolve with neither reference is still invalid. Additive: every existing resolve is still valid.
-- I kept the single `acceptance` slot, with the two shapes told apart by `kind`, rather than adding a sibling `release` field. That way "exactly one reference" is enforced by `oneOf` plus `required`, and the generated bindings express it as a union. A sibling field would need an exactly-one-of rule, which the bindings do not enforce.
-- `delivery.error`: only the `acceptance_required` description changed. It now covers both references, and the code is unchanged.
-- `docs/task-delivery.md` §Resolve enforcement now describes the release reference. youtrack applies the same checks as for an owner-acceptance resolve: authenticated Factory caller, `expectedScope` equal to the live fingerprint, and a resolved target state. The one exception is that `toRevision` is not compared with `correlation.candidateRevision`. The service records the resolve with its basis. A new negative test is listed: a release reference with a policy or agent basis.
-- Bindings: TypeScript (`gen/ts/delivery-sync-request.ts`, `dist/`) gains the exported `DeliveryReleaseRef`, and `acceptance` is typed `DeliveryAcceptanceRef | DeliveryReleaseRef`. Python (`delivery_sync_request.py`) gains `ReleaseRef`, and `acceptance` is typed `AcceptanceRef | ReleaseRef`. Both are hand edits equivalent to a regeneration. There is no Java binding for delivery. The version is 0.78.0 in all three version files, and the CHANGELOG has an entry.
-- The pinned worktree `../contracts-worktrees/v0.78.0` is created.
+- `schemas/delivery/delivery.sync-request.json`: `resolvePayload.acceptance` is `oneOf` the existing owner-acceptance reference and a new `releaseRef` (`DeliveryReleaseRef`): `{kind: owner-release, basis: derived-from-owner-release, releaseId, tag, toRevision, decidedAt}`. It is closed and every field is required. `acceptance` stays required, so a resolve with neither reference is still invalid. The change is additive.
+- `delivery.error`: only the `acceptance_required` description changed.
+- `docs/task-delivery.md` describes the release reference.
+- TypeScript and Python bindings are hand edits equivalent to a regeneration (`DeliveryReleaseRef`, `ReleaseRef`). Delivery has no Java binding.
+- Version is 0.78.0 in all three version files, with a CHANGELOG entry. The pinned worktree `../contracts-worktrees/v0.78.0` exists.
 
 ## Evidence
 
-- `python tests/run_all.py`: all validators passed. `validate_delivery.py` has 207 cases and 0 failures. New valid case: a resolve by release. New negative cases, all refused: release reference with `basis: policy`, with `basis: agent`, with `kind: factory-auto-merge`, with `basis: owner`, a mixed reference carrying `decisionId`, a missing `tag`, a short `toRevision`, and a null `expectedScope`. The existing owner-acceptance resolve and its negatives are unchanged, including the case with no acceptance. The Python binding round-trips the release-based resolve.
-- `gen/ts`: `npm ci && npx tsc --noEmit` is clean.
-- `mvn -f <abs>/gen/java/pom.xml test`: 47 tests, 0 failures, BUILD SUCCESS.
+- `python tests/run_all.py`: all validators passed. `validate_delivery.py` ran 207 cases with 0 failures, including the negative cases for the release reference.
+- `gen/ts`: `npm ci && npx tsc --noEmit` is clean. `mvn -f <abs>/gen/java/pom.xml test`: 47 tests, 0 failures.
+- **D031 clean install from the tagged URL, run after the push:**
+  - Python: in a fresh venv, `pip install "git+https://github.com/elmoul/contracts.git@v0.78.0#subdirectory=gen/python"` succeeded. `platform_contracts.delivery_sync_request.ReleaseRef` imports with fields `kind, basis, releaseId, tag, toRevision, decidedAt`.
+  - TypeScript: a fresh clone at `v0.78.0` plus a `file:` dependency on `gen/ts`, installed with `npm i` into a new project. A strict `tsc --noEmit` (`--module esnext --moduleResolution bundler`) resolves `DeliveryReleaseRef` from `@platform/contracts` and passes.
+- **D043:** the origin demand `contracts-20261214-factory-adopt-resolve-owner-release-basis` ("re-pin v0.78.0 and adopt") is committed (`ee0b530`) and now on origin. The release is additive, so no consumer demands are raised.
 
-## Blocked / remaining
+## Out of scope for this leg
 
-- **Owner push:** `git push origin main v0.78.0`. Nothing was pushed (D149). After the push: run the D031 clean install from the tagged URL in Python and npm, then confirm with `git ls-remote --tags origin | grep v0.78.0`.
-- **D043:** the origin demand `contracts-20261214-factory-adopt-resolve-owner-release-basis` (to factory: "re-pin v0.78.0 and adopt") is committed locally as ee0b530. The owner's push of main raises it. The release is additive, so no consumer demands are raised.
-- **youtrack leg:** the second criterion of this demand is youtrack's own service work: accept the release reference, record its basis, and keep refusing a resolve with neither reference. It is not done here. youtrack is a direct target of this demand and needs the v0.78.0 pin.
+The youtrack service work is not done here: accepting the release reference, recording its basis, and still refusing a resolve with neither reference. It belongs to youtrack and needs the v0.78.0 pin. Factory's adopt demand covers its own side.
