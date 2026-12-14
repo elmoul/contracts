@@ -16,6 +16,16 @@ Fixes/clarifications bump patch.
 
 ---
 
+## v0.77.0 - 2026-12-14
+
+**`dependencyCheck` on `planner.plan-run`** (tag `v0.77.0`, local; the owner pushes). TypeScript, Python and Java versions at 0.77.0. Fulfils demand `youtrack-20261214-contracts-plan-run-dependency-check`. Additive (minor): existing plan-runs stay valid.
+
+- **Added** optional `dependencyCheck` to `schemas/youtrack/planner.plan-run.json` (not in `required`, `additionalProperties` stays false): `{state: pending|ok|proposed|applied|waiting-owner|failed, proposalId? (string), at (date-time), detail (string)}`. Absent means the run is not confirmed yet or predates the field.
+- Bindings: TypeScript (`gen/ts/planner-plan-run.ts`, `dist/`) and Python (`planner_plan_run.py`, new `DependencyCheck` and `State` classes) updated by hand-equivalent of regeneration. No Java binding for youtrack.
+- Tests: `tests/validate_plan_run_dependency_check.py` (in `run_all.py`).
+
+---
+
 ## v0.76.0 - 2026-12-14
 
 **Release shapes (Factory roadmap Phase 3 reduced, Ship)** (tag `v0.76.0`, local; the owner pushes). Java, TypeScript and Python versions at 0.76.0. Fulfils demand `conventions-20261214-contracts-release-shapes` (D113 amendment 2026-12-10 (a); owner rulings 2026-12-14). Additive (minor): every existing descriptor, receipt and fixture stays valid.

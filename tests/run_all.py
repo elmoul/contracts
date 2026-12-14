@@ -34,6 +34,7 @@ VALIDATORS = [
     "validate_delivery.py",
     "validate_app_descriptor.py",
     "validate_planner_brief.py",
+    "validate_plan_run_dependency_check.py",
     "validate_setup_gate.py",
     "validate_brain.py",
     "validate_questions.py",

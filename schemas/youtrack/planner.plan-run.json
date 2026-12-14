@@ -84,6 +84,24 @@
       "description": "Optional short human-readable text from the planner about the preview -- chiefly, when the owner's request is already fully or partly covered by existing issues, which ones cover it (so an empty or trimmed preview does not read as a failure). Absent or `null` when there is nothing to say.",
       "examples": ["Both items are already covered: guest trial by PLA-39..PLA-42, bug reports by PLA-43..PLA-47."]
     },
+    "dependencyCheck": {
+      "type": "object",
+      "description": "The owner-confirm dependency check (does the plan's dependency picture hold before issues are created) for this run. Absent means the run is not confirmed yet, or predates this field.",
+      "required": ["state", "at", "detail"],
+      "additionalProperties": false,
+      "properties": {
+        "state": {
+          "type": "string",
+          "enum": ["pending", "ok", "proposed", "applied", "waiting-owner", "failed"]
+        },
+        "proposalId": {
+          "type": "string",
+          "description": "Optional id of the proposal the check raised."
+        },
+        "at": { "type": "string", "format": "date-time" },
+        "detail": { "type": "string" }
+      }
+    },
     "confirmedAt": {
       "type": ["string", "null"],
       "format": "date-time"

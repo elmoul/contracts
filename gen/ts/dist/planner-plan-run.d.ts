@@ -48,6 +48,18 @@ export interface PlannerPlanRun {
      * Optional short human-readable text from the planner about the preview -- chiefly, when the owner's request is already fully or partly covered by existing issues, which ones cover it (so an empty or trimmed preview does not read as a failure). Absent or `null` when there is nothing to say.
      */
     note?: string | null;
+    /**
+     * The owner-confirm dependency check (does the plan's dependency picture hold before issues are created) for this run. Absent means the run is not confirmed yet, or predates this field.
+     */
+    dependencyCheck?: {
+        state: "pending" | "ok" | "proposed" | "applied" | "waiting-owner" | "failed";
+        /**
+         * Optional id of the proposal the check raised.
+         */
+        proposalId?: string;
+        at: string;
+        detail: string;
+    };
     confirmedAt: string | null;
     created: {
         /**

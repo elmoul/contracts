@@ -73,6 +73,27 @@ class CreatedItem(BaseModel):
     url: AnyUrl = Field(..., description='Link into YouTrack for this issue.')
 
 
+class State(StrEnum):
+    pending = 'pending'
+    ok = 'ok'
+    proposed = 'proposed'
+    applied = 'applied'
+    waiting_owner = 'waiting-owner'
+    failed = 'failed'
+
+
+class DependencyCheck(BaseModel):
+    model_config = ConfigDict(
+        extra='forbid',
+    )
+    state: State
+    proposalId: str | None = Field(
+        None, description='Optional id of the proposal the check raised.'
+    )
+    at: AwareDatetime
+    detail: str
+
+
 class PlannerPlanRun(BaseModel):
     model_config = ConfigDict(
         extra='forbid',
@@ -99,6 +120,10 @@ class PlannerPlanRun(BaseModel):
         examples=[
             'Both items are already covered: guest trial by PLA-39..PLA-42, bug reports by PLA-43..PLA-47.'
         ],
+    )
+    dependencyCheck: DependencyCheck | None = Field(
+        None,
+        description="The owner-confirm dependency check (does the plan's dependency picture hold before issues are created) for this run. Absent means the run is not confirmed yet, or predates this field.",
     )
     confirmedAt: AwareDatetime | None
     created: list[CreatedItem]
