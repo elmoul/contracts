@@ -334,10 +334,20 @@ The error on an `uncertain` record must be `tracker_outcome_unknown` with
 ## Resolve enforcement (the schema is necessary, not sufficient)
 
 `DeliverySyncRequest` with `payload.kind: resolve` structurally requires an
-`acceptance` reference whose `kind` is `owner-acceptance` and whose `basis` is
-`owner`. Policy authorization, ready-for-test, worker exit and coordinator approval
-cannot be encoded in it (see negative fixtures). A schema cannot authenticate an
-owner, so:
+`acceptance` reference, which is exactly one of:
+
+- the **owner-acceptance reference** (`DeliveryAcceptanceRef`): `kind: owner-acceptance`,
+  `basis: owner`, naming the owner's `delivery.decision` for this task; or
+- since v0.78.0, the **owner-release reference** (`DeliveryReleaseRef`):
+  `kind: owner-release`, `basis: derived-from-owner-release`, `releaseId`, `tag`,
+  `toRevision`, `decidedAt`, naming the owner's `release.record/1` that shipped the
+  task. It exists for tasks that carry no owner-acceptance decision (e.g. merged by
+  Factory's automatic merge under a policy): the owner's act is the release, and the
+  basis is the one `release.record/1` `issuesDone` already records.
+
+Policy authorization, an agent, ready-for-test, worker exit and coordinator approval
+cannot be encoded in either (see negative fixtures). A resolve with neither reference
+is invalid. A schema cannot authenticate an owner, so:
 
 - **Factory** must create `delivery.decision` records with `basis: owner` only from
   an authenticated owner action in its own UI, never from a policy, an agent, a
@@ -346,14 +356,23 @@ owner, so:
 - **youtrack** must: authenticate the Factory boundary (`caller_not_authorized`);
   require a non-null `expectedScope` equal to the live fingerprint; require the target
   state to be `resolved: true` and every `transition` target to be `resolved: false`;
-  require `acceptance.candidateRevision == correlation.candidateRevision`.
+  require `acceptance.candidateRevision == correlation.candidateRevision` for an
+  owner-acceptance reference. An owner-release reference is performed under the same
+  checks (authenticated Factory caller, `expectedScope` equal to the live fingerprint,
+  target state resolved) and its `toRevision` is NOT compared with
+  `correlation.candidateRevision` (the task's candidate is contained in the release,
+  not equal to its head). The service records each resolve with its basis
+  (`owner` or `derived-from-owner-release`, plus the decision or release id) so a
+  read-back can tell which act moved the issue. Anything else is `acceptance_required`.
 - **Required negative integration tests** (in `youtrack`): a resolve with no
-  acceptance, with a policy/ready-for-test/coordinator reference, with a stale scope,
+  acceptance, with a policy/ready-for-test/coordinator reference, with a release
+  reference whose basis is a policy or an agent, with a stale scope,
   from an unauthenticated caller, and a `transition` to a resolved state are all
   rejected with nothing written. A replayed resolve key writes once. A timeout
   followed by reconcile never produces two transitions.
-- `youtrack` cannot verify Factory's decision store. The acceptance reference is
-  Factory's signed-by-hash claim (`decisionHash`), and trust rests on the
+- `youtrack` cannot verify Factory's decision or release store. The acceptance reference is
+  Factory's signed-by-hash claim (`decisionHash`), the release reference is Factory's
+  claim of an owner release (`releaseId`, `tag`, `toRevision`), and trust rests on the
   authenticated Factory boundary. A stronger cross-check, such as `youtrack` fetching
   the decision from Factory, is a possible later addition and is not required here.
 

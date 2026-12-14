@@ -103,7 +103,33 @@
       "properties": {
         "kind": { "type": "string", "const": "resolve" },
         "targetState": { "type": "string", "description": "An existing state whose `resolved` is true." },
-        "acceptance": { "$ref": "#/$defs/acceptanceRef" }
+        "acceptance": {
+          "description": "The basis of the resolve: exactly one of the owner's explicit acceptance of this task (`kind: owner-acceptance`, `basis: owner`) or, since v0.78.0, the owner's release that shipped it (`kind: owner-release`, `basis: derived-from-owner-release`, the `release.record/1` `issuesDone` basis). The two are told apart by `kind`. No other basis (policy, agent, coordinator, worker exit, ready-for-test) can be encoded. Absent is refused: a resolve with neither reference is invalid.",
+          "oneOf": [
+            { "$ref": "#/$defs/acceptanceRef" },
+            { "$ref": "#/$defs/releaseRef" }
+          ]
+        }
+      }
+    },
+    "releaseRef": {
+      "title": "DeliveryReleaseRef",
+      "type": "object",
+      "required": ["kind", "basis", "releaseId", "tag", "toRevision", "decidedAt"],
+      "additionalProperties": false,
+      "description": "Reference to the owner's release (a `release.record/1`) that shipped the task, used to resolve the issue of a task that carries no `owner-acceptance` decision (e.g. one merged by Factory's automatic merge under a policy). Added in v0.78.0. The owner's act is the release, so the basis is `derived-from-owner-release`, never `policy` or an agent. As with the acceptance reference, a schema cannot authenticate an owner: the service must enforce the checks in `docs/task-delivery.md` §Resolve enforcement (authenticated Factory caller, `expectedScope` equal to the live fingerprint, target state resolved) and record the resolve with this basis.",
+      "properties": {
+        "kind": { "type": "string", "const": "owner-release" },
+        "basis": { "type": "string", "const": "derived-from-owner-release" },
+        "releaseId": { "type": "string", "pattern": "^[A-Za-z0-9][A-Za-z0-9._-]{0,99}$", "description": "The `release.record/1` `id`." },
+        "tag": {
+          "type": "string",
+          "pattern": "^[A-Za-z0-9._-]{0,16}[0-9]+\\.[0-9]+\\.[0-9]+(-[0-9A-Za-z.-]+)?(\\+[0-9A-Za-z.-]+)?$",
+          "maxLength": 100,
+          "description": "The release's git tag (`release.record/1` `tag`), e.g. `v1.4.0`."
+        },
+        "toRevision": { "type": "string", "pattern": "^[0-9a-f]{40}$", "description": "Full sha the release shipped (`release.record/1` `toRevision`). Not required to equal `correlation.candidateRevision`: the task's candidate is contained in the release, not equal to its head." },
+        "decidedAt": { "type": "string", "format": "date-time", "description": "When the owner made the release." }
       }
     },
     "acceptanceRef": {

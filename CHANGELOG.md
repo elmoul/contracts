@@ -16,6 +16,18 @@ Fixes/clarifications bump patch.
 
 ---
 
+## v0.78.0 - 2026-12-14
+
+**The owner's release as the basis of a resolve** (tag `v0.78.0`, local; the owner pushes). Java, TypeScript and Python versions at 0.78.0. Fulfils the contracts leg of demand `factory-20261214-contracts-resolve-owner-release-basis` (owner ruling 2026-12-14 Q3). Additive (minor): every existing resolve stays valid.
+
+- **Changed** `schemas/delivery/delivery.sync-request.json`: `resolvePayload.acceptance` is now `oneOf` the existing `acceptanceRef` (`kind: owner-acceptance`, `basis: owner`, unchanged) and a new `releaseRef` (`DeliveryReleaseRef`): `{kind: owner-release, basis: derived-from-owner-release, releaseId, tag, toRevision, decidedAt}`, closed, all required, patterns taken from `release.record/1`. `acceptance` stays required, so a resolve with neither reference is still invalid; a policy or agent basis cannot be encoded. `toRevision` is not compared with `correlation.candidateRevision`.
+- **Changed** `delivery.error` description: `acceptance_required` now reads "without a valid owner-acceptance or owner-release reference" (description only; code unchanged).
+- **Docs** `docs/task-delivery.md` Resolve enforcement: the release reference, the checks youtrack applies to it (the same as an owner-acceptance resolve, minus the candidateRevision equality), recording the resolve with its basis, and the extra negative test. The youtrack service leg is youtrack's own work.
+- Bindings: TypeScript (`gen/ts/delivery-sync-request.ts`, `dist/`, new exported `DeliveryReleaseRef`; `acceptance` typed `DeliveryAcceptanceRef | DeliveryReleaseRef`) and Python (`delivery_sync_request.py`, new `ReleaseRef`; `acceptance: AcceptanceRef | ReleaseRef`) hand-edited equivalent to regeneration. No Java binding for delivery.
+- Tests: `tests/validate_delivery.py` gains a valid release-based resolve and negatives for a policy basis, an agent basis, a `factory-auto-merge` kind, an `owner` basis on a release reference, a mixed reference, a missing tag, a short revision and a null scope.
+
+---
+
 ## v0.77.0 - 2026-12-14
 
 **`dependencyCheck` on `planner.plan-run`** (tag `v0.77.0`, local; the owner pushes). TypeScript, Python and Java versions at 0.77.0. Fulfils demand `youtrack-20261214-contracts-plan-run-dependency-check`. Additive (minor): existing plan-runs stay valid.

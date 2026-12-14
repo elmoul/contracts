@@ -78,6 +78,31 @@ class AcceptanceRef(BaseModel):
     decidedAt: AwareDatetime
 
 
+class ReleaseRef(BaseModel):
+    model_config = ConfigDict(
+        extra='forbid',
+    )
+    kind: Literal['owner-release']
+    basis: Literal['derived-from-owner-release']
+    releaseId: constr(pattern=r'^[A-Za-z0-9][A-Za-z0-9._-]{0,99}$') = Field(
+        ..., description='The `release.record/1` `id`.'
+    )
+    tag: constr(
+        pattern=r'^[A-Za-z0-9._-]{0,16}[0-9]+\.[0-9]+\.[0-9]+(-[0-9A-Za-z.-]+)?(\+[0-9A-Za-z.-]+)?$',
+        max_length=100,
+    ) = Field(
+        ...,
+        description="The release's git tag (`release.record/1` `tag`), e.g. `v1.4.0`.",
+    )
+    toRevision: constr(pattern=r'^[0-9a-f]{40}$') = Field(
+        ...,
+        description="Full sha the release shipped (`release.record/1` `toRevision`). Not required to equal `correlation.candidateRevision`: the task's candidate is contained in the release, not equal to its head.",
+    )
+    decidedAt: AwareDatetime = Field(
+        ..., description='When the owner made the release.'
+    )
+
+
 class ResolvePayload(BaseModel):
     model_config = ConfigDict(
         extra='forbid',
@@ -86,7 +111,10 @@ class ResolvePayload(BaseModel):
     targetState: str = Field(
         ..., description='An existing state whose `resolved` is true.'
     )
-    acceptance: AcceptanceRef
+    acceptance: AcceptanceRef | ReleaseRef = Field(
+        ...,
+        description='The basis of the resolve: exactly one of the owner\'s explicit acceptance of this task (`kind: owner-acceptance`, `basis: owner`) or, since v0.78.0, the owner\'s release that shipped it (`kind: owner-release`, `basis: derived-from-owner-release`). Told apart by `kind`.',
+    )
 
 
 class DeliverySyncRequest(BaseModel):

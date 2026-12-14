@@ -93,7 +93,10 @@ export interface DeliveryResolvePayload {
    * An existing state whose `resolved` is true.
    */
   targetState: string;
-  acceptance: DeliveryAcceptanceRef;
+  /**
+   * The basis of the resolve: exactly one of the owner's explicit acceptance of this task (`kind: owner-acceptance`, `basis: owner`) or, since v0.78.0, the owner's release that shipped it (`kind: owner-release`, `basis: derived-from-owner-release`). Told apart by `kind`.
+   */
+  acceptance: DeliveryAcceptanceRef | DeliveryReleaseRef;
 }
 /**
  * Reference to the owner's explicit acceptance, a `delivery.decision` of kind `owner-acceptance`. The schema makes it structurally impossible to send a policy authorization, a ready-for-test state, a machine verification, a worker exit or a coordinator approval here, but a schema alone does NOT authenticate an owner: the service must also enforce the checks listed in `docs/task-delivery.md` §Resolve enforcement.
@@ -111,5 +114,28 @@ export interface DeliveryAcceptanceRef {
    * The exact dev deployment the owner tested.
    */
   deploymentId: string;
+  decidedAt: string;
+}
+/**
+ * Reference to the owner's release (a `release.record/1`) that shipped the task, used to resolve the issue of a task that carries no `owner-acceptance` decision. Added in v0.78.0. Basis is always `derived-from-owner-release`. The service must still enforce `docs/task-delivery.md` §Resolve enforcement.
+ */
+export interface DeliveryReleaseRef {
+  kind: "owner-release";
+  basis: "derived-from-owner-release";
+  /**
+   * The `release.record/1` `id`.
+   */
+  releaseId: string;
+  /**
+   * The release's git tag (`release.record/1` `tag`), e.g. `v1.4.0`.
+   */
+  tag: string;
+  /**
+   * Full sha the release shipped (`release.record/1` `toRevision`). Not required to equal `correlation.candidateRevision`.
+   */
+  toRevision: string;
+  /**
+   * When the owner made the release.
+   */
   decidedAt: string;
 }

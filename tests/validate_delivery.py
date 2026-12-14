@@ -187,7 +187,49 @@ BAD_RESOLVE_COORDINATOR_APPROVAL["payload"]["acceptance"]["basis"] = "coordinato
 BAD_RESOLVE_WITHOUT_ACCEPTANCE = copy.deepcopy(GOOD_SYNC_RESOLVE)
 del BAD_RESOLVE_WITHOUT_ACCEPTANCE["payload"]["acceptance"]
 
+# v0.78.0 - the owner's release as the basis of a resolve (demand
+# factory-20261214-contracts-resolve-owner-release-basis). A task merged by Factory's
+# automatic merge has no owner-acceptance decision; the release act resolves its issue
+# with basis derived-from-owner-release. The owner-acceptance shape above stays valid.
+RELEASE_REF = {
+    "kind": "owner-release",
+    "basis": "derived-from-owner-release",
+    "releaseId": "plantpal-1.4.0",
+    "tag": "v1.4.0",
+    "toRevision": REV_MERGED,
+    "decidedAt": NOW,
+}
+
+GOOD_SYNC_RESOLVE_BY_RELEASE = copy.deepcopy(GOOD_SYNC_RESOLVE)
+GOOD_SYNC_RESOLVE_BY_RELEASE["operationKey"] = f"{DELIVERY}:resolve:released:1"
+GOOD_SYNC_RESOLVE_BY_RELEASE["correlation"]["stage"] = "released"
+GOOD_SYNC_RESOLVE_BY_RELEASE["payload"]["acceptance"] = copy.deepcopy(RELEASE_REF)
+
+# A policy or an agent cannot be the basis of a release reference.
+BAD_RESOLVE_RELEASE_POLICY_BASIS = copy.deepcopy(GOOD_SYNC_RESOLVE_BY_RELEASE)
+BAD_RESOLVE_RELEASE_POLICY_BASIS["payload"]["acceptance"]["basis"] = "policy"
+
+BAD_RESOLVE_RELEASE_AGENT_BASIS = copy.deepcopy(GOOD_SYNC_RESOLVE_BY_RELEASE)
+BAD_RESOLVE_RELEASE_AGENT_BASIS["payload"]["acceptance"]["basis"] = "agent"
+
+BAD_RESOLVE_RELEASE_AUTO_MERGE_KIND = copy.deepcopy(GOOD_SYNC_RESOLVE_BY_RELEASE)
+BAD_RESOLVE_RELEASE_AUTO_MERGE_KIND["payload"]["acceptance"].update({"kind": "factory-auto-merge", "basis": "policy"})
+
+# The release reference cannot borrow the owner-acceptance basis, nor mix in its fields.
+BAD_RESOLVE_RELEASE_OWNER_BASIS = copy.deepcopy(GOOD_SYNC_RESOLVE_BY_RELEASE)
+BAD_RESOLVE_RELEASE_OWNER_BASIS["payload"]["acceptance"]["basis"] = "owner"
+
+BAD_RESOLVE_RELEASE_MIXED = copy.deepcopy(GOOD_SYNC_RESOLVE_BY_RELEASE)
+BAD_RESOLVE_RELEASE_MIXED["payload"]["acceptance"]["decisionId"] = ACCEPTANCE_REF["decisionId"]
+
+BAD_RESOLVE_RELEASE_NO_TAG = copy.deepcopy(GOOD_SYNC_RESOLVE_BY_RELEASE)
+del BAD_RESOLVE_RELEASE_NO_TAG["payload"]["acceptance"]["tag"]
+
+BAD_RESOLVE_RELEASE_SHORT_REVISION = copy.deepcopy(GOOD_SYNC_RESOLVE_BY_RELEASE)
+BAD_RESOLVE_RELEASE_SHORT_REVISION["payload"]["acceptance"]["toRevision"] = "2222222"
+
 BAD_RESOLVE_WITHOUT_SCOPE = {**GOOD_SYNC_RESOLVE, "expectedScope": None}
+BAD_RESOLVE_RELEASE_WITHOUT_SCOPE = {**GOOD_SYNC_RESOLVE_BY_RELEASE, "expectedScope": None}
 BAD_TRANSITION_WITHOUT_SCOPE = {**GOOD_SYNC_TRANSITION, "expectedScope": None}
 
 BAD_SYNC_SHORT_KEY = {**GOOD_SYNC_LINK, "operationKey": "k1"}
@@ -949,6 +991,15 @@ CASES = [
     ("delivery.sync-request.json", BAD_RESOLVE_COORDINATOR_APPROVAL, False),
     ("delivery.sync-request.json", BAD_RESOLVE_WITHOUT_ACCEPTANCE, False),
     ("delivery.sync-request.json", BAD_RESOLVE_WITHOUT_SCOPE, False),
+    ("delivery.sync-request.json", GOOD_SYNC_RESOLVE_BY_RELEASE, True),
+    ("delivery.sync-request.json", BAD_RESOLVE_RELEASE_POLICY_BASIS, False),
+    ("delivery.sync-request.json", BAD_RESOLVE_RELEASE_AGENT_BASIS, False),
+    ("delivery.sync-request.json", BAD_RESOLVE_RELEASE_AUTO_MERGE_KIND, False),
+    ("delivery.sync-request.json", BAD_RESOLVE_RELEASE_OWNER_BASIS, False),
+    ("delivery.sync-request.json", BAD_RESOLVE_RELEASE_MIXED, False),
+    ("delivery.sync-request.json", BAD_RESOLVE_RELEASE_NO_TAG, False),
+    ("delivery.sync-request.json", BAD_RESOLVE_RELEASE_SHORT_REVISION, False),
+    ("delivery.sync-request.json", BAD_RESOLVE_RELEASE_WITHOUT_SCOPE, False),
     ("delivery.sync-request.json", BAD_TRANSITION_WITHOUT_SCOPE, False),
     ("delivery.sync-request.json", BAD_SYNC_SHORT_KEY, False),
     ("delivery.sync-request.json", BAD_SYNC_SHORT_SHA, False),

@@ -51,7 +51,7 @@ export type { DeliveryIssueRef } from "./delivery-issue-ref";
 export type { DeliveryIssue, DeliveryIssueState, DeliveryIssueScope, DeliveryIssueDependency, DeliveryIssueLink } from "./delivery-issue";
 export type { DeliveryIssuePage, DeliveryIssueQuery, DeliveryUnavailableProject } from "./delivery-issue-page";
 export type { DeliveryWorkflow, DeliveryWorkflowState, DeliveryStartable } from "./delivery-workflow";
-export type { DeliverySyncRequest, DeliveryCorrelation, DeliveryLinkPayload, DeliveryCommentPayload, DeliveryTransitionPayload, DeliveryResolvePayload, DeliveryAcceptanceRef } from "./delivery-sync-request";
+export type { DeliverySyncRequest, DeliveryCorrelation, DeliveryLinkPayload, DeliveryCommentPayload, DeliveryTransitionPayload, DeliveryResolvePayload, DeliveryAcceptanceRef, DeliveryReleaseRef } from "./delivery-sync-request";
 export type { DeliverySyncOperation, DeliveryReadBack } from "./delivery-sync-operation";
 export type { DeliveryOperationCoverage } from "./delivery-operation-coverage";
 export type { DeliveryError } from "./delivery-error";
