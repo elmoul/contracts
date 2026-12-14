@@ -8,59 +8,43 @@
     "contractSection": "front matter"
   },
   {
-    "id": "code-vs-contract-a40d4f3a",
+    "id": "code-vs-contract-42f85083",
     "kind": "code-vs-contract",
-    "summary": "The contract (section 10) lists the app-studio schema family (app.mission, app.task-plan) as retired, but its bindings are still tracked: gen/ts/app-mission.ts, gen/ts/app-task-plan.ts, gen/python/platform_contracts/app_studio/, gen/java events AppMissionEvent/AppMissionPayload, and gen/java/src/test/java/io/platform/contracts/AppStudioContractsTest.java and StateEventAppMissionTest.java. Section 8 says removal happens at the next minor release, so this is a retired-but-present item.",
-    "file": "gen/ts/app-mission.ts",
+    "summary": "Section 10 lists the app-studio schema family (`app.mission`, `app.task-plan`) as retired on 2026-10-28 (D140, D146). Bindings for it are still committed: gen/python/platform_contracts/app_studio/*, gen/ts/app-mission.ts, gen/ts/app-task-plan.ts, the Java `AppMissionEvent` and `AppStudioContractsTest`. Section 8 says removal is planned for the next minor release, so sections 8 and 10 also disagree with each other.",
+    "file": "gen/python/platform_contracts/app_studio/app_mission.py",
     "line": null,
-    "contractSection": "10. Retired"
+    "contractSection": "10. Retired / 8. Planned"
   },
   {
-    "id": "code-vs-contract-03fea73f",
+    "id": "code-vs-contract-e0b3f907",
     "kind": "code-vs-contract",
-    "summary": "The stage (companion turn) bindings are still tracked in gen/java/src/main/java/io/platform/contracts/stage/ and gen/python/platform_contracts/stage/. Section 8 plans their removal at the next minor release, and section 4 marks the family as retiring.",
-    "file": "gen/python/platform_contracts/stage/companion_turn.py",
-    "line": null,
-    "contractSection": "8. Planned, not built"
-  },
-  {
-    "id": "code-vs-contract-fe8243c2",
-    "kind": "code-vs-contract",
-    "summary": "The contract (section 3 and section 2) says gen/ files are generated and never edited by hand. The v0.75.1 changelog entry says the TypeScript and Python types for launcher.connection were hand-edited to make forge and account optional.",
-    "file": "CHANGELOG.md",
+    "summary": "HEXAGON.md says to \"Generate and publish language bindings (Maven artifact, npm package, pip package)\". The contract says there is no registry and no publish step (D031).",
+    "file": "HEXAGON.md",
     "line": null,
     "contractSection": "3. Boundaries"
   },
   {
-    "id": "code-vs-contract-975b8d0f",
+    "id": "code-vs-contract-594128bc",
     "kind": "code-vs-contract",
-    "summary": "HEXAGON.md still says 'Version each contract independently (semver)' and 'Generate and publish language bindings (Maven artifact, npm package, pip package)'. The contract says there is one repo-wide semver per tag and no publish step (D031).",
+    "summary": "HEXAGON.md says to \"Version each contract independently (semver)\". The contract says there is one repo-wide semver per tag.",
     "file": "HEXAGON.md",
     "line": null,
     "contractSection": "2. Responsibilities"
   },
   {
-    "id": "code-vs-contract-60648b8b",
+    "id": "code-vs-contract-62ddf742",
     "kind": "code-vs-contract",
-    "summary": "HEXAGON.md says 'See spec-contracts.md §8' for open questions, but the contract puts open owner questions in section 9. Section 8 is Planned, not built.",
+    "summary": "The CHANGELOG.md header says versions are bumped \"for whichever of the three languages' generated output actually changed\". The contract says all three binding version files move at every tag. All three currently read 0.78.0.",
+    "file": "CHANGELOG.md",
+    "line": null,
+    "contractSection": "2. Responsibilities"
+  },
+  {
+    "id": "code-vs-contract-d649783e",
+    "kind": "code-vs-contract",
+    "summary": "HEXAGON.md sends open questions to \"spec-contracts.md §8\". In the contract, §8 is Planned and open questions are in §9. HEXAGON.md's D029 line also still describes the `state.projection.guest` removal as done in v0.68.0, while the contract dates that retirement 2026-10-28 (D146).",
     "file": "HEXAGON.md",
     "line": null,
     "contractSection": "9. Open owner questions"
-  },
-  {
-    "id": "code-vs-contract-f331a8cf",
-    "kind": "code-vs-contract",
-    "summary": "The CHANGELOG.md header says the repo is versioned per language binding, with version files bumped only for the languages whose output changed. The contract says all three binding version files move at every tag.",
-    "file": "CHANGELOG.md",
-    "line": 8,
-    "contractSection": "2. Responsibilities"
-  },
-  {
-    "id": "fact-mismatch-20e072af",
-    "kind": "fact-mismatch",
-    "summary": "The v0.76.0 and v0.75.1 changelog entries say the tag is local and the owner pushes it. The tag is a hard fact, but whether it has been pushed cannot be confirmed from the facts. HEAD (50e5d66) differs from the tagged commit (7d729e3), so commits exist after the tag.",
-    "file": "CHANGELOG.md",
-    "line": null,
-    "contractSection": "7. Owner switches and policies"
   }
 ]
