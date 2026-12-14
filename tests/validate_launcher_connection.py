@@ -34,7 +34,7 @@ PHRASES = {
     "connection-test": ["is a dry run that writes nothing", "`not-checked` is never counted as `ok`", "scrubbed of file paths and tokens"],
     "connection-run": ["No token and no token path"],
     "branch-status": ["`identity`", "absent when the app names no connection", "unknown_branch"],
-    "publication-receipt": ["23 identity mismatch", "`identity-mismatch`", "**One `oneOf`", "No secret value ever appears in a receipt"],
+    "publication-receipt": ["23 identity mismatch", "`identity-mismatch`", "**One `oneOf`", "No secret value ever appears in a receipt", "**24 release-not-owner", "25 release-sha-not-on-integration", "26 release-branch-moved", "27 release-tag-exists", "`release-merge`", "`release-tag`"],
 }
 
 SECRET_NAMES = re.compile(r"(password|passphrase|secret|privatekey|^token$|^value$)", re.I)
@@ -96,6 +96,13 @@ def main():
     pub = json.loads((SCHEMAS / "publication-receipt.json").read_text(encoding="utf-8"))
     assert 23 in pub["oneOf"][0]["properties"]["exitCode"]["enum"]
     assert 23 not in pub["oneOf"][1]["properties"]["exitCode"]["enum"]
+    assert [v["properties"]["command"].get("const") for v in pub["oneOf"][1:]] == ["merge-pull-request", "release-merge", "release-tag"]
+    for v in pub["oneOf"][2:]:
+        codes = set(v["properties"]["exitCode"]["enum"]) - {None}
+        assert {24, 25, 26, 27} <= codes and 23 not in codes, "release receipts list 24-27 and not 23"
+    assert not ({24, 25, 26, 27} & set(pub["oneOf"][0]["properties"]["exitCode"]["enum"])), "24-27 are release-only"
+    assert not ({24, 25, 26, 27} & set(pub["oneOf"][1]["properties"]["exitCode"]["enum"])), "24-27 are release-only"
+    assert pub["oneOf"][3]["properties"]["annotated"]["const"] is True
 
     # Python bindings: each plain model accepts every valid fixture.
     from platform_contracts.launcher.connection import LauncherConnection
@@ -108,10 +115,11 @@ def main():
         for f in sorted((FIXTURES / group).glob("valid-*.json")):
             model.model_validate(json.loads(f.read_text(encoding="utf-8")))
     from platform_contracts.launcher import publication_receipt as pr
-    variants = [pr.LauncherPublicationReceipt1, pr.LauncherPublicationReceipt2]
+    variants = {"merge-pull-request": pr.LauncherPublicationReceipt2, "release-merge": pr.LauncherPublicationReceipt3,
+                "release-tag": pr.LauncherPublicationReceipt4}
     for f in sorted((FIXTURES / "publication-receipt").glob("valid-*.json")):
         doc = json.loads(f.read_text(encoding="utf-8"))
-        want = variants[1] if doc.get("command") == "merge-pull-request" else variants[0]
+        want = variants.get(doc.get("command"), pr.LauncherPublicationReceipt1)
         want.model_validate(doc)
     print("python bindings accept every valid fixture")
 

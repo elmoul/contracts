@@ -1,0 +1,15 @@
+{
+  "ok": false,
+  "command": "release-merge",
+  "commandKey": "rel-plantpal-1-merge",
+  "app": "plantpal",
+  "sha": "1111111111111111111111111111111111111111",
+  "base": "main",
+  "mode": null,
+  "state": "running",
+  "code": "running",
+  "reason": "Merged the integration head into main.",
+  "mergeCommit": null,
+  "time": "2026-12-14T10:00:00Z",
+  "exitCode": 0
+}

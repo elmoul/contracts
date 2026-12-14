@@ -1,0 +1,15 @@
+{
+  "ok": false,
+  "command": "release-merge",
+  "commandKey": "rel-plantpal-1-merge",
+  "app": "plantpal",
+  "sha": null,
+  "base": null,
+  "mode": null,
+  "state": "refused",
+  "code": "release_not_owner",
+  "reason": "The request did not come from the owner's session.",
+  "mergeCommit": null,
+  "time": "2026-12-14T10:00:00Z",
+  "exitCode": 24
+}

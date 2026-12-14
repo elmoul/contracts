@@ -18,6 +18,8 @@
  * - `code.layout: in-repo` holds exactly when `code.appRoot` is `"."`; `wrapped` means `appRoot: "app"`.
  * - `commands.test` has a defined meaning (v0.73.0): see the `commands` property description. It runs at the root of a clean export at the commit under test, `commands.testTimeoutMs` bounds it, exit 0 within the limit is the only pass.
  * - Every command is an argv array (program then arguments), never a single shell string; the working directory is set by `commands.workingDirectory` (default: the hexagon root).
+ * - `design` (optional) names the app's design system, version and pack path, plus the surfaces it governs and a check command; Factory reads it to hand the pack to the app's agent. All paths are relative to the hexagon root, with no `..`.
+ * - `release` (optional, v0.76.0) describes how the owner's release act ships the app to production: the release branch, the version scheme, the app's own deploy pipeline, where the running production app reports its revision, and how a rollback works (Factory roadmap Phase 3 reduced; D113 amendment 2026-12-10 (a)). A descriptor without it is valid and unchanged. **`release.branch` and `code.releaseBranch` must be equal when both are present.** JSON Schema cannot compare two sibling values, so this schema does not enforce it: every consumer (launcher, Factory, control-plane) must refuse a descriptor where they differ, and `tests/validate_app_descriptor.py` ships the reference check (`release_branch_agrees`). `release.branch` is the release branch the release merges into; `code.releaseBranch` stays the older optional field and is not removed. `deploy.kind: pipeline` is the only kind: the app's own pipeline deploys; `command` (a launcher-run deploy) is reserved and NOT in this version. Production URLs carry no userinfo and no query string, and nothing under `release` can hold a secret, token or key path.
  * - No property can hold a secret: there is no free-form env map and no additional properties anywhere. Platform wiring is injected as environment by the launcher at run time.
  *
  * **Command environment contract (shipped by `launcher` 2026-10-01; described here, not redesigned).** `commands.review.start` receives `REVIEW_EXPECTED_REVISION`, `REVIEW_IDEMPOTENCY_KEY`, `REVIEW_PR_NUMBER`, `REVIEW_BRANCH` and prints a JSON receipt on stdout; `commands.deploy.dev` receives `COMMAND_PARAM_COMMIT` and prints a JSON receipt on stdout.
@@ -125,16 +127,14 @@ export type AppDescriptor = {
     /**
      * Path from the hexagon root to the pack folder. Relative, no `..`. Defaults to `design` when absent.
      */
-    pack?: RelativePath;
+    pack?: string;
     /**
      * Paths from the hexagon root that hold the UI code the design rules apply to. Relative, no `..`; for a wrapped app these sit under `app/`. Optional.
      */
     surfaces?: RelativePath[];
-    /**
-     * The design check as an argv array, run from the hexagon root (not affected by `commands.workingDirectory`). Optional.
-     */
     check?: Argv;
   };
+  release?: AppRelease;
   urls?: {
     /**
      * A single lowercase DNS label: the `<hostname>.platform.localhost` name used for dev and review routes. Defaults to `name` when absent.
@@ -151,20 +151,20 @@ export type AppDescriptor = {
      * Directory the review, deploy and cleanup commands run in. `hexagon` (the default when absent) is the hexagon repository root; `app` is `<hexagon>/<code.appRoot>`, so a wrapped app's product-owned tools run inside the product repository. For `code.layout: in-repo`, `appRoot` is `.` and both values resolve to the same directory. The resolved directory is always inside the hexagon (`appRoot` is only `.` or `app`), which is what the launcher's trust rule relies on.
      */
     workingDirectory?: "hexagon" | "app";
-    test?: Argv;
+    test?: Argv1;
     /**
      * Time limit for `commands.test`, in milliseconds, at least 60000 (one minute). Absent means the default, 600000 (ten minutes). A test that runs past the limit is ended and reported as timed out, never as passed.
      */
     testTimeoutMs?: number;
     review?: {
-      start: Argv;
-      stop: Argv;
+      start: Argv1;
+      stop: Argv1;
       startTimeoutMs?: number;
     };
     deploy?: {
-      dev?: Argv;
+      dev?: Argv1;
     };
-    cleanup?: Argv;
+    cleanup?: Argv1;
   };
 };
 /**
@@ -172,11 +172,17 @@ export type AppDescriptor = {
  */
 export type RelativePath = string;
 /**
- * A command as an argv array: program first, then arguments. Never a single shell string.
+ * The design check as an argv array, run from the hexagon root (not affected by `commands.workingDirectory`). Optional.
  *
  * @minItems 1
  */
 export type Argv = [string, ...string[]];
+/**
+ * A command as an argv array: program first, then arguments. Never a single shell string.
+ *
+ * @minItems 1
+ */
+export type Argv1 = [string, ...string[]];
 
 /**
  * Maps Factory's delivery stages to YouTrack state names. Every stage is optional; each value is a non-empty state name. A mapped state must be a non-resolved state, and `Done` is never a Factory target (only the owner sets Done). The schema cannot check either rule, so consumers must.
@@ -186,4 +192,85 @@ export interface Workflow {
   developing?: string;
   "ready-for-test"?: string;
   accepted?: string;
+}
+/**
+ * How the owner's release act ships this app to production (v0.76.0). Optional. See the rules in the schema description: `release.branch` must equal `code.releaseBranch` when both are set (consumers enforce it; this schema cannot). No secret, token or key path anywhere in it.
+ */
+export interface AppRelease {
+  /**
+   * The release branch the owner's release merges the integration branch into. Must equal `code.releaseBranch` when that is also set; the schema cannot compare them, so consumers refuse a descriptor where they differ.
+   */
+  branch: string;
+  version: AppReleaseVersion;
+  deploy: AppReleaseDeploy;
+  /**
+   * Where the running production app says which revision it serves, one entry per surface. `surface` values should be unique within the list (the schema does not enforce it). Read with a plain unauthenticated GET.
+   *
+   * @minItems 1
+   */
+  identity: [AppReleaseIdentity, ...AppReleaseIdentity[]];
+  rollback: AppReleaseRollback;
+  migrations?: AppReleaseMigrations;
+}
+export interface AppReleaseVersion {
+  /**
+   * The version scheme. Only `semver` in this version.
+   */
+  scheme: "semver";
+  /**
+   * Text put before the version to make the git tag, e.g. `v` gives `v1.4.0`. Absent means `v`.
+   */
+  tagPrefix?: string;
+}
+export interface AppReleaseDeploy {
+  /**
+   * `pipeline`: the app's own forge workflow deploys production. `command` is reserved for launcher-run deploys and is NOT in this version.
+   */
+  kind: "pipeline";
+  pipeline: AppReleasePipeline;
+}
+export interface AppReleasePipeline {
+  /**
+   * File name of the workflow under the forge's workflow folder (GitHub: `.github/workflows/`), e.g. `deploy.yml`. A bare file name, never a path.
+   */
+  workflow: string;
+  /**
+   * The check or job names that together make up the production deploy; the release is deployed when all of them have passed on the released commit.
+   *
+   * @minItems 1
+   */
+  checks: [string, ...string[]];
+  /**
+   * Optional. The name of the workflow's `workflow_dispatch` input that takes a ref, used to dispatch a rollback to the previous tag. Absent: the workflow is dispatched on the ref itself.
+   */
+  dispatchRefInput?: string;
+}
+export interface AppReleaseIdentity {
+  /**
+   * Short name of the surface, e.g. `api` or `web`.
+   */
+  surface: string;
+  /**
+   * The https URL answering with JSON. No userinfo and no query string, so no credential can ride in it.
+   */
+  url: string;
+  /**
+   * Dot path into the JSON answer to the revision string, e.g. `deployment.revision`.
+   */
+  revisionPath: string;
+}
+export interface AppReleaseRollback {
+  /**
+   * A rollback redeploys the previous release tag through the same pipeline.
+   */
+  kind: "redeploy-previous-tag";
+}
+/**
+ * Optional. What the app's database migrations allow.
+ */
+export interface AppReleaseMigrations {
+  /**
+   * When true, a rollback across a release that changed migrations needs a written owner override.
+   */
+  forwardOnly: boolean;
 }

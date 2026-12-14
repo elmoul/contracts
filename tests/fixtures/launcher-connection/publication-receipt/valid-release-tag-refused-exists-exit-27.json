@@ -1,0 +1,15 @@
+{
+  "ok": false,
+  "command": "release-tag",
+  "commandKey": "rel-plantpal-1-tag",
+  "app": "plantpal",
+  "tag": "v1.4.0",
+  "commit": "2222222222222222222222222222222222222222",
+  "annotated": true,
+  "pushed": false,
+  "state": "refused",
+  "code": "tag_exists",
+  "reason": "The tag already exists.",
+  "time": "2026-12-14T10:00:00Z",
+  "exitCode": 27
+}

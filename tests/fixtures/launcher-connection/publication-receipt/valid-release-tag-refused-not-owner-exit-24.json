@@ -1,0 +1,15 @@
+{
+  "ok": false,
+  "command": "release-tag",
+  "commandKey": "rel-plantpal-1-tag",
+  "app": "plantpal",
+  "tag": null,
+  "commit": null,
+  "annotated": true,
+  "pushed": false,
+  "state": "refused",
+  "code": "release_not_owner",
+  "reason": "The request did not come from the owner's session.",
+  "time": "2026-12-14T10:00:00Z",
+  "exitCode": 24
+}

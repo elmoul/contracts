@@ -1,0 +1,427 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://platform/contracts/factory/release.record",
+  "title": "ReleaseRecord",
+  "description": "The record of one production release (`release.record/1`): the owner's single act that freezes the integration branch at an exact revision, merges it into the release branch, tags it, lets the app's own pipeline deploy it, proves production serves it, and moves the released issues to Done. Factory roadmap Phase 3 reduced (D113 amendment 2026-12-10 (a); owner rulings 2026-12-14). Fulfils demand `conventions-20261214-contracts-release-shapes`.\n\n**Folder.** It lives under `schemas/factory/` because Factory sequences the release and writes this record; `launcher` and the dashboard read it. It is not a `delivery.*` artefact (those describe one task's evidence) and not tied to one app's runtime.\n\n**Owner only.** `actor.kind` is `owner`: a release is never started by an agent or by policy. `actor.session` is an opaque session id, never a token or a credential.\n\n**Steps.** `steps` lists the steps in the order they run, each at most once, each with its own `state`. `receiptRef` points at the receipt that proves the step (a `launcher.publication-receipt` command key for `merge` and `tag`, a `delivery.deployment-receipt` `nativeRef` for `deploy`); it is a pointer, not the receipt. The `rollback` step appears only when a rollback was started.\n\n**Observed.** `observed` is what production reported through each identity surface the descriptor's `release.identity` names, copied as reported. `revision: null` means the surface could not be read or reported none. `matches` is true only when `revision` equals `toRevision`; a null revision never matches.\n\n**Issues.** `issuesDone` lists the issues the release moved to Done. Their `basis` is always `derived-from-owner-release`: the owner's release is the only authority that ever sets Done, and the list is derived from `tasks`, never chosen by an agent.\n\n**States.** `proposed`: written, nothing run (the owner has not confirmed). `running`: a step has started. `released`: every step through `close-out` is `done` and every `observed` entry matches. `failed`: a step failed and no rollback ran or finished. `rolled-back`: the previous release is serving again; `rolledBackTo` names its tag.\n\n**Conditional rules in this schema** (`if`/`then`; generated TypeScript and Python types do not enforce them): `state: rolled-back` requires `rolledBackTo`, and `rolledBackTo` is allowed only then; `state: released` requires a non-empty `observed` whose entries all have `matches: true`.\n\nNo secret value ever appears in a release record.",
+  "type": "object",
+  "required": [
+    "id",
+    "app",
+    "version",
+    "tag",
+    "fromRevision",
+    "toRevision",
+    "bump",
+    "tasks",
+    "notes",
+    "actor",
+    "steps",
+    "observed",
+    "issuesDone",
+    "state",
+    "createdAt",
+    "updatedAt"
+  ],
+  "additionalProperties": false,
+  "properties": {
+    "id": {
+      "type": "string",
+      "pattern": "^[A-Za-z0-9][A-Za-z0-9._-]{0,99}$",
+      "description": "The release's stable id."
+    },
+    "app": {
+      "type": "string",
+      "pattern": "^[a-z][a-z0-9-]+$",
+      "description": "The app (its descriptor `name`)."
+    },
+    "version": {
+      "type": "string",
+      "pattern": "^(0|[1-9][0-9]*)\\.(0|[1-9][0-9]*)\\.(0|[1-9][0-9]*)(-[0-9A-Za-z.-]+)?(\\+[0-9A-Za-z.-]+)?$",
+      "maxLength": 64,
+      "description": "The released version, semver with no prefix, e.g. `1.4.0`."
+    },
+    "tag": {
+      "type": "string",
+      "pattern": "^[A-Za-z0-9._-]{0,16}[0-9]+\\.[0-9]+\\.[0-9]+(-[0-9A-Za-z.-]+)?(\\+[0-9A-Za-z.-]+)?$",
+      "maxLength": 100,
+      "description": "The git tag: the descriptor's `release.version.tagPrefix` followed by `version`, e.g. `v1.4.0`."
+    },
+    "fromRevision": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{40}$",
+      "description": "Full sha of the release branch head before the release (what the release was proposed on). The release merge is refused with exit 26 if the head moved."
+    },
+    "toRevision": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{40}$",
+      "description": "Full sha of the integration-branch head being released."
+    },
+    "bump": {
+      "type": "string",
+      "enum": [
+        "major",
+        "minor",
+        "patch"
+      ],
+      "description": "Which part of the previous version the release raised."
+    },
+    "tasks": {
+      "type": "array",
+      "maxItems": 500,
+      "description": "The tasks the release carries, in no particular order.",
+      "items": {
+        "type": "object",
+        "required": [
+          "key",
+          "title"
+        ],
+        "additionalProperties": false,
+        "properties": {
+          "key": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 100,
+            "description": "The task key."
+          },
+          "title": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 300,
+            "description": "The task title."
+          },
+          "issueRef": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 200,
+            "description": "Optional. The tracker issue reference, e.g. `PLA-12`."
+          }
+        }
+      }
+    },
+    "notes": {
+      "type": "string",
+      "maxLength": 20000,
+      "description": "The release notes, markdown, at most 20000 characters."
+    },
+    "actor": {
+      "type": "object",
+      "required": [
+        "kind",
+        "session"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "kind": {
+          "type": "string",
+          "enum": [
+            "owner"
+          ],
+          "description": "Always `owner`."
+        },
+        "session": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 200,
+          "pattern": "^[A-Za-z0-9._:-]+$",
+          "description": "An opaque session id. Never a token, cookie or credential."
+        }
+      }
+    },
+    "steps": {
+      "type": "array",
+      "maxItems": 7,
+      "description": "The steps in the order they run.",
+      "items": {
+        "type": "object",
+        "required": [
+          "name",
+          "state",
+          "startedAt",
+          "finishedAt",
+          "detail"
+        ],
+        "additionalProperties": false,
+        "properties": {
+          "name": {
+            "type": "string",
+            "enum": [
+              "freeze",
+              "merge",
+              "tag",
+              "deploy",
+              "prove",
+              "close-out",
+              "rollback"
+            ],
+            "description": "Which step."
+          },
+          "state": {
+            "type": "string",
+            "enum": [
+              "pending",
+              "running",
+              "done",
+              "failed",
+              "skipped"
+            ],
+            "description": "Where the step is."
+          },
+          "startedAt": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "format": "date-time",
+            "description": "When it started; null while `pending` or `skipped`."
+          },
+          "finishedAt": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "format": "date-time",
+            "description": "When it finished; null while `pending` or `running`."
+          },
+          "receiptRef": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 300,
+            "description": "Optional. A pointer to the receipt that proves the step."
+          },
+          "detail": {
+            "type": "string",
+            "maxLength": 500,
+            "description": "One bounded line saying what happened; empty when there is nothing to add. Scrubbed of paths and tokens."
+          }
+        },
+        "allOf": [
+          {
+            "if": {
+              "properties": {
+                "state": {
+                  "enum": [
+                    "pending",
+                    "skipped"
+                  ]
+                }
+              },
+              "required": [
+                "state"
+              ]
+            },
+            "then": {
+              "properties": {
+                "finishedAt": {
+                  "type": "null"
+                }
+              }
+            }
+          },
+          {
+            "if": {
+              "properties": {
+                "state": {
+                  "enum": [
+                    "done",
+                    "failed"
+                  ]
+                }
+              },
+              "required": [
+                "state"
+              ]
+            },
+            "then": {
+              "properties": {
+                "startedAt": {
+                  "type": "string"
+                },
+                "finishedAt": {
+                  "type": "string"
+                }
+              }
+            }
+          }
+        ]
+      }
+    },
+    "observed": {
+      "type": "array",
+      "maxItems": 20,
+      "description": "What production reported, one entry per identity surface read.",
+      "items": {
+        "type": "object",
+        "required": [
+          "surface",
+          "url",
+          "revision",
+          "at",
+          "matches"
+        ],
+        "additionalProperties": false,
+        "properties": {
+          "surface": {
+            "type": "string",
+            "pattern": "^[a-z][a-z0-9-]{0,39}$",
+            "description": "The surface, as named in the descriptor's `release.identity`."
+          },
+          "url": {
+            "type": "string",
+            "pattern": "^https://[^/\\s@?#]+(/[^\\s?#]*)?$",
+            "maxLength": 500,
+            "description": "The URL that was read."
+          },
+          "revision": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "maxLength": 200,
+            "description": "The revision the surface reported, as reported; null when it could not be read or reported none."
+          },
+          "at": {
+            "type": "string",
+            "format": "date-time",
+            "description": "When it was read."
+          },
+          "matches": {
+            "type": "boolean",
+            "description": "True only when `revision` equals the record's `toRevision`."
+          }
+        },
+        "allOf": [
+          {
+            "if": {
+              "properties": {
+                "revision": {
+                  "type": "null"
+                }
+              },
+              "required": [
+                "revision"
+              ]
+            },
+            "then": {
+              "properties": {
+                "matches": {
+                  "const": false
+                }
+              }
+            }
+          }
+        ]
+      }
+    },
+    "issuesDone": {
+      "type": "array",
+      "maxItems": 500,
+      "description": "The issues the release moved to Done.",
+      "items": {
+        "type": "object",
+        "required": [
+          "key",
+          "state",
+          "basis"
+        ],
+        "additionalProperties": false,
+        "properties": {
+          "key": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 100,
+            "description": "The issue key."
+          },
+          "state": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 100,
+            "description": "The tracker state the issue was moved to, as the tracker names it (e.g. `Done`)."
+          },
+          "basis": {
+            "const": "derived-from-owner-release",
+            "description": "Always `derived-from-owner-release`."
+          }
+        }
+      }
+    },
+    "state": {
+      "type": "string",
+      "enum": [
+        "proposed",
+        "running",
+        "released",
+        "failed",
+        "rolled-back"
+      ],
+      "description": "The release in a word."
+    },
+    "rolledBackTo": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 100,
+      "description": "Optional. The tag production was rolled back to. Present only when `state` is `rolled-back`."
+    },
+    "createdAt": {
+      "type": "string",
+      "format": "date-time",
+      "description": "When the record was written."
+    },
+    "updatedAt": {
+      "type": "string",
+      "format": "date-time",
+      "description": "When it last changed."
+    }
+  },
+  "allOf": [
+    {
+      "if": {
+        "properties": {
+          "state": {
+            "const": "rolled-back"
+          }
+        },
+        "required": [
+          "state"
+        ]
+      },
+      "then": {
+        "required": [
+          "rolledBackTo"
+        ]
+      },
+      "else": {
+        "not": {
+          "required": [
+            "rolledBackTo"
+          ]
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "state": {
+            "const": "released"
+          }
+        },
+        "required": [
+          "state"
+        ]
+      },
+      "then": {
+        "properties": {
+          "observed": {
+            "minItems": 1,
+            "items": {
+              "properties": {
+                "matches": {
+                  "const": true
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  ]
+}

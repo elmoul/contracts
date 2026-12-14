@@ -273,13 +273,188 @@ class LauncherPublicationReceipt2(BaseModel):
     ] = None
 
 
+class Mode(Enum):
+    fast_forward = 'fast-forward'
+    merge_commit = 'merge-commit'
+    NoneType_None = None
+
+
+class ExitCode2(Enum):
+    int_0 = 0
+    int_1 = 1
+    int_2 = 2
+    int_3 = 3
+    int_7 = 7
+    int_15 = 15
+    int_24 = 24
+    int_25 = 25
+    int_26 = 26
+    int_27 = 27
+    int_75 = 75
+    NoneType_None = None
+
+
+class LauncherPublicationReceipt3(BaseModel):
+    model_config = ConfigDict(
+        extra='forbid',
+    )
+    ok: Annotated[
+        bool, Field(description='True only when the merge was made (`exitCode` 0).')
+    ]
+    command: Annotated[
+        Literal['release-merge'], Field(description='Which command ran.')
+    ]
+    commandKey: Annotated[
+        str | None,
+        Field(
+            description='The command key; null on a refusal that never got a valid key.'
+        ),
+    ]
+    app: Annotated[
+        str | None, Field(description='The app; null when refused before it was read.')
+    ]
+    sha: Annotated[
+        str | None,
+        Field(
+            description='The integration head that was merged (full sha); null when refused before it was read.',
+            pattern='^[0-9a-f]{40}$',
+        ),
+    ]
+    base: Annotated[
+        str | None,
+        Field(
+            description='The release branch merged into; null when refused before it was read.'
+        ),
+    ]
+    mode: Annotated[
+        Mode | None,
+        Field(description='How the release branch moved; null unless merged.'),
+    ]
+    state: Annotated[State1, Field(description='The outcome in a word.')]
+    code: Annotated[
+        str,
+        Field(
+            description='A stable code for the outcome, e.g. `merged`, `running`, `invalid_request`, `busy`, `invalid_descriptor`, `unknown_app`, `release_not_owner`, `sha_not_on_integration`, `release_branch_moved`, `forge_error`, `failed`, `unknown_outcome`. Free text rather than an enum so a new code is never a breaking change.',
+            min_length=1,
+        ),
+    ]
+    reason: Annotated[
+        str,
+        Field(
+            description='One line saying what happened, scrubbed.',
+            max_length=400,
+            min_length=1,
+        ),
+    ]
+    mergeCommit: Annotated[
+        str | None,
+        Field(
+            description='The release branch head after the merge (full sha; for a fast-forward, equal to `sha`); null unless merged.',
+            pattern='^[0-9a-f]{40}$',
+        ),
+    ]
+    time: Annotated[AwareDatetime, Field(description='When the receipt was written.')]
+    exitCode: Annotated[
+        ExitCode2 | None,
+        Field(
+            description="The command's exit code (see the table above, including 24 to 27); null while `state` is `running`."
+        ),
+    ]
+
+
+class State3(StrEnum):
+    running = 'running'
+    tagged = 'tagged'
+    refused = 'refused'
+    failed = 'failed'
+    unknown = 'unknown'
+
+
+class LauncherPublicationReceipt4(BaseModel):
+    model_config = ConfigDict(
+        extra='forbid',
+    )
+    ok: Annotated[
+        bool,
+        Field(
+            description='True only when the tag was made and reached the remote (`exitCode` 0).'
+        ),
+    ]
+    command: Annotated[Literal['release-tag'], Field(description='Which command ran.')]
+    commandKey: Annotated[
+        str | None,
+        Field(
+            description='The command key; null on a refusal that never got a valid key.'
+        ),
+    ]
+    app: Annotated[
+        str | None, Field(description='The app; null when refused before it was read.')
+    ]
+    tag: Annotated[
+        str | None,
+        Field(
+            description='The tag name (descriptor `release.version.tagPrefix` plus the version); null when refused before it was read.'
+        ),
+    ]
+    commit: Annotated[
+        str | None,
+        Field(
+            description='The commit the tag points at (full sha), normally the `release-merge` `mergeCommit`; null when refused before it was read.',
+            pattern='^[0-9a-f]{40}$',
+        ),
+    ]
+    annotated: Annotated[
+        Literal[True],
+        Field(
+            description='Always true: a release tag is annotated. On a refusal nothing was created; `state` and `exitCode` say so.'
+        ),
+    ]
+    pushed: Annotated[
+        bool | None,
+        Field(
+            description='True when the tag reached the remote; false when it was created and not pushed or when refused; null when the push outcome is unknown (exit 7).'
+        ),
+    ]
+    state: Annotated[State3, Field(description='The outcome in a word.')]
+    code: Annotated[
+        str,
+        Field(
+            description='A stable code for the outcome, e.g. `tagged`, `running`, `invalid_request`, `busy`, `invalid_descriptor`, `unknown_app`, `release_not_owner`, `tag_exists`, `forge_error`, `failed`, `unknown_outcome`. Free text rather than an enum.',
+            min_length=1,
+        ),
+    ]
+    reason: Annotated[
+        str,
+        Field(
+            description='One line saying what happened, scrubbed.',
+            max_length=400,
+            min_length=1,
+        ),
+    ]
+    time: Annotated[AwareDatetime, Field(description='When the receipt was written.')]
+    exitCode: Annotated[
+        ExitCode2 | None,
+        Field(
+            description="The command's exit code (see the table above, including 24 to 27); null while `state` is `running`."
+        ),
+    ]
+
+
 class LauncherPublicationReceipt(
-    RootModel[LauncherPublicationReceipt1 | LauncherPublicationReceipt2]
+    RootModel[
+        LauncherPublicationReceipt1
+        | LauncherPublicationReceipt2
+        | LauncherPublicationReceipt3
+        | LauncherPublicationReceipt4
+    ]
 ):
     root: Annotated[
-        LauncherPublicationReceipt1 | LauncherPublicationReceipt2,
+        LauncherPublicationReceipt1
+        | LauncherPublicationReceipt2
+        | LauncherPublicationReceipt3
+        | LauncherPublicationReceipt4,
         Field(
-            description="The receipt `launcher` writes for every execution of `publish-branch`, `discard-branch` and `merge-pull-request` (`publications/rcpt-<key>.json`, one file per command key) and serves on `GET /api/publications/<key>` (`launcher.publication-receipt/1`). Factory roadmap Phase 1 reduced (D166). Fulfils demand `conventions-20261213-contracts-launcher-connection-shapes`. Factory reads these today without a schema (`hold.py`, `task_hold.py`). An unknown key is answered HTTP 404 `{error: {code: unknown_key, message}}`, which is not a receipt.\n\n**One `oneOf`, two variants, told apart by `command`.** The publish and discard commands (`publish.js`) write one receipt shape; the merge command (`merge-pull-request.js`) writes another whose keys are largely its own (`ok`, `number`, `base`, `code`, `mergeCommit`, `time`, `carried`, and no `branch`, `pushed`, `draft`, `pullRequest` or `startedAt`). A single schema would have had to make nearly every field optional and could not say which belong together; the `oneOf` keeps every receipt on disk valid and keeps each variant strict. The three commands share the key space, the replay rule (same key and same request: the one receipt again, nothing re-run; same key, another request: refused, the first receipt kept) and the `running` placeholder: a receipt with `state: running` and `exitCode: null` is written before any write is made, so one that stays `running` means an earlier execution never finished and its outcome is unknown.\n\n**Exit codes of `publish-branch` and `discard-branch`** (`exitCode`): 0 ok; 1 failed, nothing proved written (safe to retry under a new key); 2 a parameter was refused; 3 the target (app, clone, descriptor) was refused; 4 pull request reported created but not visible yet; 5 pushed, pull request not opened (a retry under a NEW key resumes at the pull request); 7 outcome unknown (timeout or kill): inspect the branch and the pull requests before retrying; 10 the app is not delivery mode pr-only; 11 repository mismatch; 12 the local branch head is not the reviewed sha; 13 dirty working tree; 14 behind the integration branch; 15 protected branch (integration, release, or a tag name); 16 forge not supported; 17 refused by the clone's pre-push hook; 18 branch missing; 19 branch checked out; 20 already published; 21 the remote rejected the push; 22 discard refused because a task workspace still holds the branch (`reasonCode` `workspace-not-released`); **23 identity mismatch (new): a commit of the branch does not match the connection the app names, nothing was pushed (`reasonCode` `identity-mismatch`; the branch status `identity` block names the offending commits)**; 75 another run for this app is in progress.\n\n**Exit codes of `merge-pull-request`**: 0 merged; 1 unexpected error before any write; 2 a parameter was refused; 3 the app was refused (unknown, invalid descriptor, not GitHub); 7 outcome unknown (the merge call was sent and what happened could not be read); 10 wrong target; 11 head moved; 12 not open; 13 checks not green; 14 not mergeable; 15 the forge could not be read or rejected the call, nothing merged; 16 `carried` with a base that is not an epic branch; 17 `carried` names a check the app does not require; 75 another merge for this app is in progress.\n\n`state` is the outcome in a word. Publish and discard: `running`, `pr-opened`, `pushed` (pushed, no pull request), `discarded`, `refused`, `failed`. Merge: `running`, `merged`, `refused`, `failed`, `unknown`. `reason` is one line, scrubbed of paths and tokens; `detail`, when present, is the first non-empty line of the underlying tool's error, also scrubbed.\n\nNo secret value ever appears in a receipt.\n\n**Conditional rules in this schema** (`if`/`then`; generated TypeScript and Python types do not enforce them): exit 23 requires `state: refused` and `reasonCode: identity-mismatch`; `state: running` requires `exitCode: null`.",
+            description="The receipt `launcher` writes for every execution of `publish-branch`, `discard-branch` and `merge-pull-request` and (v0.76.0) `release-merge` and `release-tag` (`publications/rcpt-<key>.json`, one file per command key) and serves on `GET /api/publications/<key>` (`launcher.publication-receipt/1`). Factory roadmap Phase 1 reduced (D166). Fulfils demand `conventions-20261213-contracts-launcher-connection-shapes`. Factory reads these today without a schema (`hold.py`, `task_hold.py`). An unknown key is answered HTTP 404 `{error: {code: unknown_key, message}}`, which is not a receipt.\n\n**One `oneOf`, four variants, told apart by `command`.** The publish and discard commands (`publish.js`) write one receipt shape; the merge command (`merge-pull-request.js`) writes another whose keys are largely its own (`ok`, `number`, `base`, `code`, `mergeCommit`, `time`, `carried`, and no `branch`, `pushed`, `draft`, `pullRequest` or `startedAt`). A single schema would have had to make nearly every field optional and could not say which belong together; the `oneOf` keeps every receipt on disk valid and keeps each variant strict. The release commands (v0.76.0, Factory roadmap Phase 3 reduced) add two more variants, `release-merge` and `release-tag`, described below. All commands share the key space, the replay rule (same key and same request: the one receipt again, nothing re-run; same key, another request: refused, the first receipt kept) and the `running` placeholder: a receipt with `state: running` and `exitCode: null` is written before any write is made, so one that stays `running` means an earlier execution never finished and its outcome is unknown.\n\n**Exit codes of `publish-branch` and `discard-branch`** (`exitCode`): 0 ok; 1 failed, nothing proved written (safe to retry under a new key); 2 a parameter was refused; 3 the target (app, clone, descriptor) was refused; 4 pull request reported created but not visible yet; 5 pushed, pull request not opened (a retry under a NEW key resumes at the pull request); 7 outcome unknown (timeout or kill): inspect the branch and the pull requests before retrying; 10 the app is not delivery mode pr-only; 11 repository mismatch; 12 the local branch head is not the reviewed sha; 13 dirty working tree; 14 behind the integration branch; 15 protected branch (integration, release, or a tag name); 16 forge not supported; 17 refused by the clone's pre-push hook; 18 branch missing; 19 branch checked out; 20 already published; 21 the remote rejected the push; 22 discard refused because a task workspace still holds the branch (`reasonCode` `workspace-not-released`); **23 identity mismatch (new): a commit of the branch does not match the connection the app names, nothing was pushed (`reasonCode` `identity-mismatch`; the branch status `identity` block names the offending commits)**; 75 another run for this app is in progress.\n\n**Exit codes of `merge-pull-request`**: 0 merged; 1 unexpected error before any write; 2 a parameter was refused; 3 the app was refused (unknown, invalid descriptor, not GitHub); 7 outcome unknown (the merge call was sent and what happened could not be read); 10 wrong target; 11 head moved; 12 not open; 13 checks not green; 14 not mergeable; 15 the forge could not be read or rejected the call, nothing merged; 16 `carried` with a base that is not an epic branch; 17 `carried` names a check the app does not require; 75 another merge for this app is in progress.\n\n**Exit codes of `release-merge` and `release-tag`** (v0.76.0; both release commands run only for the owner's release act, `release.record/1`): 0 done; 1 unexpected error before any write; 2 a parameter was refused; 3 the app was refused (unknown, invalid descriptor, no `release` block, not GitHub); 7 outcome unknown (the call was sent and what happened could not be read); 15 the forge could not be read or rejected the call, nothing written; **24 release-not-owner: the request did not come from the owner's session; 25 release-sha-not-on-integration: the sha to release is not on the integration branch; 26 release-branch-moved: the release branch head is not the `fromRevision` the release was proposed on; 27 release-tag-exists: the tag already exists**; 75 another release command for this app is in progress. No existing code was renumbered: 24 to 27 are free in every table above.\n\n`release-merge` merges the integration head `sha` into the release branch `base` and reports the resulting `mergeCommit` and the `mode` (`fast-forward` or `merge-commit`). `release-tag` creates the annotated tag `tag` on `commit` (`annotated` is always true) and reports whether it reached the remote (`pushed`).\n\n`state` is the outcome in a word. Publish and discard: `running`, `pr-opened`, `pushed` (pushed, no pull request), `discarded`, `refused`, `failed`. Merge and `release-merge`: `running`, `merged`, `refused`, `failed`, `unknown`. `release-tag`: `running`, `tagged`, `refused`, `failed`, `unknown`. `reason` is one line, scrubbed of paths and tokens; `detail`, when present, is the first non-empty line of the underlying tool's error, also scrubbed.\n\nNo secret value ever appears in a receipt.\n\n**Conditional rules in this schema** (`if`/`then`; generated TypeScript and Python types do not enforce them): exit 23 requires `state: refused` and `reasonCode: identity-mismatch`; `state: running` requires `exitCode: null`; on a release receipt, exits 24 to 27 require `state: refused`.",
             title='LauncherPublicationReceipt',
         ),
     ]

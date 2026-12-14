@@ -1,0 +1,55 @@
+schema: app.descriptor/1
+name: portfolio
+display: Portfolio
+tracker:
+  youtrack: POR
+code:
+  layout: in-repo
+  appRoot: .
+  ownership: owned
+  repo: https://github.com/elmoul/portfolio
+  fork: null
+  integrationBranch: dev
+  releaseBranch: main
+delivery:
+  mode: full
+  requiredChecks:
+  - Backend CI
+  - Frontend CI
+urls:
+  dev: http://portfolio.platform.localhost
+  production: https://portfolio.moulworks.com
+commands:
+  test:
+  - mvn
+  - -B
+  - test
+  review:
+    start:
+    - python
+    - tools/review-start.py
+    stop:
+    - python
+    - tools/review-stop.py
+    startTimeoutMs: 1800000
+  deploy:
+    dev:
+    - python
+    - tools/deploy-dev.py
+release:
+  branch: main
+  version:
+    scheme: semver
+    tagPrefix: v
+  deploy:
+    kind: pipeline
+    pipeline:
+      workflow: deploy.yml
+      checks:
+      - deploy-backend
+      - deploy-frontend
+      dispatchRefInput: ref
+  rollback:
+    kind: redeploy-previous-tag
+  migrations:
+    forwardOnly: true

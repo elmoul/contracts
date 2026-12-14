@@ -4,7 +4,7 @@
  * and run json-schema-to-typescript to regenerate this file.
  */
 /**
- * The app-deploy producer's durable record of one dev deployment (D113), or (v0.38.0) of one review environment running an unmerged PR revision: which merged revision was deployed, which images ran, what the running app reported, which checks passed, and which earlier deployment it can be rolled back to. It is the native record behind `delivery.producer-result` for producer `app-deploy`, re-fetched through `nativeRef`. It is written when the deployment is reserved (`result: pending`) and settled in place. A settled receipt is never rewritten to a different result, except that `reconcile` may settle a `pending` one. It is never acceptance. A review receipt (`environment.name: review`) is the same record with `revisionRole: task`, a `review` block and an optional `environment.apiDocsUrl`; a dev receipt is unchanged. See `docs/task-delivery.md` §App-deploy for the lookup transport and the mapping to `delivery.producer-result`, and §Review environments for the review shape.
+ * The app-deploy producer's durable record of one dev deployment (D113), (v0.76.0) of one production deployment made by the release act, or (v0.38.0) of one review environment running an unmerged PR revision: which merged revision was deployed, which images ran, what the running app reported, which checks passed, and which earlier deployment it can be rolled back to. It is the native record behind `delivery.producer-result` for producer `app-deploy`, re-fetched through `nativeRef`. It is written when the deployment is reserved (`result: pending`) and settled in place. A settled receipt is never rewritten to a different result, except that `reconcile` may settle a `pending` one. It is never acceptance. A review receipt (`environment.name: review`) is the same record with `revisionRole: task`, a `review` block and an optional `environment.apiDocsUrl`; a dev receipt is unchanged. A production receipt (`environment.name: production`, v0.76.0) is the same record with `revisionRole: merged`, written only by the release act (D113 amendment 2026-12-10 (a)); the `observed` identity is what the production surface reported. See `docs/task-delivery.md` §App-deploy for the lookup transport and the mapping to `delivery.producer-result`, and §Review environments for the review shape.
  */
 export type DeliveryDeploymentReceipt = {
     /**
@@ -102,9 +102,9 @@ export interface DeliveryImageDigests {
 }
 export interface DeliveryDeploymentEnvironment {
     /**
-     * `dev`: the integration-branch deployment (D113). `review`: an environment running an unmerged PR revision (v0.38.0). Production is outside this contract.
+     * `dev`: the integration-branch deployment (D113). `review`: an environment running an unmerged PR revision (v0.38.0). `production` (v0.76.0): the production deployment of a release; a production receipt is written only by the release act (D113 amendment 2026-12-10 (a)), never by the dev deploy path, and its `mergedRevision` is the released revision (`release.record` `toRevision`).
      */
-    name: "dev" | "review";
+    name: "dev" | "review" | "production";
     /**
      * For a review environment this is the frontend URL. URL the identity observation and smoke checks were run against. A configured hostname (e.g. `http://planotell.platform.localhost`) appears here only if the identity observed through that hostname matched this deployment. Otherwise this is the URL that was actually observed, e.g. loopback.
      */
@@ -115,7 +115,7 @@ export interface DeliveryDeploymentEnvironment {
     apiDocsUrl?: string | null;
 }
 /**
- * What a RUNNING app reports about itself: which app it is, which revision it was built from and which deployment started it. It is read through the URL under test, so it shows which revision that URL actually serves. `runtime` and Factory read it to verify a deployment, and the app-deploy producer embeds it in `delivery.deployment-receipt` as `observed`. Every nullable field means NOT REPORTED: an app that does not know a value emits `null` and never fills in a default or a configured value. A consumer must treat `null` as unverified; it never matches an expected value. The app chooses the route that serves it. plantpal serves it at `GET /actuator/info` under the key `deployment` (see `docs/task-delivery.md` §App-deploy). Separate from `app/identity.json`, which is the tenant/app attribution claim sent with AI calls.
+ * What a RUNNING app reports about itself: which app it is, which revision it was built from and which deployment started it. It is read through the URL under test, so it shows which revision that URL actually serves. `runtime` and Factory read it to verify a deployment, and the app-deploy producer embeds it in `delivery.deployment-receipt` as `observed`. Every nullable field means NOT REPORTED: an app that does not know a value emits `null` and never fills in a default or a configured value. A consumer must treat `null` as unverified; it never matches an expected value. The app chooses the route that serves it. plantpal serves it at `GET /actuator/info` under the key `deployment` (see `docs/task-delivery.md` §App-deploy). (The former `app/identity.json` stub, a tenant/app attribution claim, was removed in v0.68.0.)
  */
 export interface AppDeploymentIdentity {
     /**

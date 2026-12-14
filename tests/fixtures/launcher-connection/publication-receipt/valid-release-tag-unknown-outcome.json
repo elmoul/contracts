@@ -1,0 +1,15 @@
+{
+  "ok": false,
+  "command": "release-tag",
+  "commandKey": "rel-plantpal-1-tag",
+  "app": "plantpal",
+  "tag": "v1.4.0",
+  "commit": "2222222222222222222222222222222222222222",
+  "annotated": true,
+  "pushed": null,
+  "state": "unknown",
+  "code": "unknown_outcome",
+  "reason": "The push outcome could not be read.",
+  "time": "2026-12-14T10:00:00Z",
+  "exitCode": 7
+}

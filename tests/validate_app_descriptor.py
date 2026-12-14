@@ -41,6 +41,10 @@ EXPECTED_VALID = {
     "valid-wrapped-design-full.yaml",
     "valid-in-repo-test-timeout.yaml",
     "valid-in-repo-test-timeout-minimum.yaml",
+    "valid-in-repo-release-full.yaml",
+    "valid-in-repo-release-minimal.yaml",
+    "valid-in-repo-release-no-code-release-branch.yaml",
+    "valid-in-repo-release-forward-only-false.yaml",
 }
 EXPECTED_INVALID = {
     "invalid-design-pack-parent.yaml",
@@ -83,7 +87,34 @@ EXPECTED_INVALID = {
     "invalid-slug-one-segment.yaml",
     "invalid-third-party-push-mode-full.yaml",
     "invalid-third-party-push-with-fork.yaml",
+    "invalid-release-checks-empty.yaml",
+    "invalid-release-deploy-command.yaml",
+    "invalid-release-deploy-no-pipeline.yaml",
+    "invalid-release-extra-property.yaml",
+    "invalid-release-identity-empty.yaml",
+    "invalid-release-identity-http.yaml",
+    "invalid-release-identity-missing.yaml",
+    "invalid-release-identity-path-slash.yaml",
+    "invalid-release-identity-url-query-token.yaml",
+    "invalid-release-identity-url-userinfo.yaml",
+    "invalid-release-migrations-string.yaml",
+    "invalid-release-no-branch.yaml",
+    "invalid-release-rollback-kind.yaml",
+    "invalid-release-scheme-calver.yaml",
+    "invalid-release-workflow-path.yaml",
 }
+# Schema-VALID documents that a consumer must still refuse: JSON Schema cannot compare two sibling values.
+EXPECTED_SEMANTIC_INVALID = {"invalid-release-branch-mismatch.yaml"}
+
+
+def release_branch_agrees(doc):
+    """Reference check for the rule the schema cannot express: `release.branch` must equal
+    `code.releaseBranch` whenever both are present. Consumers must apply it."""
+    release = doc.get("release")
+    code_branch = doc.get("code", {}).get("releaseBranch")
+    if release is None or code_branch is None:
+        return True
+    return release.get("branch") == code_branch
 
 
 def errors(schema, doc):
@@ -111,7 +142,9 @@ def load(name):
 def main():
     Draft202012Validator.check_schema(DESCRIPTOR)
     on_disk = {p.name for p in FIXTURES.glob("*.yaml")}
-    assert on_disk == EXPECTED_VALID | EXPECTED_INVALID, f"fixture set drifted: {on_disk ^ (EXPECTED_VALID | EXPECTED_INVALID)}"
+    known = EXPECTED_VALID | EXPECTED_INVALID | EXPECTED_SEMANTIC_INVALID
+    assert on_disk == known, f"fixture set drifted: {on_disk ^ known}"
+    assert "`release.branch` and `code.releaseBranch` must be equal" in DESCRIPTOR["description"], "description must state the release branch rule"
     assert "NOT `app.manifest`" in DESCRIPTOR["description"], "description must say it is distinct from app.manifest"
     commands_desc = DESCRIPTOR["properties"]["commands"]["description"]
     for phrase in ("clean export", "workingDirectory", "no secret", "Exit code 0 within the time limit", "600000"):
@@ -123,6 +156,14 @@ def main():
         expect_valid(DESCRIPTOR, load(name), f"app.descriptor: {name}")
     for name in sorted(EXPECTED_INVALID):
         expect_invalid(DESCRIPTOR, load(name), f"app.descriptor: {name}")
+    for name in sorted(EXPECTED_SEMANTIC_INVALID):
+        doc = load(name)
+        expect_valid(DESCRIPTOR, doc, f"app.descriptor: {name} (schema-valid; the schema cannot compare branches)")
+        assert not release_branch_agrees(doc), f"{name}: release.branch and code.releaseBranch must disagree"
+        print(f"PASS  app.descriptor: {name} refused by release_branch_agrees")
+    for name in sorted(EXPECTED_VALID):
+        assert release_branch_agrees(load(name)), f"{name}: valid fixture must agree on the release branch"
+    assert "release" not in load("valid-in-repo-full.yaml"), "the pre-release fixture must stay release-less (still valid)"
 
     entry = {
         "functionalName": "portfolio", "kind": "app", "side": "ui", "status": "active",

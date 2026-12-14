@@ -16,6 +16,19 @@ Fixes/clarifications bump patch.
 
 ---
 
+## v0.76.0 - 2026-12-14
+
+**Release shapes (Factory roadmap Phase 3 reduced, Ship)** (tag `v0.76.0`, local; the owner pushes). Java, TypeScript and Python versions at 0.76.0. Fulfils demand `conventions-20261214-contracts-release-shapes` (D113 amendment 2026-12-10 (a); owner rulings 2026-12-14). Additive (minor): every existing descriptor, receipt and fixture stays valid.
+
+- **Added** `release` (optional) to `app.descriptor/1` (`schemas/app/descriptor.json`): `branch`, `version {scheme: semver, tagPrefix default v}`, `deploy {kind: pipeline, pipeline {workflow, checks[], dispatchRefInput?}}`, `identity[] {surface, url (https, no userinfo, no query), revisionPath}` (non-empty), `rollback {kind: redeploy-previous-tag}`, `migrations? {forwardOnly}`. Closed (`additionalProperties: false`) throughout; no secret, token or key path can be held. `deploy.kind: command` is reserved, not in this version. **`release.branch` must equal `code.releaseBranch` when both are set; JSON Schema cannot compare two sibling values, so the schema description states the rule, consumers must enforce it, and `tests/validate_app_descriptor.py` ships the reference check `release_branch_agrees`** (the disagreeing fixture is schema-valid and refused by that check).
+- **Added** `schemas/factory/release.record.json` (`release.record/1`): the record of one owner release (id, app, version, tag, fromRevision, toRevision, bump, tasks, notes, owner actor, ordered steps, observed identity, issuesDone with basis `derived-from-owner-release`, state, rolledBackTo, timestamps). Placed under `schemas/factory/` because Factory sequences the release and writes the record; no new folder, so no new Java package (the factory folder has no Java binding). Rules by `if`/`then`: `rolled-back` requires `rolledBackTo`; `released` requires every observation to match; step times follow step state.
+- **Changed** `delivery.deployment-receipt`: `environment.name` gains `production`; the description no longer says production is outside this contract and says a production receipt is written only by the release act. `delivery.evidence` is unchanged (its environment enum stays `dev`/`review`).
+- **Changed** `launcher.publication-receipt/1`: the `oneOf` gains two variants, `release-merge` {app, sha, base, mode `fast-forward`|`merge-commit`, mergeCommit} and `release-tag` {app, tag, commit, annotated true, pushed}, with new exit codes **24 release-not-owner, 25 release-sha-not-on-integration, 26 release-branch-moved, 27 release-tag-exists** (none collided with existing codes; no renumbering). Existing variants and codes unchanged. The Java generator emits no class for the top-level `oneOf` (existing behaviour).
+- Bindings: TypeScript (`gen/ts`, `dist/`) and Python regenerated (`release_record` module new; `descriptor.py` regenerated with the existing `Deploy` class name kept; `LauncherPublicationReceipt3`/`4` appended); Java regenerates from the schemas at build.
+- Tests: `tests/validate_release_record.py` (new, in `run_all.py`), fixtures `tests/fixtures/release-record/`, descriptor fixtures `valid-in-repo-release-*` / `invalid-release-*`, launcher fixtures `*release-merge*` / `*release-tag*`, and production receipt cases in `validate_delivery.py`.
+
+---
+
 ## v0.75.1 - 2026-12-13
 
 **`launcher.connection/1` can describe a legacy credentials entry** (tag `v0.75.1`, local; the owner pushes). Java, TypeScript and Python versions at 0.75.1. Fulfils demand `conventions-20261213-contracts-connection-legacy-entry`. Patch: it only relaxes a requirement for one source; everything else in v0.75.0 is unchanged.

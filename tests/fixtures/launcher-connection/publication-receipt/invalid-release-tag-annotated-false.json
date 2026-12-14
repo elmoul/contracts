@@ -1,0 +1,15 @@
+{
+  "ok": true,
+  "command": "release-tag",
+  "commandKey": "rel-plantpal-1-tag",
+  "app": "plantpal",
+  "tag": "v1.4.0",
+  "commit": "2222222222222222222222222222222222222222",
+  "annotated": false,
+  "pushed": true,
+  "state": "tagged",
+  "code": "tagged",
+  "reason": "Tagged v1.4.0 and pushed it.",
+  "time": "2026-12-14T10:00:00Z",
+  "exitCode": 0
+}

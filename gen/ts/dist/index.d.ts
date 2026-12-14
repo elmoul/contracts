@@ -84,7 +84,7 @@ export type { LauncherConnection } from "./launcher-connection";
 export type { LauncherConnectionTest } from "./launcher-connection-test";
 export type { LauncherConnectionRun } from "./launcher-connection-run";
 export type { LauncherBranchStatus } from "./launcher-branch-status";
-export type { LauncherPublicationReceipt, PublishDiscardReceipt, MergeReceipt } from "./launcher-publication-receipt";
+export type { LauncherPublicationReceipt, PublishDiscardReceipt, MergeReceipt, ReleaseMergeReceipt, ReleaseTagReceipt } from "./launcher-publication-receipt";
 export type { AppDescriptor } from "./app-descriptor";
 export type { PlannerBriefProjectRequest } from "./planner-brief-project-request";
 export type { PlannerBriefProjectResponse } from "./planner-brief-project-response";
@@ -94,6 +94,7 @@ export type { PlannerSetupProgressResponse } from "./planner-setup-progress-resp
 export type { PlannerSetupGate } from "./planner-setup-gate";
 export type { PlannerSetupError } from "./planner-setup-error";
 export type { FactoryHandoverSetup } from "./factory-handover-setup";
+export type { ReleaseRecord } from "./release-record";
 export type { ConventionsRule } from "./conventions-rule";
 export type { ConventionsFinding } from "./conventions-finding";
 export type { ConventionsRepoResult } from "./conventions-repo-result";

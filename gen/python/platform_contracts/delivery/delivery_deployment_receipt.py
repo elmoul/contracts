@@ -60,6 +60,7 @@ class Result(StrEnum):
 class Name(StrEnum):
     dev = 'dev'
     review = 'review'
+    production = 'production'
 
 
 class Environment(BaseModel):
@@ -68,7 +69,7 @@ class Environment(BaseModel):
     )
     name: Name = Field(
         ...,
-        description='`dev`: the integration-branch deployment (D113). `review`: an environment running an unmerged PR revision (v0.38.0). Production is outside this contract.',
+        description='`dev`: the integration-branch deployment (D113). `review`: an environment running an unmerged PR revision (v0.38.0). `production` (v0.76.0): the production deployment of a release; a production receipt is written only by the release act (D113 amendment 2026-12-10 (a)), never by the dev deploy path, and its `mergedRevision` is the released revision (`release.record` `toRevision`).',
     )
     url: AnyUrl = Field(
         ...,

@@ -701,6 +701,20 @@ GOOD_RECEIPT_ROLLBACK = {
 }
 
 BAD_RECEIPT_PROD = {**GOOD_RECEIPT_PASSED, "environment": {"name": "prod", "url": "https://planotell.example"}}
+# v0.76.0: production is a deployment-receipt environment, written only by the release act.
+REV_RELEASED = "3" * 40
+GOOD_RECEIPT_PRODUCTION = {
+    **GOOD_RECEIPT_PASSED,
+    "deploymentId": "pla-prod-20261214100031-0123456789ab",
+    "branch": "main",
+    "mergedRevision": REV_RELEASED,
+    "environment": {"name": "production", "url": "https://plantpal.example.com/api/identity"},
+    "observed": {**GOOD_IDENTITY, "revision": REV_RELEASED, "deploymentId": "pla-prod-20261214100031-0123456789ab", "environment": "production"},
+    "nativeRef": "plantpal:deployments/pla-prod-20261214100031-0123456789ab",
+}
+BAD_RECEIPT_PRODUCTION_API_DOCS = {**GOOD_RECEIPT_PRODUCTION, "environment": {**GOOD_RECEIPT_PRODUCTION["environment"], "apiDocsUrl": "https://plantpal.example.com/docs"}}
+BAD_RECEIPT_PRODUCTION_TASK_ROLE = {**GOOD_RECEIPT_PRODUCTION, "revisionRole": "task"}
+BAD_RECEIPT_PRODUCTION_SHORT_REVISION = {**GOOD_RECEIPT_PRODUCTION, "mergedRevision": "3333333"}
 BAD_RECEIPT_NULL_REVISION = {**GOOD_RECEIPT_PASSED, "mergedRevision": None}
 BAD_RECEIPT_SHORT_REVISION = {**GOOD_RECEIPT_PASSED, "mergedRevision": "2222222"}
 BAD_RECEIPT_ACCEPTED = {**GOOD_RECEIPT_PASSED, "result": "accepted"}
@@ -1019,6 +1033,10 @@ CASES = [
     ("delivery.deployment-receipt.json", GOOD_RECEIPT_UNKNOWN_UNREPORTED, True),
     ("delivery.deployment-receipt.json", GOOD_RECEIPT_TIMEOUT, True),
     ("delivery.deployment-receipt.json", GOOD_RECEIPT_ROLLBACK, True),
+    ("delivery.deployment-receipt.json", GOOD_RECEIPT_PRODUCTION, True),
+    ("delivery.deployment-receipt.json", BAD_RECEIPT_PRODUCTION_API_DOCS, False),
+    ("delivery.deployment-receipt.json", BAD_RECEIPT_PRODUCTION_TASK_ROLE, False),
+    ("delivery.deployment-receipt.json", BAD_RECEIPT_PRODUCTION_SHORT_REVISION, False),
     ("delivery.deployment-receipt.json", BAD_RECEIPT_PROD, False),
     ("delivery.deployment-receipt.json", BAD_RECEIPT_NULL_REVISION, False),
     ("delivery.deployment-receipt.json", BAD_RECEIPT_SHORT_REVISION, False),
@@ -1486,6 +1504,10 @@ def check_review_api(reg: Registry) -> list[str]:
 def main() -> int:
     reg = registry()
     failures = []
+    env_name = schema_for("delivery.deployment-receipt.json")["properties"]["environment"]["properties"]["name"]
+    assert env_name["enum"] == ["dev", "review", "production"], "environment.name enum drifted"
+    assert "Production is outside this contract" not in env_name["description"], "production is no longer outside the contract"
+    assert "written only by the release act" in env_name["description"], "description must say who writes a production receipt"
     for name, doc, expect_valid in CASES:
         validator = Draft202012Validator(schema_for(name), registry=reg, format_checker=FormatChecker())
         errors = list(validator.iter_errors(doc))

@@ -1,0 +1,15 @@
+{
+  "ok": true,
+  "command": "release-merge",
+  "commandKey": "rel-plantpal-1-merge",
+  "app": "plantpal",
+  "sha": "1111111111111111111111111111111111111111",
+  "base": "main",
+  "mode": "merge-commit",
+  "state": "merged",
+  "code": "merged",
+  "reason": "Merged the integration head into main.",
+  "mergeCommit": "2222222222222222222222222222222222222222",
+  "time": "2026-12-14T10:00:00Z",
+  "exitCode": 24
+}

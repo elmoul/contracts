@@ -1,0 +1,74 @@
+{
+  "id": "rel-plantpal-20261214-1",
+  "app": "plantpal",
+  "version": "1.4.0",
+  "tag": "v1.4.0",
+  "fromRevision": "1111111111111111111111111111111111111111",
+  "toRevision": "2222222222222222222222222222222222222222",
+  "bump": "minor",
+  "tasks": [
+    {
+      "key": "PLA-12",
+      "title": "Watering reminders",
+      "issueRef": "PLA-12"
+    },
+    {
+      "key": "PLA-15",
+      "title": "Fix photo upload"
+    }
+  ],
+  "notes": "## 1.4.0\n\n- Watering reminders\n- Fix photo upload\n",
+  "actor": {
+    "kind": "owner",
+    "session": "owner-session-7f3a"
+  },
+  "steps": [
+    {
+      "name": "freeze",
+      "state": "pending",
+      "startedAt": null,
+      "finishedAt": null,
+      "detail": ""
+    },
+    {
+      "name": "merge",
+      "state": "pending",
+      "startedAt": null,
+      "finishedAt": null,
+      "detail": ""
+    },
+    {
+      "name": "tag",
+      "state": "pending",
+      "startedAt": null,
+      "finishedAt": null,
+      "detail": ""
+    },
+    {
+      "name": "deploy",
+      "state": "pending",
+      "startedAt": null,
+      "finishedAt": null,
+      "detail": ""
+    },
+    {
+      "name": "prove",
+      "state": "pending",
+      "startedAt": null,
+      "finishedAt": null,
+      "detail": ""
+    },
+    {
+      "name": "close-out",
+      "state": "pending",
+      "startedAt": null,
+      "finishedAt": null,
+      "detail": ""
+    }
+  ],
+  "observed": [],
+  "issuesDone": [],
+  "state": "proposed",
+  "createdAt": "2026-12-14T09:58:00Z",
+  "updatedAt": "2026-12-14T09:58:00Z"
+}
