@@ -211,6 +211,7 @@ export interface AppRelease {
   identity: [AppReleaseIdentity, ...AppReleaseIdentity[]];
   rollback: AppReleaseRollback;
   migrations?: AppReleaseMigrations;
+  serverSettings?: AppReleaseServerSettings;
 }
 export interface AppReleaseVersion {
   /**
@@ -273,4 +274,17 @@ export interface AppReleaseMigrations {
    * When true, a rollback across a release that changed migrations needs a written owner override.
    */
   forwardOnly: boolean;
+}
+/**
+ * Optional (v0.79.0). Where the app keeps the template of its production server settings, e.g. PlantPal: `{template: deploy/vps/.env.example, format: dotenv}`. Factory reads the template's keys at the release's `fromRevision` and `toRevision` and lists the keys a release adds as a checklist the owner ticks before the release ships (`release.record/1` `serverSettings`). Only keys and the committed example lines are read; the platform never reads, holds or writes a production setting's value. Absent means the app declares no server settings and nothing changes for it.
+ */
+export interface AppReleaseServerSettings {
+  /**
+   * Repo-relative path of the template file in the app repository, `/`-separated, e.g. `deploy/vps/.env.example`. No leading `/`, no `..`, no empty or `.` segment, no backslash or space.
+   */
+  template: string;
+  /**
+   * The template's format. Only `dotenv` (`KEY=example` lines; `#` comments and blank lines ignored) in this version. Absent means `dotenv`.
+   */
+  format?: "dotenv";
 }

@@ -1,0 +1,136 @@
+{
+  "id": "rel-plantpal-20261214-1",
+  "app": "plantpal",
+  "version": "1.4.0",
+  "tag": "v1.4.0",
+  "fromRevision": "1111111111111111111111111111111111111111",
+  "toRevision": "2222222222222222222222222222222222222222",
+  "bump": "minor",
+  "tasks": [
+    {
+      "key": "PLA-12",
+      "title": "Watering reminders",
+      "issueRef": "PLA-12"
+    },
+    {
+      "key": "PLA-15",
+      "title": "Fix photo upload"
+    }
+  ],
+  "notes": "## 1.4.0\n\n- Watering reminders\n- Fix photo upload\n",
+  "actor": {
+    "kind": "owner",
+    "session": "owner-session-7f3a"
+  },
+  "steps": [
+    {
+      "name": "freeze",
+      "state": "done",
+      "startedAt": "2026-12-14T10:00:00Z",
+      "finishedAt": "2026-12-14T10:00:05Z",
+      "detail": "Integration branch frozen at the proposed revision."
+    },
+    {
+      "name": "merge",
+      "state": "done",
+      "startedAt": "2026-12-14T10:00:06Z",
+      "finishedAt": "2026-12-14T10:00:20Z",
+      "detail": "",
+      "receiptRef": "rel-plantpal-1-merge"
+    },
+    {
+      "name": "tag",
+      "state": "done",
+      "startedAt": "2026-12-14T10:00:21Z",
+      "finishedAt": "2026-12-14T10:00:30Z",
+      "detail": "",
+      "receiptRef": "rel-plantpal-1-tag"
+    },
+    {
+      "name": "deploy",
+      "state": "done",
+      "startedAt": "2026-12-14T10:00:31Z",
+      "finishedAt": "2026-12-14T10:06:00Z",
+      "detail": "",
+      "receiptRef": "plantpal:deployments/pla-prod-20261214100031-0123456789ab"
+    },
+    {
+      "name": "prove",
+      "state": "done",
+      "startedAt": "2026-12-14T10:06:01Z",
+      "finishedAt": "2026-12-14T10:06:10Z",
+      "detail": ""
+    },
+    {
+      "name": "close-out",
+      "state": "done",
+      "startedAt": "2026-12-14T10:06:11Z",
+      "finishedAt": "2026-12-14T10:06:40Z",
+      "detail": ""
+    }
+  ],
+  "observed": [
+    {
+      "surface": "api",
+      "url": "https://plantpal.example.com/api/identity",
+      "revision": "2222222222222222222222222222222222222222",
+      "at": "2026-12-14T10:06:05Z",
+      "matches": true
+    },
+    {
+      "surface": "web",
+      "url": "https://plantpal.example.com/version.json",
+      "revision": "2222222222222222222222222222222222222222",
+      "at": "2026-12-14T10:06:06Z",
+      "matches": true
+    }
+  ],
+  "issuesDone": [
+    {
+      "key": "PLA-12",
+      "state": "Done",
+      "basis": "derived-from-owner-release"
+    },
+    {
+      "key": "PLA-15",
+      "state": "Done",
+      "basis": "derived-from-owner-release"
+    }
+  ],
+  "state": "released",
+  "createdAt": "2026-12-14T09:58:00Z",
+  "updatedAt": "2026-12-14T10:06:40Z",
+  "serverSettings": {
+    "template": "deploy/vps/.env.example",
+    "fromRevision": "1111111111111111111111111111111111111111",
+    "toRevision": "2222222222222222222222222222222222222222",
+    "added": [
+      {
+        "key": "mail-host",
+        "exampleLine": "MAIL_HOST=smtp.example.com",
+        "secret": false,
+        "source": "release-diff",
+        "ticked": true,
+        "tickedBy": "owner-session-7f3a",
+        "tickedAt": "2026-12-14T09:55:00Z"
+      },
+      {
+        "key": "APP_PUBLIC_BASE_URL",
+        "exampleLine": "APP_PUBLIC_BASE_URL=https://plantpal.example.com",
+        "secret": false,
+        "source": "release-diff",
+        "ticked": false
+      }
+    ],
+    "removed": [
+      "LEGACY_SMTP_RELAY"
+    ]
+  },
+  "redeploys": [
+    {
+      "at": "2026-12-14T11:00:00Z",
+      "by": "owner-session-7f3a",
+      "outcome": "proved"
+    }
+  ]
+}

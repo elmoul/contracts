@@ -40,13 +40,20 @@ def main():
         assert phrase in SCHEMA["description"], f"description must state: {phrase}"
     names = []
     property_names(SCHEMA, names)
-    bad = [n for n in names if SECRET_NAMES.search(n)]
+    # `secret` is allowed only as the boolean flag on a server-settings row (v0.79.0): it marks a key, it holds no value.
+    flag = SCHEMA["properties"]["serverSettings"]["properties"]["added"]["items"]["properties"]["secret"]
+    assert flag["type"] == "boolean", "serverSettings.added[].secret must stay a boolean flag"
+    assert names.count("secret") == 1, "`secret` may name only the server-settings flag"
+    bad = [n for n in names if SECRET_NAMES.search(n) and n != "secret"]
     assert not bad, f"a property name suggests a secret value: {bad}"
     props = SCHEMA["properties"]
     assert props["actor"]["properties"]["kind"]["enum"] == ["owner"]
     assert props["steps"]["items"]["properties"]["name"]["enum"] == ["freeze", "merge", "tag", "deploy", "prove", "close-out", "rollback"]
     assert props["state"]["enum"] == ["proposed", "running", "released", "failed", "rolled-back"]
     assert props["issuesDone"]["items"]["properties"]["basis"]["const"] == "derived-from-owner-release"
+    assert "serverSettings" not in SCHEMA["required"] and "redeploys" not in SCHEMA["required"], "v0.79.0 fields stay optional"
+    assert props["serverSettings"]["properties"]["added"]["items"]["properties"]["source"]["enum"] == ["release-diff", "task-review"]
+    assert props["redeploys"]["items"]["properties"]["outcome"]["enum"] == ["running", "proved", "failed"]
 
     validator = Draft202012Validator(SCHEMA, format_checker=FormatChecker())
     failures = 0

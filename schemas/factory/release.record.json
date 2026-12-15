@@ -2,7 +2,7 @@
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "$id": "https://platform/contracts/factory/release.record",
   "title": "ReleaseRecord",
-  "description": "The record of one production release (`release.record/1`): the owner's single act that freezes the integration branch at an exact revision, merges it into the release branch, tags it, lets the app's own pipeline deploy it, proves production serves it, and moves the released issues to Done. Factory roadmap Phase 3 reduced (D113 amendment 2026-12-10 (a); owner rulings 2026-12-14). Fulfils demand `conventions-20261214-contracts-release-shapes`.\n\n**Folder.** It lives under `schemas/factory/` because Factory sequences the release and writes this record; `launcher` and the dashboard read it. It is not a `delivery.*` artefact (those describe one task's evidence) and not tied to one app's runtime.\n\n**Owner only.** `actor.kind` is `owner`: a release is never started by an agent or by policy. `actor.session` is an opaque session id, never a token or a credential.\n\n**Steps.** `steps` lists the steps in the order they run, each at most once, each with its own `state`. `receiptRef` points at the receipt that proves the step (a `launcher.publication-receipt` command key for `merge` and `tag`, a `delivery.deployment-receipt` `nativeRef` for `deploy`); it is a pointer, not the receipt. The `rollback` step appears only when a rollback was started.\n\n**Observed.** `observed` is what production reported through each identity surface the descriptor's `release.identity` names, copied as reported. `revision: null` means the surface could not be read or reported none. `matches` is true only when `revision` equals `toRevision`; a null revision never matches.\n\n**Issues.** `issuesDone` lists the issues the release moved to Done. Their `basis` is always `derived-from-owner-release`: the owner's release is the only authority that ever sets Done, and the list is derived from `tasks`, never chosen by an agent.\n\n**States.** `proposed`: written, nothing run (the owner has not confirmed). `running`: a step has started. `released`: every step through `close-out` is `done` and every `observed` entry matches. `failed`: a step failed and no rollback ran or finished. `rolled-back`: the previous release is serving again; `rolledBackTo` names its tag.\n\n**Conditional rules in this schema** (`if`/`then`; generated TypeScript and Python types do not enforce them): `state: rolled-back` requires `rolledBackTo`, and `rolledBackTo` is allowed only then; `state: released` requires a non-empty `observed` whose entries all have `matches: true`.\n\nNo secret value ever appears in a release record.",
+  "description": "The record of one production release (`release.record/1`): the owner's single act that freezes the integration branch at an exact revision, merges it into the release branch, tags it, lets the app's own pipeline deploy it, proves production serves it, and moves the released issues to Done. Factory roadmap Phase 3 reduced (D113 amendment 2026-12-10 (a); owner rulings 2026-12-14). Fulfils demand `conventions-20261214-contracts-release-shapes`.\n\n**Folder.** It lives under `schemas/factory/` because Factory sequences the release and writes this record; `launcher` and the dashboard read it. It is not a `delivery.*` artefact (those describe one task's evidence) and not tied to one app's runtime.\n\n**Owner only.** `actor.kind` is `owner`: a release is never started by an agent or by policy. `actor.session` is an opaque session id, never a token or a credential.\n\n**Steps.** `steps` lists the steps in the order they run, each at most once, each with its own `state`. `receiptRef` points at the receipt that proves the step (a `launcher.publication-receipt` command key for `merge` and `tag`, a `delivery.deployment-receipt` `nativeRef` for `deploy`); it is a pointer, not the receipt. The `rollback` step appears only when a rollback was started.\n\n**Observed.** `observed` is what production reported through each identity surface the descriptor's `release.identity` names, copied as reported. `revision: null` means the surface could not be read or reported none. `matches` is true only when `revision` equals `toRevision`; a null revision never matches.\n\n**Issues.** `issuesDone` lists the issues the release moved to Done. Their `basis` is always `derived-from-owner-release`: the owner's release is the only authority that ever sets Done, and the list is derived from `tasks`, never chosen by an agent.\n\n**States.** `proposed`: written, nothing run (the owner has not confirmed). `running`: a step has started. `released`: every step through `close-out` is `done` and every `observed` entry matches. `failed`: a step failed and no rollback ran or finished. `rolled-back`: the previous release is serving again; `rolledBackTo` names its tag.\n\n**Conditional rules in this schema** (`if`/`then`; generated TypeScript and Python types do not enforce them): `state: rolled-back` requires `rolledBackTo`, and `rolledBackTo` is allowed only then; `state: released` requires a non-empty `observed` whose entries all have `matches: true`.\n\n**Server settings and redeploys** (v0.79.0, both optional): `serverSettings` is the checklist of production server settings the release adds or removes (keys and committed template lines only; the owner ticks each added key), `redeploys` lists owner-started redeploys at the release tag. Conditional rule: a settings row with `ticked: true` requires `tickedBy` and `tickedAt`, which are allowed only then.\n\nNo secret value ever appears in a release record.",
   "type": "object",
   "required": [
     "id",
@@ -360,6 +360,190 @@
       "minLength": 1,
       "maxLength": 100,
       "description": "Optional. The tag production was rolled back to. Present only when `state` is `rolled-back`."
+    },
+    "serverSettings": {
+      "title": "ReleaseServerSettings",
+      "type": "object",
+      "required": [
+        "template",
+        "fromRevision",
+        "toRevision",
+        "added",
+        "removed"
+      ],
+      "additionalProperties": false,
+      "description": "Optional (v0.79.0). The production server settings this release needs: the keys of the app's declared template (descriptor `release.serverSettings`) that `toRevision` adds or removes compared with `fromRevision`. On a `proposed` record it is the live checklist; on a later record it is the checklist as it stood when the release ran. Absent means the app declares no template or the producer predates the field. Factory holds the release while any `added` row has `ticked: false` (the proposal names `server-settings` as the reason); this schema does not enforce the hold.",
+      "properties": {
+        "template": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 300,
+          "pattern": "^\\.?[A-Za-z0-9_-]+(\\.[A-Za-z0-9_-]+)*(/\\.?[A-Za-z0-9_-]+(\\.[A-Za-z0-9_-]+)*)*$",
+          "description": "The template path read, as declared in the descriptor, e.g. `deploy/vps/.env.example`."
+        },
+        "fromRevision": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{40}$",
+          "description": "Full sha the template was read at as the baseline (normally the record's `fromRevision`)."
+        },
+        "toRevision": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{40}$",
+          "description": "Full sha the template was read at for the release (normally the record's `toRevision`)."
+        },
+        "added": {
+          "type": "array",
+          "maxItems": 200,
+          "description": "One row per setting key the release needs that the baseline did not have, in template order. The owner sets each one on the server and ticks it; the platform never writes the setting.",
+          "items": {
+            "title": "ReleaseServerSetting",
+            "type": "object",
+            "required": [
+              "key",
+              "exampleLine",
+              "secret",
+              "source",
+              "ticked"
+            ],
+            "additionalProperties": false,
+            "properties": {
+              "key": {
+                "type": "string",
+                "pattern": "^[A-Za-z_][A-Za-z0-9_]*$",
+                "maxLength": 200,
+                "description": "The setting key, e.g. `MAIL_HOST`."
+              },
+              "exampleLine": {
+                "type": "string",
+                "pattern": "^[^\\r\\n]*$",
+                "maxLength": 1000,
+                "description": "The key's line exactly as the committed template has it at `toRevision` (its example value, never a production value), for the owner to copy."
+              },
+              "secret": {
+                "type": "boolean",
+                "description": "True when the setting holds a secret (its example value is empty or the key looks secret). A flag only: the record never holds the value, and the owner fills it from their own store."
+              },
+              "source": {
+                "type": "string",
+                "enum": [
+                  "release-diff",
+                  "task-review"
+                ],
+                "description": "`release-diff`: found by diffing the template between the two revisions. `task-review`: flagged earlier by a task's delivery review and carried to this release."
+              },
+              "taskKey": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 100,
+                "description": "Optional. The task that added the key, when known (always set by `task-review`)."
+              },
+              "ticked": {
+                "type": "boolean",
+                "description": "True once the owner confirmed the setting is on the production server."
+              },
+              "tickedBy": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 200,
+                "pattern": "^[A-Za-z0-9._:-]+$",
+                "description": "The owner session that ticked it, opaque like `actor.session`. Present only when `ticked` is true."
+              },
+              "tickedAt": {
+                "type": "string",
+                "format": "date-time",
+                "description": "When it was ticked. Present only when `ticked` is true."
+              }
+            },
+            "if": {
+              "properties": {
+                "ticked": {
+                  "const": true
+                }
+              },
+              "required": [
+                "ticked"
+              ]
+            },
+            "then": {
+              "required": [
+                "tickedBy",
+                "tickedAt"
+              ]
+            },
+            "else": {
+              "not": {
+                "anyOf": [
+                  {
+                    "required": [
+                      "tickedBy"
+                    ]
+                  },
+                  {
+                    "required": [
+                      "tickedAt"
+                    ]
+                  }
+                ]
+              }
+            }
+          }
+        },
+        "removed": {
+          "type": "array",
+          "maxItems": 200,
+          "uniqueItems": true,
+          "description": "Keys the baseline template had and `toRevision` no longer has: settings the release no longer needs. Informational; nothing to tick.",
+          "items": {
+            "type": "string",
+            "pattern": "^[A-Za-z_][A-Za-z0-9_]*$",
+            "maxLength": 200
+          }
+        }
+      }
+    },
+    "redeploys": {
+      "type": "array",
+      "maxItems": 100,
+      "description": "Optional (v0.79.0). Owner-started redeploys of this release, oldest first: the app's deploy workflow dispatched again at the release `tag`, then prove and close-out run again. Absent or empty means none.",
+      "items": {
+        "title": "ReleaseRedeploy",
+        "type": "object",
+        "required": [
+          "at",
+          "by",
+          "outcome"
+        ],
+        "additionalProperties": false,
+        "properties": {
+          "at": {
+            "type": "string",
+            "format": "date-time",
+            "description": "When the redeploy was started."
+          },
+          "by": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 200,
+            "pattern": "^[A-Za-z0-9._:-]+$",
+            "description": "The owner session that started it, opaque like `actor.session`."
+          },
+          "workflowRun": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 300,
+            "description": "Optional. The forge's id or URL of the dispatched workflow run, once known."
+          },
+          "outcome": {
+            "type": "string",
+            "enum": [
+              "running",
+              "proved",
+              "failed"
+            ],
+            "description": "`running`: dispatched, not yet proved. `proved`: production serves `toRevision` again. `failed`: the workflow failed or production did not prove."
+          }
+        }
+      }
     },
     "createdAt": {
       "type": "string",

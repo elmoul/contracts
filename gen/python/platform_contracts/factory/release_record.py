@@ -168,6 +168,155 @@ class State1(StrEnum):
     rolled_back = 'rolled-back'
 
 
+class Source(StrEnum):
+    release_diff = 'release-diff'
+    task_review = 'task-review'
+
+
+class AddedItem(BaseModel):
+    model_config = ConfigDict(
+        extra='forbid',
+    )
+    key: Annotated[
+        str,
+        Field(
+            description='The setting key, e.g. `MAIL_HOST`.',
+            max_length=200,
+            pattern='^[A-Za-z_][A-Za-z0-9_]*$',
+        ),
+    ]
+    exampleLine: Annotated[
+        str,
+        Field(
+            description="The key's line exactly as the committed template has it at `toRevision` (its example value, never a production value), for the owner to copy.",
+            max_length=1000,
+            pattern='^[^\\r\\n]*$',
+        ),
+    ]
+    secret: Annotated[
+        bool,
+        Field(
+            description='True when the setting holds a secret (its example value is empty or the key looks secret). A flag only: the record never holds the value, and the owner fills it from their own store.'
+        ),
+    ]
+    source: Annotated[
+        Source,
+        Field(
+            description="`release-diff`: found by diffing the template between the two revisions. `task-review`: flagged earlier by a task's delivery review and carried to this release."
+        ),
+    ]
+    taskKey: Annotated[
+        str | None,
+        Field(
+            description='Optional. The task that added the key, when known (always set by `task-review`).',
+            max_length=100,
+            min_length=1,
+        ),
+    ] = None
+    ticked: Annotated[
+        bool,
+        Field(
+            description='True once the owner confirmed the setting is on the production server.'
+        ),
+    ]
+    tickedBy: Annotated[
+        str | None,
+        Field(
+            description='The owner session that ticked it, opaque like `actor.session`. Present only when `ticked` is true.',
+            max_length=200,
+            min_length=1,
+            pattern='^[A-Za-z0-9._:-]+$',
+        ),
+    ] = None
+    tickedAt: Annotated[
+        AwareDatetime | None,
+        Field(
+            description='When it was ticked. Present only when `ticked` is true.'
+        ),
+    ] = None
+
+
+class ServerSettings(BaseModel):
+    model_config = ConfigDict(
+        extra='forbid',
+    )
+    template: Annotated[
+        str,
+        Field(
+            description='The template path read, as declared in the descriptor, e.g. `deploy/vps/.env.example`.',
+            max_length=300,
+            min_length=1,
+            pattern='^\\.?[A-Za-z0-9_-]+(\\.[A-Za-z0-9_-]+)*(/\\.?[A-Za-z0-9_-]+(\\.[A-Za-z0-9_-]+)*)*$',
+        ),
+    ]
+    fromRevision: Annotated[
+        str,
+        Field(
+            description="Full sha the template was read at as the baseline (normally the record's `fromRevision`).",
+            pattern='^[0-9a-f]{40}$',
+        ),
+    ]
+    toRevision: Annotated[
+        str,
+        Field(
+            description="Full sha the template was read at for the release (normally the record's `toRevision`).",
+            pattern='^[0-9a-f]{40}$',
+        ),
+    ]
+    added: Annotated[
+        list[AddedItem],
+        Field(
+            description='One row per setting key the release needs that the baseline did not have, in template order. The owner sets each one on the server and ticks it; the platform never writes the setting.',
+            max_length=200,
+        ),
+    ]
+    removed: Annotated[
+        list[
+            Annotated[str, Field(max_length=200, pattern='^[A-Za-z_][A-Za-z0-9_]*$')]
+        ],
+        Field(
+            description='Keys the baseline template had and `toRevision` no longer has: settings the release no longer needs. Informational; nothing to tick.',
+            max_length=200,
+        ),
+    ]
+
+
+class Outcome(StrEnum):
+    running = 'running'
+    proved = 'proved'
+    failed = 'failed'
+
+
+class Redeploy(BaseModel):
+    model_config = ConfigDict(
+        extra='forbid',
+    )
+    at: Annotated[AwareDatetime, Field(description='When the redeploy was started.')]
+    by: Annotated[
+        str,
+        Field(
+            description='The owner session that started it, opaque like `actor.session`.',
+            max_length=200,
+            min_length=1,
+            pattern='^[A-Za-z0-9._:-]+$',
+        ),
+    ]
+    workflowRun: Annotated[
+        str | None,
+        Field(
+            description="Optional. The forge's id or URL of the dispatched workflow run, once known.",
+            max_length=300,
+            min_length=1,
+        ),
+    ] = None
+    outcome: Annotated[
+        Outcome,
+        Field(
+            description='`running`: dispatched, not yet proved. `proved`: production serves `toRevision` again. `failed`: the workflow failed or production did not prove.'
+        ),
+    ]
+
+
 class ReleaseRecord(BaseModel):
     model_config = ConfigDict(
         extra='forbid',
@@ -255,6 +404,20 @@ class ReleaseRecord(BaseModel):
             description='Optional. The tag production was rolled back to. Present only when `state` is `rolled-back`.',
             max_length=100,
             min_length=1,
+        ),
+    ] = None
+    serverSettings: Annotated[
+        ServerSettings | None,
+        Field(
+            description="Optional (v0.79.0). The production server settings this release needs: the keys of the app's declared template (descriptor `release.serverSettings`) that `toRevision` adds or removes compared with `fromRevision`. On a `proposed` record it is the live checklist; on a later record it is the checklist as it stood when the release ran. Absent means the app declares no template or the producer predates the field. Factory holds the release while any `added` row has `ticked: false` (the proposal names `server-settings` as the reason); this schema does not enforce the hold.",
+            title='ReleaseServerSettings',
+        ),
+    ] = None
+    redeploys: Annotated[
+        list[Redeploy] | None,
+        Field(
+            description="Optional (v0.79.0). Owner-started redeploys of this release, oldest first: the app's deploy workflow dispatched again at the release `tag`, then prove and close-out run again. Absent or empty means none.",
+            max_length=100,
         ),
     ] = None
     createdAt: Annotated[

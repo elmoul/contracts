@@ -227,6 +227,28 @@ class Migrations(BaseModel):
     )
 
 
+class Format(StrEnum):
+    dotenv = 'dotenv'
+
+
+class ServerSettings(BaseModel):
+    model_config = ConfigDict(
+        extra='forbid',
+    )
+    template: constr(
+        pattern=r'^\.?[A-Za-z0-9_-]+(\.[A-Za-z0-9_-]+)*(/\.?[A-Za-z0-9_-]+(\.[A-Za-z0-9_-]+)*)*$',
+        min_length=1,
+        max_length=300,
+    ) = Field(
+        ...,
+        description='Repo-relative path of the template file in the app repository, `/`-separated, e.g. `deploy/vps/.env.example`. No leading `/`, no `..`, no empty or `.` segment, no backslash or space.',
+    )
+    format: Format | None = Field(
+        'dotenv',
+        description="The template's format. Only `dotenv` (`KEY=example` lines; `#` comments and blank lines ignored) in this version. Absent means `dotenv`.",
+    )
+
+
 class Release(BaseModel):
     model_config = ConfigDict(
         extra='forbid',
@@ -247,6 +269,11 @@ class Release(BaseModel):
         None,
         description="Optional. What the app's database migrations allow.",
         title='AppReleaseMigrations',
+    )
+    serverSettings: ServerSettings | None = Field(
+        None,
+        description="Optional (v0.79.0). Where the app keeps the template of its production server settings, e.g. PlantPal: `{template: deploy/vps/.env.example, format: dotenv}`. Factory reads the template's keys at the release's `fromRevision` and `toRevision` and lists the keys a release adds as a checklist the owner ticks before the release ships (`release.record/1` `serverSettings`). Only keys and the committed example lines are read; the platform never reads, holds or writes a production setting's value. Absent means the app declares no server settings and nothing changes for it.",
+        title='AppReleaseServerSettings',
     )
 
 

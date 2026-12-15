@@ -16,6 +16,17 @@ Fixes/clarifications bump patch.
 
 ---
 
+## v0.79.0 - 2026-12-15
+
+**Release server settings and redeploys** (tag `v0.79.0`, local; the owner pushes). Java, TypeScript and Python versions at 0.79.0. Fulfils demand `conventions-20261215-contracts-release-server-settings` (owner rulings 2026-12-15 R1-R3, after PlantPal v1.0.0 crash-looped on missing production settings). Additive (minor): every existing descriptor and release record stays valid, and no consumer is made to send the new fields.
+
+- **Added** optional `release.serverSettings` (`AppReleaseServerSettings`) to `app.descriptor/1` (`schemas/app/descriptor.json`), closed: `template` (required; repo-relative `/`-separated path, no leading `/`, no `..`, no empty or `.` segment, no backslash or space, at most 300 characters) and `format` (enum `dotenv`, default `dotenv`). Example: PlantPal `deploy/vps/.env.example`. Absent means the app declares no server settings.
+- **Added** to `release.record/1` (`schemas/factory/release.record.json`), both optional: `serverSettings` (`ReleaseServerSettings`: `template`, `fromRevision`, `toRevision`, `added[]`, `removed[]`; each `added` row is `ReleaseServerSetting` {`key`, `exampleLine`, `secret` (boolean flag), `source` `release-diff`|`task-review`, `taskKey?`, `ticked`, `tickedBy?`, `tickedAt?`}) and `redeploys[]` (`ReleaseRedeploy` {`at`, `by`, `workflowRun?`, `outcome` `running`|`proved`|`failed`}). If/then: a row with `ticked: true` requires `tickedBy` and `tickedAt`, and they are allowed only then. **Naming:** contracts has no separate release-proposal shape; a proposal is a `release.record` with `state: proposed`, so the checklist lives on the record. Factory's `blockedBy` list is Factory's own HTTP view (not a contracts shape); the hold is described in the `serverSettings` description and is not enforced by the schema.
+- Bindings: Python (`descriptor.py`: new `Format`, `ServerSettings`, `Release.serverSettings`; `release_record.py`: new `Source`, `AddedItem`, `ServerSettings`, `Outcome`, `Redeploy`, two fields) spliced from a datamodel-codegen 0.68.1 run so no existing class is renamed; TypeScript (`app-descriptor.ts`, `release-record.ts`, `dist/`, new exports in `index.ts`) hand-edited equivalent to regeneration; Java regenerates `AppReleaseServerSettings` from the schema at build (the factory folder has no Java binding).
+- Tests: descriptor fixtures `valid-in-repo-release-server-settings*.yaml` and `invalid-release-server-settings-*.yaml` (parent path, `..` segment, absolute path, backslash, unknown format, extra field, no template) plus a binding check that `format` defaults to `dotenv`; release-record fixtures `valid-*server-settings*` and `invalid-server-settings-*` / `invalid-redeploy-*`. `validate_release_record.py` now allows the property name `secret` only as that boolean flag.
+
+---
+
 ## v0.78.0 - 2026-12-14
 
 **The owner's release as the basis of a resolve** (tag `v0.78.0`, local; the owner pushes). Java, TypeScript and Python versions at 0.78.0. Fulfils the contracts leg of demand `factory-20261214-contracts-resolve-owner-release-basis` (owner ruling 2026-12-14 Q3). Additive (minor): every existing resolve stays valid.

@@ -1,0 +1,110 @@
+{
+  "id": "rel-plantpal-20261214-1",
+  "app": "plantpal",
+  "version": "1.4.0",
+  "tag": "v1.4.0",
+  "fromRevision": "1111111111111111111111111111111111111111",
+  "toRevision": "2222222222222222222222222222222222222222",
+  "bump": "minor",
+  "tasks": [
+    {
+      "key": "PLA-12",
+      "title": "Watering reminders",
+      "issueRef": "PLA-12"
+    },
+    {
+      "key": "PLA-15",
+      "title": "Fix photo upload"
+    }
+  ],
+  "notes": "## 1.4.0\n\n- Watering reminders\n- Fix photo upload\n",
+  "actor": {
+    "kind": "owner",
+    "session": "owner-session-7f3a"
+  },
+  "steps": [
+    {
+      "name": "freeze",
+      "state": "pending",
+      "startedAt": null,
+      "finishedAt": null,
+      "detail": ""
+    },
+    {
+      "name": "merge",
+      "state": "pending",
+      "startedAt": null,
+      "finishedAt": null,
+      "detail": ""
+    },
+    {
+      "name": "tag",
+      "state": "pending",
+      "startedAt": null,
+      "finishedAt": null,
+      "detail": ""
+    },
+    {
+      "name": "deploy",
+      "state": "pending",
+      "startedAt": null,
+      "finishedAt": null,
+      "detail": ""
+    },
+    {
+      "name": "prove",
+      "state": "pending",
+      "startedAt": null,
+      "finishedAt": null,
+      "detail": ""
+    },
+    {
+      "name": "close-out",
+      "state": "pending",
+      "startedAt": null,
+      "finishedAt": null,
+      "detail": ""
+    }
+  ],
+  "observed": [],
+  "issuesDone": [],
+  "state": "proposed",
+  "createdAt": "2026-12-14T09:58:00Z",
+  "updatedAt": "2026-12-14T09:58:00Z",
+  "serverSettings": {
+    "template": "deploy/vps/.env.example",
+    "fromRevision": "1111111111111111111111111111111111111111",
+    "toRevision": "2222222222222222222222222222222222222222",
+    "added": [
+      {
+        "key": "MAIL_HOST",
+        "exampleLine": "MAIL_HOST=smtp.example.com",
+        "secret": false,
+        "source": "release-diff",
+        "ticked": true,
+        "tickedBy": "owner-session-7f3a",
+        "tickedAt": "2026-12-14T09:55:00Z"
+      },
+      {
+        "key": "MAIL_PASSWORD",
+        "exampleLine": "MAIL_PASSWORD=",
+        "secret": true,
+        "source": "task-review",
+        "taskKey": "PLA-122",
+        "ticked": true,
+        "tickedBy": "owner-session-7f3a",
+        "tickedAt": "2026-12-14T09:56:00Z"
+      },
+      {
+        "key": "APP_PUBLIC_BASE_URL",
+        "exampleLine": "APP_PUBLIC_BASE_URL=https://plantpal.example.com",
+        "secret": false,
+        "source": "release-diff",
+        "ticked": false
+      }
+    ],
+    "removed": [
+      "LEGACY_SMTP_RELAY"
+    ]
+  }
+}

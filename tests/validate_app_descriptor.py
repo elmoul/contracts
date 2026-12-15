@@ -45,6 +45,8 @@ EXPECTED_VALID = {
     "valid-in-repo-release-minimal.yaml",
     "valid-in-repo-release-no-code-release-branch.yaml",
     "valid-in-repo-release-forward-only-false.yaml",
+    "valid-in-repo-release-server-settings.yaml",
+    "valid-in-repo-release-server-settings-no-format.yaml",
 }
 EXPECTED_INVALID = {
     "invalid-design-pack-parent.yaml",
@@ -102,6 +104,13 @@ EXPECTED_INVALID = {
     "invalid-release-rollback-kind.yaml",
     "invalid-release-scheme-calver.yaml",
     "invalid-release-workflow-path.yaml",
+    "invalid-release-server-settings-parent-path.yaml",
+    "invalid-release-server-settings-dotdot-segment.yaml",
+    "invalid-release-server-settings-absolute-path.yaml",
+    "invalid-release-server-settings-backslash.yaml",
+    "invalid-release-server-settings-unknown-format.yaml",
+    "invalid-release-server-settings-extra-property.yaml",
+    "invalid-release-server-settings-no-template.yaml",
 }
 # Schema-VALID documents that a consumer must still refuse: JSON Schema cannot compare two sibling values.
 EXPECTED_SEMANTIC_INVALID = {"invalid-release-branch-mismatch.yaml"}
@@ -164,6 +173,17 @@ def main():
     for name in sorted(EXPECTED_VALID):
         assert release_branch_agrees(load(name)), f"{name}: valid fixture must agree on the release branch"
     assert "release" not in load("valid-in-repo-full.yaml"), "the pre-release fixture must stay release-less (still valid)"
+    assert "serverSettings" not in load("valid-in-repo-release-full.yaml")["release"], "a v0.76.0 release block without serverSettings must stay valid"
+    settings = DESCRIPTOR["properties"]["release"]["properties"]["serverSettings"]
+    assert "serverSettings" not in DESCRIPTOR["properties"]["release"]["required"], "release.serverSettings must stay optional"
+    assert settings["properties"]["format"]["enum"] == ["dotenv"] and settings["properties"]["format"]["default"] == "dotenv"
+    assert "deploy/vps/.env.example" in settings["description"], "serverSettings description must carry the PlantPal example"
+    sys.path.insert(0, str(ROOT / "gen" / "python"))
+    from platform_contracts.app.descriptor import AppDescriptor
+    for name in ("valid-in-repo-release-server-settings.yaml", "valid-in-repo-release-server-settings-no-format.yaml"):
+        parsed = AppDescriptor.model_validate(load(name))
+        assert parsed.release.serverSettings.format == "dotenv", f"{name}: format must default to dotenv in the binding"
+    print("PASS  python binding: release.serverSettings (format defaults to dotenv)")
 
     entry = {
         "functionalName": "portfolio", "kind": "app", "side": "ui", "status": "active",

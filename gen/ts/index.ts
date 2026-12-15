@@ -139,7 +139,7 @@ export type { LauncherBranchStatus } from "./launcher-branch-status";
 export type { LauncherPublicationReceipt, PublishDiscardReceipt, MergeReceipt, ReleaseMergeReceipt, ReleaseTagReceipt } from "./launcher-publication-receipt";
 
 // app.descriptor (app.yaml) — distinct from app.manifest.
-export type { AppDescriptor } from "./app-descriptor";
+export type { AppDescriptor, AppReleaseServerSettings } from "./app-descriptor";
 export type { PlannerBriefProjectRequest } from "./planner-brief-project-request";
 export type { PlannerBriefProjectResponse } from "./planner-brief-project-response";
 export type { PlannerBriefProjectError } from "./planner-brief-project-error";
@@ -148,7 +148,7 @@ export type { PlannerSetupProgressResponse } from "./planner-setup-progress-resp
 export type { PlannerSetupGate } from "./planner-setup-gate";
 export type { PlannerSetupError } from "./planner-setup-error";
 export type { FactoryHandoverSetup } from "./factory-handover-setup";
-export type { ReleaseRecord } from "./release-record";
+export type { ReleaseRecord, ReleaseServerSettings, ReleaseServerSetting, ReleaseRedeploy } from "./release-record";
 // D144 conventions compliance and living-spec status. conventions-run.ts and spec-status.ts inline copies of the types they $ref
 // (ConventionsRepoResult/Finding, BrainJob); export those from their own files only.
 export type { ConventionsRule } from "./conventions-rule";

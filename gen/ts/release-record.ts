@@ -22,6 +22,8 @@
  *
  * **Conditional rules in this schema** (`if`/`then`; generated TypeScript and Python types do not enforce them): `state: rolled-back` requires `rolledBackTo`, and `rolledBackTo` is allowed only then; `state: released` requires a non-empty `observed` whose entries all have `matches: true`.
  *
+ * **Server settings and redeploys** (v0.79.0, both optional): `serverSettings` is the checklist of production server settings the release adds or removes (keys and committed template lines only; the owner ticks each added key), `redeploys` lists owner-started redeploys at the release tag. Conditional rule: a settings row with `ticked: true` requires `tickedBy` and `tickedAt`, which are allowed only then.
+ *
  * No secret value ever appears in a release record.
  */
 export type ReleaseRecord = {
@@ -93519,6 +93521,13 @@ export type ReleaseRecord = {
    * Optional. The tag production was rolled back to. Present only when `state` is `rolled-back`.
    */
   rolledBackTo?: string;
+  serverSettings?: ReleaseServerSettings;
+  /**
+   * Optional (v0.79.0). Owner-started redeploys of this release, oldest first: the app's deploy workflow dispatched again at the release `tag`, then prove and close-out run again. Absent or empty means none.
+   *
+   * @maxItems 100
+   */
+  redeploys?: ReleaseRedeploy[];
   /**
    * When the record was written.
    */
@@ -93528,3 +93537,84 @@ export type ReleaseRecord = {
    */
   updatedAt: string;
 };
+/**
+ * Optional (v0.79.0). The production server settings this release needs: the keys of the app's declared template (descriptor `release.serverSettings`) that `toRevision` adds or removes compared with `fromRevision`. On a `proposed` record it is the live checklist; on a later record it is the checklist as it stood when the release ran. Absent means the app declares no template or the producer predates the field. Factory holds the release while any `added` row has `ticked: false` (the proposal names `server-settings` as the reason); this schema does not enforce the hold.
+ */
+export interface ReleaseServerSettings {
+  /**
+   * The template path read, as declared in the descriptor, e.g. `deploy/vps/.env.example`.
+   */
+  template: string;
+  /**
+   * Full sha the template was read at as the baseline (normally the record's `fromRevision`).
+   */
+  fromRevision: string;
+  /**
+   * Full sha the template was read at for the release (normally the record's `toRevision`).
+   */
+  toRevision: string;
+  /**
+   * One row per setting key the release needs that the baseline did not have, in template order. The owner sets each one on the server and ticks it; the platform never writes the setting.
+   *
+   * @maxItems 200
+   */
+  added: ReleaseServerSetting[];
+  /**
+   * Keys the baseline template had and `toRevision` no longer has: settings the release no longer needs. Informational; nothing to tick.
+   *
+   * @maxItems 200
+   */
+  removed: string[];
+}
+export interface ReleaseServerSetting {
+  /**
+   * The setting key, e.g. `MAIL_HOST`.
+   */
+  key: string;
+  /**
+   * The key's line exactly as the committed template has it at `toRevision` (its example value, never a production value), for the owner to copy.
+   */
+  exampleLine: string;
+  /**
+   * True when the setting holds a secret (its example value is empty or the key looks secret). A flag only: the record never holds the value, and the owner fills it from their own store.
+   */
+  secret: boolean;
+  /**
+   * `release-diff`: found by diffing the template between the two revisions. `task-review`: flagged earlier by a task's delivery review and carried to this release.
+   */
+  source: "release-diff" | "task-review";
+  /**
+   * Optional. The task that added the key, when known (always set by `task-review`).
+   */
+  taskKey?: string;
+  /**
+   * True once the owner confirmed the setting is on the production server.
+   */
+  ticked: boolean;
+  /**
+   * The owner session that ticked it, opaque like `actor.session`. Present only when `ticked` is true.
+   */
+  tickedBy?: string;
+  /**
+   * When it was ticked. Present only when `ticked` is true.
+   */
+  tickedAt?: string;
+}
+export interface ReleaseRedeploy {
+  /**
+   * When the redeploy was started.
+   */
+  at: string;
+  /**
+   * The owner session that started it, opaque like `actor.session`.
+   */
+  by: string;
+  /**
+   * Optional. The forge's id or URL of the dispatched workflow run, once known.
+   */
+  workflowRun?: string;
+  /**
+   * `running`: dispatched, not yet proved. `proved`: production serves `toRevision` again. `failed`: the workflow failed or production did not prove.
+   */
+  outcome: "running" | "proved" | "failed";
+}
