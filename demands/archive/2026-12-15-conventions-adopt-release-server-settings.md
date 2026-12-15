@@ -9,7 +9,7 @@ acceptance-criteria:
   - "The factory and dashboard demands use the shipped names: the checklist is `serverSettings` on `release.record/1` (contracts has no separate release-proposal shape; a proposal is a record with `state: proposed`), rows are `ReleaseServerSetting`, redeploys are `redeploys[]` / `ReleaseRedeploy` with `outcome` running|proved|failed, and the descriptor block is `release.serverSettings` / `AppReleaseServerSettings`"
   - "The factory demand treats the `blockedBy` reason `server-settings` as Factory's own proposal view: contracts does not define `blockedBy`"
 needs-owner: false
-status: open
+status: archived
 ---
 
 # Demand - conventions: adopt contracts v0.79.0 (release server settings)
