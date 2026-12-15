@@ -8,43 +8,27 @@
     "contractSection": "front matter"
   },
   {
-    "id": "code-vs-contract-42f85083",
+    "id": "code-vs-contract-c9f51793",
     "kind": "code-vs-contract",
-    "summary": "Section 10 lists the app-studio schema family (`app.mission`, `app.task-plan`) as retired on 2026-10-28 (D140, D146). Bindings for it are still committed: gen/python/platform_contracts/app_studio/*, gen/ts/app-mission.ts, gen/ts/app-task-plan.ts, the Java `AppMissionEvent` and `AppStudioContractsTest`. Section 8 says removal is planned for the next minor release, so sections 8 and 10 also disagree with each other.",
+    "summary": "Contract §10 lists the app-studio schema family (`app.mission`, `app.task-plan`) as retired (D140, D146), but its bindings are still tracked: gen/python/platform_contracts/app_studio/, gen/ts/app-mission.ts and app-task-plan.ts, gen/java events/AppMissionEvent.java and AppMissionPayload.java, and gen/java/src/test/java/io/platform/contracts/AppStudioContractsTest.java. §8 plans the removal for the next minor release, so this is likely transitional.",
     "file": "gen/python/platform_contracts/app_studio/app_mission.py",
     "line": null,
-    "contractSection": "10. Retired / 8. Planned"
+    "contractSection": "10. Retired"
   },
   {
-    "id": "code-vs-contract-e0b3f907",
+    "id": "code-vs-contract-b0c4c601",
     "kind": "code-vs-contract",
-    "summary": "HEXAGON.md says to \"Generate and publish language bindings (Maven artifact, npm package, pip package)\". The contract says there is no registry and no publish step (D031).",
+    "summary": "Contract §10 says the `state.projection.guest` and `app.identity` stubs were retired, and §4 lists the stage family as retiring. The stage (companion turn) bindings are still tracked: gen/python/platform_contracts/stage/companion_turn.py and gen/java .../stage/*.java. §8 plans their removal, so this is likely transitional.",
+    "file": "gen/python/platform_contracts/stage/companion_turn.py",
+    "line": null,
+    "contractSection": "8. Planned, not built"
+  },
+  {
+    "id": "code-vs-contract-acbc2e78",
+    "kind": "code-vs-contract",
+    "summary": "HEXAGON.md says to version each contract independently and to publish to a Maven artifact, npm package and pip package. The contract zone (§1, §3) says one repo-wide semver per tag and no registry or publish step (D031). CHANGELOG.md's header also says versioning is not per contract.",
     "file": "HEXAGON.md",
     "line": null,
-    "contractSection": "3. Boundaries"
-  },
-  {
-    "id": "code-vs-contract-594128bc",
-    "kind": "code-vs-contract",
-    "summary": "HEXAGON.md says to \"Version each contract independently (semver)\". The contract says there is one repo-wide semver per tag.",
-    "file": "HEXAGON.md",
-    "line": null,
-    "contractSection": "2. Responsibilities"
-  },
-  {
-    "id": "code-vs-contract-62ddf742",
-    "kind": "code-vs-contract",
-    "summary": "The CHANGELOG.md header says versions are bumped \"for whichever of the three languages' generated output actually changed\". The contract says all three binding version files move at every tag. All three currently read 0.78.0.",
-    "file": "CHANGELOG.md",
-    "line": null,
-    "contractSection": "2. Responsibilities"
-  },
-  {
-    "id": "code-vs-contract-d649783e",
-    "kind": "code-vs-contract",
-    "summary": "HEXAGON.md sends open questions to \"spec-contracts.md §8\". In the contract, §8 is Planned and open questions are in §9. HEXAGON.md's D029 line also still describes the `state.projection.guest` removal as done in v0.68.0, while the contract dates that retirement 2026-10-28 (D146).",
-    "file": "HEXAGON.md",
-    "line": null,
-    "contractSection": "9. Open owner questions"
+    "contractSection": "1. Purpose"
   }
 ]
