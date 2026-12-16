@@ -16,6 +16,13 @@ Fixes/clarifications bump patch.
 
 ---
 
+## v0.81.1 - 2026-12-16
+
+**Java binding for `owner.notice/1`** (tag `v0.81.1`, local; the owner pushes). Fulfils demand `conventions-20261216-contracts-owner-notice-java-binding`. Patch: no schema changes. Java, TypeScript and Python versions at 0.81.1; the TypeScript and Python bindings are otherwise unchanged.
+
+- **Added** a jsonschema2pojo execution `owner-notice` in `gen/java/pom.xml` generating `io.platform.contracts.observe.OwnerNotice` from `schemas/observe/owner.notice.json` (`link` is a `java.net.URI`, `since` an `OffsetDateTime`; the class refuses unknown properties through Jackson, as the schema is closed). `observe.finding/1` still has no Java binding.
+- Tests: `OwnerNoticeContractsTest` round-trips a `high`/`open` and a `normal`/`closed` notice (null link) and refuses an unknown property.
+
 ## v0.81.0 - 2026-12-16
 
 **Phase 4 observe shapes** (tag `v0.81.0`, local; the owner pushes). Java, TypeScript and Python versions at 0.81.0. Fulfils demand `conventions-20261216-contracts-observe-shapes`. Additive (minor): every existing descriptor, plan run and confirm body stays valid; `planner.plan-request` is unchanged.
