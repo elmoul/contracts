@@ -126,7 +126,7 @@ RUNDOC = {
 expect(RUN, RUNDOC, True, "plan-run without origin/confirmedBy stays valid")
 expect(RUN, mut(RUNDOC, origin="findings", confirmedBy="owner", status="confirmed", confirmedAt="2026-12-16T10:05:00+00:00"), True, "plan-run findings confirmed by owner")
 expect(RUN, mut(RUNDOC, origin="prompt", confirmedBy=None), True, "plan-run prompt, confirmedBy null")
-expect(RUN, mut(RUNDOC, origin="brief"), False, "plan-run bad origin")
+expect(RUN, mut(RUNDOC, origin="x"), False, "plan-run bad origin")
 expect(RUN, mut(RUNDOC, confirmedBy=""), False, "plan-run empty confirmedBy")
 expect(RUN, mut(RUNDOC, confirmedBy=3), False, "plan-run int confirmedBy")
 
@@ -142,6 +142,16 @@ expect(RUN, mut(RUNDOC, status="rejected"), False, "plan-run unknown status")
 expect(SUMMARY, mut(SUMDOC, status="declined", declinedAt="2026-12-16T11:00:00+00:00"), True, "plan-summary declined")
 expect(SUMMARY, mut(SUMDOC, status="declined"), True, "plan-summary declined without declinedAt")
 expect(SUMMARY, mut(SUMDOC, declinedAt=5), False, "plan-summary int declinedAt")
+
+# v0.83.0: plan run createdBy + origin brief
+for _cb in ("owner", "architect", "factory", None):
+    expect(RUN, mut(RUNDOC, createdBy=_cb), True, "plan-run createdBy %s" % _cb)
+    expect(SUMMARY, mut(SUMDOC, createdBy=_cb), True, "plan-summary createdBy %s" % _cb)
+expect(RUN, mut(RUNDOC, createdBy="nobody"), False, "plan-run unknown createdBy")
+expect(SUMMARY, mut(SUMDOC, createdBy="nobody"), False, "plan-summary unknown createdBy")
+expect(RUN, mut(RUNDOC, origin="brief"), True, "plan-run origin brief")
+expect(SUMMARY, mut(SUMDOC, origin="brief"), True, "plan-summary origin brief")
+expect(RUN, mut(RUNDOC, origin="brief", createdBy="factory"), True, "plan-run brief + factory")
 
 expect(CONFIRM, {}, True, "confirm empty body stays valid")
 expect(CONFIRM, {"confirmedBy": "owner"}, True, "confirm with name")

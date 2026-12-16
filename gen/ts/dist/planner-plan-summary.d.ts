@@ -31,9 +31,13 @@ export interface PlannerPlanSummary {
     proposedCount: number;
     createdCount: number;
     /**
-     * Optional (v0.81.0). Where the plan came from: `prompt` (`POST /plans`) or `findings` (`POST /plans/from-findings`). Absent means `prompt`.
+     * Optional (v0.81.0; `brief` added v0.83.0). Where the plan came from: `prompt` (`POST /plans`), `findings` (`POST /plans/from-findings`) or `brief` (`POST /plans/from-brief`, a Harvest brief). Absent means `prompt`.
      */
-    origin?: "prompt" | "findings";
+    origin?: "prompt" | "findings" | "brief";
+    /**
+     * Optional (v0.83.0). Who started the plan run: `owner`, `architect` or `factory`. `null` or absent = not recorded (plans made before v0.83.0).
+     */
+    createdBy?: "owner" | "architect" | "factory" | null;
     /**
      * Optional (v0.81.0). The name of whoever confirmed the plan (the owner now, a named delegate later). `null` or absent until confirmed.
      */

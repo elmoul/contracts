@@ -42,6 +42,13 @@ class Model(BaseModel):
 class Origin(StrEnum):
     prompt = 'prompt'
     findings = 'findings'
+    brief = 'brief'
+
+
+class CreatedBy(StrEnum):
+    owner = 'owner'
+    architect = 'architect'
+    factory = 'factory'
 
 
 class PlannerPlanSummary(BaseModel):
@@ -58,7 +65,11 @@ class PlannerPlanSummary(BaseModel):
     createdCount: conint(ge=0)
     origin: Origin | None = Field(
         None,
-        description='Optional (v0.81.0). Where the plan came from: `prompt` (`POST /plans`) or `findings` (`POST /plans/from-findings`). Absent means `prompt`.',
+        description='Optional (v0.81.0; `brief` added v0.83.0). Where the plan came from: `prompt` (`POST /plans`), `findings` (`POST /plans/from-findings`) or `brief` (`POST /plans/from-brief`, a Harvest brief). Absent means `prompt`.',
+    )
+    createdBy: CreatedBy | None = Field(
+        None,
+        description='Optional (v0.83.0). Who started the plan run: `owner`, `architect` or `factory`. `null` or absent = not recorded (plans made before v0.83.0).',
     )
     confirmedBy: str | None = Field(
         None,

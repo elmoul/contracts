@@ -16,6 +16,15 @@ Fixes/clarifications bump patch.
 
 ---
 
+## v0.83.0 - 2026-12-17
+
+**Planner plan `createdBy` + origin `brief`** (tag `v0.83.0`, local; the owner pushes). Fulfils demand `conventions-20261217-contracts-planner-plan-created-by`. Java, TypeScript and Python versions at 0.83.0. Additive (minor): every plan run served today still validates.
+
+- **Added** optional `createdBy` (`owner`, `architect`, `factory` or `null`; `null` = not recorded, plans made before this release) on `youtrack/planner.plan-run` and `youtrack/planner.plan-summary`; NOT in `required`.
+- **Added** `brief` to the optional `origin` enum (prompt, findings, brief): a plan made by `POST /plans/from-brief` (Harvest). Absent still means `prompt`.
+- TypeScript and Python bindings updated by hand (small additive change). Java has no planner binding; only its version moved.
+- Tests: `tests/validate_observe.py` gains one case per new value (and refusals of an unknown createdBy / origin).
+
 ## v0.82.0 - 2026-12-16
 
 **Planner plan status `declined`** (tag `v0.82.0`, local; the owner pushes). Fulfils demand `conventions-20261216-contracts-planner-plan-declined`. Java, TypeScript and Python versions at 0.82.0. Additive (minor): every plan run served today still validates.
