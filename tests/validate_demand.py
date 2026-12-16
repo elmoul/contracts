@@ -341,6 +341,31 @@ def python_binding_round_trip(demand_schema: dict, pre_after_file: dict) -> None
             raise AssertionError(f"python Demand accepted {label}")
 
 
+def check_dispatch(demand_schema: dict) -> None:
+    """v0.80.0 (conventions-20261216-contracts-demand-dispatch-suggestion): optional `dispatch`."""
+    def fx(name):
+        return json.loads((FIXTURES / name).read_text(encoding="utf-8"))
+
+    expect_valid(demand_schema, fx("demand-with-dispatch.json"), "demand: `dispatch` {model, effort} (known-good)")
+    expect_valid(demand_schema, fx("demand-without-dispatch.json"), "demand: no `dispatch` stays valid (known-good)")
+    for name, label in [
+        ("demand-dispatch-bad-effort.json", "effort 'ultra'"),
+        ("demand-dispatch-bad-model.json", "model with a space"),
+        ("demand-dispatch-missing-effort.json", "missing effort"),
+        ("demand-dispatch-extra-key.json", "extra key inside dispatch"),
+    ]:
+        expect_invalid(demand_schema, fx(name), f"demand: `dispatch` with {label} (known-bad)")
+    sys.path.insert(0, str(ROOT / "gen" / "python"))
+    from platform_contracts.demand_coordinator.demand import Demand
+
+    with_d = Demand.model_validate(fx("demand-with-dispatch.json"))
+    if with_d.dispatch is None or with_d.dispatch.model != "claude-opus-5-5" or with_d.dispatch.effort.value != "high":
+        raise AssertionError(f"python Demand dispatch: {with_d.dispatch!r}")
+    if Demand.model_validate(fx("demand-without-dispatch.json")).dispatch is not None:
+        raise AssertionError("python Demand: absent dispatch must be None, not a default")
+    print("PASS  python Demand: `dispatch` round-trips, absent is None")
+
+
 def main() -> int:
     demand_schema = load("demand.json")
     fulfillment_schema = load("demand.fulfillment.json")
@@ -390,6 +415,7 @@ def main() -> int:
         BAD_DEMAND_AFTER_MALFORMED_ID,
         "demand: `after` entry not shaped like a demand id (known-bad)",
     )
+    check_dispatch(demand_schema)
     # The backwards-compatibility claim made concrete: a real demand file committed
     # BEFORE `after` existed, read off disk and validated unmodified. Not a hand-written
     # sample of a pre-`after` file — the actual artifact other repos are pinned against

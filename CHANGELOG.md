@@ -16,6 +16,16 @@ Fixes/clarifications bump patch.
 
 ---
 
+## v0.80.0 - 2026-12-16
+
+**Dispatch suggestion on the demand envelope** (tag `v0.80.0`, local; the owner pushes). Java, TypeScript and Python versions at 0.80.0. Fulfils demand `conventions-20261216-contracts-demand-dispatch-suggestion`. Additive (minor): every existing demand file stays valid.
+
+- **Added** optional `dispatch` (`DemandDispatch`) to `schemas/demand-coordinator/demand.json`, closed: `model` (required; string, 1 to 100 characters of letters, digits, `.`, `_`, `:`, `-`, the rule the coordinator applies to `automation.model`) and `effort` (required; enum `low`, `medium`, `high`, `xhigh`, `max`). It is the raiser's **suggestion** of the model and effort the work should run on; the dispatcher (the coordinator's automatic dispatch or the owner) may override it. Example: `dispatch: {model: claude-opus-5-5, effort: high}`. Absent means no suggestion, never a default value.
+- Bindings: Python (`demand.py`: new `Effort`, `DemandDispatch`, `Demand.dispatch: DemandDispatch | None = None`) and TypeScript (`demand.ts`, `dist/demand.d.ts`, `DemandDispatch` exported from `index.ts`) hand-edited equivalent to regeneration; Java regenerates `DemandDispatch` and `Demand.getDispatch()` from the schema at build (null when absent).
+- Tests: `tests/validate_demand.py` `check_dispatch` with fixtures `demand-with-dispatch.json`, `demand-without-dispatch.json` and refusals for effort `ultra`, a model with a space, a missing effort and an extra key inside `dispatch`, plus the Python binding round trip.
+
+---
+
 ## v0.79.0 - 2026-12-15
 
 **Release server settings and redeploys** (tag `v0.79.0`, local; the owner pushes). Java, TypeScript and Python versions at 0.79.0. Fulfils demand `conventions-20261215-contracts-release-server-settings` (owner rulings 2026-12-15 R1-R3, after PlantPal v1.0.0 crash-looped on missing production settings). Additive (minor): every existing descriptor and release record stays valid, and no consumer is made to send the new fields.

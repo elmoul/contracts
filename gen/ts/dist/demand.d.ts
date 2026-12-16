@@ -51,4 +51,21 @@ export interface Demand {
      * Items: A demand id to wait on, same shape as this schema's own `id`.
      */
     after?: [string, ...string[]];
+    /**
+     * Optional (v0.80.0). The raiser's suggestion of the model and effort this demand's work should run on. A suggestion only: the dispatcher (the demand-coordinator's automatic dispatch, or the owner dispatching by hand) may override it, and a dispatcher that cannot honour it says so rather than silently swapping. Absent means the raiser has no suggestion and the dispatcher's own defaults apply, exactly as it read before this field existed; every demand file written without it remains valid.
+     */
+    dispatch?: DemandDispatch;
+}
+/**
+ * Optional (v0.80.0). The raiser's suggestion of the model and effort this demand's work should run on. A suggestion only: the dispatcher (the demand-coordinator's automatic dispatch, or the owner dispatching by hand) may override it, and a dispatcher that cannot honour it says so rather than silently swapping. Absent means the raiser has no suggestion and the dispatcher's own defaults apply, exactly as it read before this field existed; every demand file written without it remains valid.
+ */
+export interface DemandDispatch {
+    /**
+     * Model identifier, 1 to 100 characters of letters, digits, `.`, `_`, `:` and `-` (the rule the coordinator applies to its automation model).
+     */
+    model: string;
+    /**
+     * Reasoning effort the raiser suggests.
+     */
+    effort: "low" | "medium" | "high" | "xhigh" | "max";
 }
