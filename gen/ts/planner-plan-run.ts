@@ -14,7 +14,7 @@ export interface PlannerPlanRun {
    * Always carries a UTC offset.
    */
   createdAt: string;
-  status: "previewed" | "partial" | "confirmed";
+  status: "previewed" | "partial" | "confirmed" | "declined";
   project: {
     /**
      * `null` for a new project until it is actually created in the tracker.
@@ -71,6 +71,10 @@ export interface PlannerPlanRun {
    */
   confirmedBy?: string | null;
   confirmedAt: string | null;
+  /**
+   * Optional (v0.82.0). When the owner declined the whole previewed plan (status `declined`; nothing was written to the tracker). Always carries a UTC offset. `null` or absent unless declined.
+   */
+  declinedAt?: string | null;
   created: {
     /**
      * The `planner.plan-issue.key` this created record corresponds to.

@@ -16,6 +16,15 @@ Fixes/clarifications bump patch.
 
 ---
 
+## v0.82.0 - 2026-12-16
+
+**Planner plan status `declined`** (tag `v0.82.0`, local; the owner pushes). Fulfils demand `conventions-20261216-contracts-planner-plan-declined`. Java, TypeScript and Python versions at 0.82.0. Additive (minor): every plan run served today still validates.
+
+- **Added** `declined` to the `status` enum of `youtrack/planner.plan-run` and `youtrack/planner.plan-summary` (now previewed, partial, confirmed, declined): the owner turned the whole previewed plan down and nothing was written to the tracker.
+- **Added** optional `declinedAt` (date-time with UTC offset, or `null`) on both; NOT in `required`.
+- TypeScript and Python bindings updated by hand (small additive change). Java has no planner binding; only its version moved.
+- Tests: `tests/validate_observe.py` gains declined plan-run and plan-summary cases (valid with and without `declinedAt`, unknown status refused).
+
 ## v0.81.1 - 2026-12-16
 
 **Java binding for `owner.notice/1`** (tag `v0.81.1`, local; the owner pushes). Fulfils demand `conventions-20261216-contracts-owner-notice-java-binding`. Patch: no schema changes. Java, TypeScript and Python versions at 0.81.1; the TypeScript and Python bindings are otherwise unchanged.

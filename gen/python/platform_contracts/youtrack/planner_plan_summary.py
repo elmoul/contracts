@@ -14,6 +14,7 @@ class Status(StrEnum):
     previewed = 'previewed'
     partial = 'partial'
     confirmed = 'confirmed'
+    declined = 'declined'
 
 
 class Project(BaseModel):
@@ -63,4 +64,8 @@ class PlannerPlanSummary(BaseModel):
         None,
         min_length=1,
         description='Optional (v0.81.0). The name of whoever confirmed the plan (the owner now, a named delegate later). `null` or absent until confirmed.',
+    )
+    declinedAt: AwareDatetime | None = Field(
+        None,
+        description='Optional (v0.82.0). When the owner declined the whole previewed plan (status `declined`; nothing was written to the tracker). Always carries a UTC offset. `null` or absent unless declined.',
     )

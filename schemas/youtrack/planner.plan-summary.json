@@ -18,7 +18,7 @@
     },
     "status": {
       "type": "string",
-      "enum": ["previewed", "partial", "confirmed"]
+      "enum": ["previewed", "partial", "confirmed", "declined"]
     },
     "project": {
       "type": "object",
@@ -64,6 +64,11 @@
       "type": ["string", "null"],
       "minLength": 1,
       "description": "Optional (v0.81.0). The name of whoever confirmed the plan (the owner now, a named delegate later). `null` or absent until confirmed."
+    },
+    "declinedAt": {
+      "type": ["string", "null"],
+      "format": "date-time",
+      "description": "Optional (v0.82.0). When the owner declined the whole previewed plan (status `declined`; nothing was written to the tracker). Always carries a UTC offset. `null` or absent unless declined."
     }
   }
 }

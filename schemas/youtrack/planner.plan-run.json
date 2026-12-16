@@ -21,7 +21,7 @@
     },
     "status": {
       "type": "string",
-      "enum": ["previewed", "partial", "confirmed"]
+      "enum": ["previewed", "partial", "confirmed", "declined"]
     },
     "project": {
       "type": "object",
@@ -115,6 +115,11 @@
     "confirmedAt": {
       "type": ["string", "null"],
       "format": "date-time"
+    },
+    "declinedAt": {
+      "type": ["string", "null"],
+      "format": "date-time",
+      "description": "Optional (v0.82.0). When the owner declined the whole previewed plan (status `declined`; nothing was written to the tracker). Always carries a UTC offset. `null` or absent unless declined."
     },
     "created": {
       "type": "array",
