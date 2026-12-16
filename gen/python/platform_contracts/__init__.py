@@ -72,6 +72,7 @@ from platform_contracts.launcher import (
     branch_status as launcher_branch_status,
     publication_receipt as launcher_publication_receipt,
 )
+from platform_contracts.observe import observe_finding, owner_notice
 from platform_contracts.youtrack import (
     planner_project,
     planner_model,
@@ -88,6 +89,7 @@ from platform_contracts.youtrack import (
     planner_setup_progress_response,
     planner_setup_gate,
     planner_setup_error,
+    planner_from_findings_request,
 )
 from platform_contracts.delivery import (
     delivery_issue_ref,
@@ -202,6 +204,9 @@ __all__ = [
     "planner_setup_progress_response",
     "planner_setup_gate",
     "planner_setup_error",
+    "planner_from_findings_request",
+    "observe_finding",
+    "owner_notice",
     "delivery_issue_ref",
     "delivery_issue",
     "delivery_issue_page",

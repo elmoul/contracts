@@ -1,0 +1,49 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://platform/contracts/observe/owner.notice",
+  "title": "OwnerNotice",
+  "description": "One thing that wants the owner's attention (`owner.notice/1`, v0.81.0). The one shape the notifier reads from every hexagon: Factory and the demand-coordinator (and later others) publish a list of these, the notifier turns an `open` notice into a phone alert and a `closed` one into a 'back up' message. Repeat alerts are suppressed by `dedupeKey`. Fulfils demand `conventions-20261216-contracts-observe-shapes` (shared-pieces design 2026-12-10, piece 3). Closed schema. No secret or token belongs in any field.",
+  "type": "object",
+  "required": ["source", "kind", "severity", "title", "since", "link", "dedupeKey", "state"],
+  "additionalProperties": false,
+  "properties": {
+    "source": {
+      "type": "string",
+      "minLength": 1,
+      "description": "The publishing hexagon, e.g. `factory`."
+    },
+    "kind": {
+      "type": "string",
+      "minLength": 1,
+      "description": "A short publisher-defined kind, e.g. `app-down`, `finding`, `demand-waiting`."
+    },
+    "severity": {
+      "type": "string",
+      "enum": ["high", "normal"]
+    },
+    "title": {
+      "type": "string",
+      "minLength": 1,
+      "description": "The plain-words line the owner reads."
+    },
+    "since": {
+      "type": "string",
+      "format": "date-time",
+      "description": "When the condition began."
+    },
+    "link": {
+      "type": ["string", "null"],
+      "format": "uri",
+      "description": "Where to act on it, or `null`."
+    },
+    "dedupeKey": {
+      "type": "string",
+      "minLength": 1,
+      "description": "Stable id of the condition. The same condition keeps the same key while it lasts, so a repeat is not alerted twice; closing it uses the same key."
+    },
+    "state": {
+      "type": "string",
+      "enum": ["open", "closed"]
+    }
+  }
+}

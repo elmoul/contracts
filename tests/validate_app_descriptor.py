@@ -47,6 +47,10 @@ EXPECTED_VALID = {
     "valid-in-repo-release-forward-only-false.yaml",
     "valid-in-repo-release-server-settings.yaml",
     "valid-in-repo-release-server-settings-no-format.yaml",
+    "valid-in-repo-observe-full.yaml",
+    "valid-in-repo-observe-errors-only.yaml",
+    "valid-in-repo-observe-probe-only.yaml",
+    "valid-in-repo-observe-empty.yaml",
 }
 EXPECTED_INVALID = {
     "invalid-design-pack-parent.yaml",
@@ -111,6 +115,14 @@ EXPECTED_INVALID = {
     "invalid-release-server-settings-unknown-format.yaml",
     "invalid-release-server-settings-extra-property.yaml",
     "invalid-release-server-settings-no-template.yaml",
+    "invalid-observe-errors-kind.yaml",
+    "invalid-observe-errors-region.yaml",
+    "invalid-observe-errors-no-token-ref.yaml",
+    "invalid-observe-errors-extra-property.yaml",
+    "invalid-observe-probe-interval-low.yaml",
+    "invalid-observe-probe-url-query.yaml",
+    "invalid-observe-probe-url-userinfo.yaml",
+    "invalid-observe-extra-property.yaml",
 }
 # Schema-VALID documents that a consumer must still refuse: JSON Schema cannot compare two sibling values.
 EXPECTED_SEMANTIC_INVALID = {"invalid-release-branch-mismatch.yaml"}

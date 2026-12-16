@@ -94,6 +94,11 @@ class DependencyCheck(BaseModel):
     detail: str
 
 
+class Origin(StrEnum):
+    prompt = 'prompt'
+    findings = 'findings'
+
+
 class PlannerPlanRun(BaseModel):
     model_config = ConfigDict(
         extra='forbid',
@@ -124,6 +129,15 @@ class PlannerPlanRun(BaseModel):
     dependencyCheck: DependencyCheck | None = Field(
         None,
         description="The owner-confirm dependency check (does the plan's dependency picture hold before issues are created) for this run. Absent means the run is not confirmed yet, or predates this field.",
+    )
+    origin: Origin | None = Field(
+        None,
+        description='Optional (v0.81.0). Where the plan came from: `prompt` (`POST /plans`) or `findings` (`POST /plans/from-findings`). Absent means `prompt`.',
+    )
+    confirmedBy: str | None = Field(
+        None,
+        min_length=1,
+        description='Optional (v0.81.0). The name of whoever confirmed the plan (the owner now, a named delegate later). `null` or absent until confirmed.',
     )
     confirmedAt: AwareDatetime | None
     created: list[CreatedItem]

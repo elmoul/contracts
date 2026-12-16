@@ -23,6 +23,11 @@
         }
       }
     },
+    "confirmedBy": {
+      "type": "string",
+      "minLength": 1,
+      "description": "Optional (v0.81.0). The name of whoever confirms (the owner now, a named delegate later); the planner records it on the plan run as `confirmedBy`."
+    },
     "areas": {
       "type": "array",
       "items": { "type": "string" },

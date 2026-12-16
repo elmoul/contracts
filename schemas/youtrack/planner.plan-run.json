@@ -102,6 +102,16 @@
         "detail": { "type": "string" }
       }
     },
+    "origin": {
+      "type": "string",
+      "enum": ["prompt", "findings"],
+      "description": "Optional (v0.81.0). Where the plan came from: `prompt` (`POST /plans`) or `findings` (`POST /plans/from-findings`). Absent means `prompt`."
+    },
+    "confirmedBy": {
+      "type": ["string", "null"],
+      "minLength": 1,
+      "description": "Optional (v0.81.0). The name of whoever confirmed the plan (the owner now, a named delegate later). `null` or absent until confirmed."
+    },
     "confirmedAt": {
       "type": ["string", "null"],
       "format": "date-time"

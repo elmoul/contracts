@@ -1,0 +1,127 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://platform/contracts/observe/observe.finding",
+  "title": "ObserveFinding",
+  "description": "One thing seen in a running app that may need work (`observe.finding/1`, v0.81.0): an error group from the error tracker, a failed production probe, or a security alert. Factory's observe step turns each signal into one finding, keeps it stable by `app` + `source` + `key`, and hands new findings to the backlog planner (`planner.from-findings-request`) as proposed bugs the owner confirms. Fulfils demand `conventions-20261216-contracts-observe-shapes`; design in elmokhtar/notes/PHASE4_DESIGN_2026-12-16.md sections 2 (4c) and 3. Closed schema. A finding holds links and short evidence lines only: never a secret, a token or a production setting value.",
+  "type": "object",
+  "required": [
+    "app",
+    "environment",
+    "source",
+    "key",
+    "kind",
+    "title",
+    "severity",
+    "firstSeen",
+    "lastSeen",
+    "count",
+    "revision",
+    "evidence",
+    "suspected",
+    "state"
+  ],
+  "additionalProperties": false,
+  "properties": {
+    "app": {
+      "type": "string",
+      "minLength": 1,
+      "description": "The app's id (the registry/app.yaml app name)."
+    },
+    "environment": {
+      "type": "string",
+      "minLength": 1,
+      "description": "The environment the signal came from, e.g. `production`."
+    },
+    "source": {
+      "type": "string",
+      "enum": ["sentry", "probe", "dependabot"],
+      "description": "Which signal produced the finding."
+    },
+    "key": {
+      "type": "string",
+      "minLength": 1,
+      "description": "Stable dedupe id within `app` + `source`: the same underlying issue always yields the same key (for example the error tracker's issue id). A finding already proposed or confirmed is never proposed twice."
+    },
+    "kind": {
+      "type": "string",
+      "enum": ["error", "down", "vulnerability"]
+    },
+    "title": {
+      "type": "string",
+      "minLength": 1
+    },
+    "severity": {
+      "type": "string",
+      "enum": ["low", "normal", "high", "critical"]
+    },
+    "firstSeen": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "lastSeen": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "count": {
+      "type": "integer",
+      "minimum": 1,
+      "description": "How many times the signal has been seen (events, failed probes or alerts)."
+    },
+    "revision": {
+      "type": ["string", "null"],
+      "description": "The revision the signal was first seen on, when the source reports one; `null` otherwise."
+    },
+    "evidence": {
+      "type": "array",
+      "description": "Short evidence the proposed bug quotes. May be empty.",
+      "items": {
+        "title": "ObserveFindingEvidence",
+        "type": "object",
+        "required": ["kind", "value"],
+        "additionalProperties": false,
+        "properties": {
+          "kind": {
+            "type": "string",
+            "enum": ["line", "link", "text"]
+          },
+          "value": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "suspected": {
+      "description": "The delivery suspected of introducing the finding (the first-seen revision mapped to a Factory release record), or `null` when none could be matched.",
+      "oneOf": [
+        { "type": "null" },
+        {
+          "title": "ObserveFindingSuspected",
+          "type": "object",
+          "required": ["releaseId", "version", "tasks"],
+          "additionalProperties": false,
+          "properties": {
+            "releaseId": {
+              "type": "string",
+              "minLength": 1,
+              "description": "The `release.record` id."
+            },
+            "version": {
+              "type": "string",
+              "minLength": 1,
+              "description": "The release's version."
+            },
+            "tasks": {
+              "type": "array",
+              "items": { "type": "string", "minLength": 1 },
+              "description": "Issue ids (e.g. `PLA-12`) of the tasks that release shipped."
+            }
+          }
+        }
+      ]
+    },
+    "state": {
+      "type": "string",
+      "enum": ["new", "proposed", "confirmed", "resolved", "dismissed"]
+    }
+  }
+}

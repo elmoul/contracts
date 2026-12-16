@@ -6,7 +6,7 @@ from __future__ import annotations
 from enum import Enum, StrEnum
 from typing import Literal
 
-from pydantic import BaseModel, ConfigDict, Field, RootModel, conint, constr
+from pydantic import AnyUrl, BaseModel, ConfigDict, Field, RootModel, conint, constr
 
 
 class Layout(StrEnum):
@@ -277,6 +277,64 @@ class Release(BaseModel):
     )
 
 
+class Kind2(StrEnum):
+    sentry = "sentry"
+
+
+class Region(StrEnum):
+    eu = "eu"
+    us = "us"
+
+
+class Errors(BaseModel):
+    model_config = ConfigDict(
+        extra="forbid",
+    )
+    kind: Kind2 = Field(
+        ..., description="The error tracker. `sentry` is the only value for now."
+    )
+    organization: constr(min_length=1) = Field(
+        ..., description="The tracker organization slug."
+    )
+    project: constr(min_length=1) = Field(..., description="The tracker project slug.")
+    region: Region | None = Field(
+        "eu", description="The tracker's data region. Absent means `eu`."
+    )
+    tokenRef: constr(min_length=1) = Field(
+        ...,
+        description="A NAME the launcher resolves to a stored read token. Never a secret value, token or key path.",
+    )
+
+
+class Probe(BaseModel):
+    model_config = ConfigDict(
+        extra="forbid",
+    )
+    intervalSeconds: conint(ge=60) | None = Field(
+        300, description="Seconds between probes. Absent means 300."
+    )
+    url: AnyUrl | None = Field(
+        None,
+        description="The URL to probe: no userinfo, no query string. When absent the probe reads the first entry of `release.identity`.",
+    )
+
+
+class Observe(BaseModel):
+    model_config = ConfigDict(
+        extra="forbid",
+    )
+    errors: Errors | None = Field(
+        None,
+        description="Where the app's error tracker is read from. Optional.",
+        title="AppObserveErrors",
+    )
+    probe: Probe | None = Field(
+        None,
+        description="A plain unauthenticated production probe. Optional.",
+        title="AppObserveProbe",
+    )
+
+
 class Urls(BaseModel):
     model_config = ConfigDict(
         extra='forbid',
@@ -434,6 +492,11 @@ class AppDescriptor(BaseModel):
         None,
         description="How the owner's release act ships this app to production (v0.76.0). Optional. See the rules in the schema description: `release.branch` must equal `code.releaseBranch` when both are set (consumers enforce it; this schema cannot). No secret, token or key path anywhere in it.",
         title='AppRelease',
+    )
+    observe: Observe | None = Field(
+        None,
+        description="What the platform watches on the running app (v0.81.0). Optional; a descriptor without `observe` is valid exactly as before. Read by control-plane, launcher and Factory. Holds no secret: `errors.tokenRef` is a NAME the launcher resolves to a stored read token, never the token itself.",
+        title="AppObserve",
     )
     urls: Urls | None = None
     commands: Commands | None = Field(

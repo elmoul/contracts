@@ -1,0 +1,28 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://platform/contracts/youtrack/planner.from-findings-request",
+  "title": "PlannerFromFindingsRequest",
+  "description": "The `backlog-planner` `POST /plans/from-findings` request body (v0.81.0): Factory hands the planner a batch of new `observe.finding/1` records for one app and the planner drafts one Bug per finding, each with a `## Provenance` section. The resulting plan run has `origin: findings` and waits for the owner's confirm like any plan. `planner.plan-request` is unchanged. Fulfils demand `conventions-20261216-contracts-observe-shapes`.",
+  "type": "object",
+  "required": ["project", "findings"],
+  "additionalProperties": false,
+  "properties": {
+    "project": {
+      "type": "string",
+      "minLength": 1,
+      "description": "The id of an existing project (`planner.project.id`) the bugs go into."
+    },
+    "findings": {
+      "type": "array",
+      "minItems": 1,
+      "maxItems": 20,
+      "items": { "$ref": "../observe/observe.finding.json" },
+      "description": "The findings to draft bugs for, one batch per app."
+    },
+    "model": {
+      "type": "string",
+      "minLength": 1,
+      "description": "Optional requested model id (as `planner.plan-request.model`). Absent means the planner's default."
+    }
+  }
+}

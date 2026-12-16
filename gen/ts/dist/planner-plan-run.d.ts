@@ -60,6 +60,14 @@ export interface PlannerPlanRun {
         at: string;
         detail: string;
     };
+    /**
+     * Optional (v0.81.0). Where the plan came from: `prompt` (`POST /plans`) or `findings` (`POST /plans/from-findings`). Absent means `prompt`.
+     */
+    origin?: "prompt" | "findings";
+    /**
+     * Optional (v0.81.0). The name of whoever confirmed the plan (the owner now, a named delegate later). `null` or absent until confirmed.
+     */
+    confirmedBy?: string | null;
     confirmedAt: string | null;
     created: {
         /**

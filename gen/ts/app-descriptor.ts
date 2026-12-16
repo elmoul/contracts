@@ -20,6 +20,7 @@
  * - Every command is an argv array (program then arguments), never a single shell string; the working directory is set by `commands.workingDirectory` (default: the hexagon root).
  * - `design` (optional) names the app's design system, version and pack path, plus the surfaces it governs and a check command; Factory reads it to hand the pack to the app's agent. All paths are relative to the hexagon root, with no `..`.
  * - `release` (optional, v0.76.0) describes how the owner's release act ships the app to production: the release branch, the version scheme, the app's own deploy pipeline, where the running production app reports its revision, and how a rollback works (Factory roadmap Phase 3 reduced; D113 amendment 2026-12-10 (a)). A descriptor without it is valid and unchanged. **`release.branch` and `code.releaseBranch` must be equal when both are present.** JSON Schema cannot compare two sibling values, so this schema does not enforce it: every consumer (launcher, Factory, control-plane) must refuse a descriptor where they differ, and `tests/validate_app_descriptor.py` ships the reference check (`release_branch_agrees`). `release.branch` is the release branch the release merges into; `code.releaseBranch` stays the older optional field and is not removed. `deploy.kind: pipeline` is the only kind: the app's own pipeline deploys; `command` (a launcher-run deploy) is reserved and NOT in this version. Production URLs carry no userinfo and no query string, and nothing under `release` can hold a secret, token or key path.
+ * - `observe` (optional, v0.81.0) names what the platform watches on the running app: an error tracker (`errors`: kind, organization, project, region, and `tokenRef`, a name and never a token) and a production `probe` (interval and URL; the URL defaults to the first `release.identity` entry). A descriptor without it is valid and unchanged.
  * - No property can hold a secret: there is no free-form env map and no additional properties anywhere. Platform wiring is injected as environment by the launcher at run time.
  *
  * **Command environment contract (shipped by `launcher` 2026-10-01; described here, not redesigned).** `commands.review.start` receives `REVIEW_EXPECTED_REVISION`, `REVIEW_IDEMPOTENCY_KEY`, `REVIEW_PR_NUMBER`, `REVIEW_BRANCH` and prints a JSON receipt on stdout; `commands.deploy.dev` receives `COMMAND_PARAM_COMMIT` and prints a JSON receipt on stdout.
@@ -135,6 +136,7 @@ export type AppDescriptor = {
     check?: Argv;
   };
   release?: AppRelease;
+  observe?: AppObserve;
   urls?: {
     /**
      * A single lowercase DNS label: the `<hostname>.platform.localhost` name used for dev and review routes. Defaults to `name` when absent.
@@ -287,4 +289,49 @@ export interface AppReleaseServerSettings {
    * The template's format. Only `dotenv` (`KEY=example` lines; `#` comments and blank lines ignored) in this version. Absent means `dotenv`.
    */
   format?: "dotenv";
+}
+/**
+ * What the platform watches on the running app (v0.81.0). Optional; a descriptor without `observe` is valid exactly as before. Read by control-plane, launcher and Factory. Holds no secret: `errors.tokenRef` is a NAME the launcher resolves to a stored read token, never the token itself.
+ */
+export interface AppObserve {
+  errors?: AppObserveErrors;
+  probe?: AppObserveProbe;
+}
+/**
+ * Where the app's error tracker is read from. Optional.
+ */
+export interface AppObserveErrors {
+  /**
+   * The error tracker. `sentry` is the only value for now.
+   */
+  kind: "sentry";
+  /**
+   * The tracker organization slug.
+   */
+  organization: string;
+  /**
+   * The tracker project slug.
+   */
+  project: string;
+  /**
+   * The tracker's data region. Absent means `eu`.
+   */
+  region?: "eu" | "us";
+  /**
+   * A NAME the launcher resolves to a stored read token. Never a secret value, token or key path.
+   */
+  tokenRef: string;
+}
+/**
+ * A plain unauthenticated production probe. Optional.
+ */
+export interface AppObserveProbe {
+  /**
+   * Seconds between probes. Absent means 300.
+   */
+  intervalSeconds?: number;
+  /**
+   * The URL to probe: no userinfo, no query string. When absent the probe reads the first entry of `release.identity`.
+   */
+  url?: string;
 }

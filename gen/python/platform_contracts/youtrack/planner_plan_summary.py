@@ -38,6 +38,11 @@ class Model(BaseModel):
     provider: str | None
 
 
+class Origin(StrEnum):
+    prompt = 'prompt'
+    findings = 'findings'
+
+
 class PlannerPlanSummary(BaseModel):
     model_config = ConfigDict(
         extra='forbid',
@@ -50,3 +55,12 @@ class PlannerPlanSummary(BaseModel):
     model: Model
     proposedCount: conint(ge=0)
     createdCount: conint(ge=0)
+    origin: Origin | None = Field(
+        None,
+        description='Optional (v0.81.0). Where the plan came from: `prompt` (`POST /plans`) or `findings` (`POST /plans/from-findings`). Absent means `prompt`.',
+    )
+    confirmedBy: str | None = Field(
+        None,
+        min_length=1,
+        description='Optional (v0.81.0). The name of whoever confirmed the plan (the owner now, a named delegate later). `null` or absent until confirmed.',
+    )

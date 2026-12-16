@@ -16,6 +16,20 @@ Fixes/clarifications bump patch.
 
 ---
 
+## v0.81.0 - 2026-12-16
+
+**Phase 4 observe shapes** (tag `v0.81.0`, local; the owner pushes). Java, TypeScript and Python versions at 0.81.0. Fulfils demand `conventions-20261216-contracts-observe-shapes`. Additive (minor): every existing descriptor, plan run and confirm body stays valid; `planner.plan-request` is unchanged.
+
+- **Added** optional `observe` (`AppObserve`) to `schemas/app/descriptor.json`, closed: `errors` (`AppObserveErrors`; all of `kind` (enum `sentry`), `organization`, `project`, `tokenRef` required; `region` enum `eu` | `us`, default `eu`; `tokenRef` is a NAME the launcher resolves to a stored read token, never a secret) and `probe` (`AppObserveProbe`; `intervalSeconds` integer >= 60, default 300; `url` http(s) with no userinfo and no query, defaulting to the first `release.identity` entry when absent). A descriptor without `observe` is valid exactly as before.
+- **Added** `schemas/observe/observe.finding.json` (`observe.finding/1`, `ObserveFinding`), closed: app, environment, source (`sentry` | `probe` | `dependabot`), key (stable dedupe id within app + source), kind (`error` | `down` | `vulnerability`), title, severity (`low` | `normal` | `high` | `critical`), firstSeen, lastSeen, count (>= 1), revision (string or null), evidence (array of `{kind: line | link | text, value}`), suspected (null or `{releaseId, version, tasks}`), state (`new` | `proposed` | `confirmed` | `resolved` | `dismissed`).
+- **Added** `schemas/observe/owner.notice.json` (`owner.notice/1`, `OwnerNotice`), closed: source, kind, severity (`high` | `normal`), title, since, link (uri or null), dedupeKey, state (`open` | `closed`). The one shape the notifier reads from every hexagon.
+- **Added** `schemas/youtrack/planner.from-findings-request.json` (`PlannerFromFindingsRequest`), the `POST /plans/from-findings` body: `project`, `findings` (1 to 20 `observe.finding/1`), optional `model` (a model id string, as `planner.plan-request.model`).
+- **Added** optional `origin` (`prompt` | `findings`) and `confirmedBy` (a name, string or null; so a delegate can confirm later) to `planner.plan-run` and `planner.plan-summary`, and optional `confirmedBy` to `planner.confirm-request` (the confirm body stays otherwise unchanged; D111 clause 2 still holds).
+- Bindings: TypeScript regenerated with json-schema-to-typescript (`observe-finding.ts`, `owner-notice.ts`, `planner-from-findings-request.ts`, which inlines a copy of `ObserveFinding`, so index.ts exports `ObserveFinding` from its own file only; plus the descriptor and planner diffs) and `dist` rebuilt. Python regenerated with datamodel-codegen 0.68.1 into the new `platform_contracts/observe` package and `planner_from_findings_request.py`; the existing descriptor and planner modules were patched with the generated additions to avoid quote-style churn. Java regenerates the descriptor's `observe` classes at build; the observe and planner schemas have no Java binding.
+- Tests: `tests/validate_observe.py` (new, wired into `run_all.py`) and 12 `observe` fixtures in `tests/fixtures/app-descriptor` registered in `validate_app_descriptor.py`. Format checks for `date-time` and `uri` are not enforced by the local validator (no format plugins), so no negative case relies on them.
+
+---
+
 ## v0.80.0 - 2026-12-16
 
 **Dispatch suggestion on the demand envelope** (tag `v0.80.0`, local; the owner pushes). Java, TypeScript and Python versions at 0.80.0. Fulfils demand `conventions-20261216-contracts-demand-dispatch-suggestion`. Additive (minor): every existing demand file stays valid.

@@ -159,3 +159,8 @@ export type { ConventionsCandidate } from "./conventions-candidate";
 export type { ConventionsConflict } from "./conventions-conflict";
 export type { SpecStatus } from "./spec-status";
 export type { SpecDriftItem } from "./spec-drift-item";
+// Phase 4 observe shapes (v0.81.0). planner-from-findings-request.ts inlines a copy of ObserveFinding; export it from its own file only.
+export type { ObserveFinding } from "./observe-finding";
+export type { OwnerNotice } from "./owner-notice";
+export type { PlannerFromFindingsRequest } from "./planner-from-findings-request";
+export type { AppObserve, AppObserveErrors, AppObserveProbe } from "./app-descriptor";

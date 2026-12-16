@@ -21,6 +21,10 @@ export interface PlannerConfirmRequest {
     description?: string;
   }[];
   /**
+   * Optional (v0.81.0). The name of whoever confirms (the owner now, a named delegate later); the planner records it on the plan run as `confirmedBy`.
+   */
+  confirmedBy?: string;
+  /**
    * The Area values kept, for a new project only. Absent means 'all proposed'.
    */
   areas?: string[];

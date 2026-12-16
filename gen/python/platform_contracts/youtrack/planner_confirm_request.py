@@ -26,6 +26,11 @@ class PlannerConfirmRequest(BaseModel):
         None,
         description="Leaving an issue's `key` out of this array deselects it. Absent (the whole property missing) means 'all, unchanged'.",
     )
+    confirmedBy: str | None = Field(
+        None,
+        min_length=1,
+        description='Optional (v0.81.0). The name of whoever confirms (the owner now, a named delegate later); the planner records it on the plan run as `confirmedBy`.',
+    )
     areas: list[str] | None = Field(
         None,
         description="The Area values kept, for a new project only. Absent means 'all proposed'.",
