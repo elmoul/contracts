@@ -1,34 +1,50 @@
 [
   {
-    "id": "fact-mismatch-a9f9d287",
+    "id": "fact-mismatch-c0b9a9e6",
     "kind": "fact-mismatch",
-    "summary": "spec decisions ['D002', 'D007', 'D009', 'D010', 'D014', 'D015', 'D022', 'D023', 'D029', 'D031', 'D042', 'D043', 'D054', 'D115', 'D140', 'D143', 'D144', 'D145', 'D146', 'D157'] differ from HEXAGON.md's ['D002', 'D007', 'D009', 'D010', 'D015', 'D022', 'D029']",
+    "summary": "spec decisions ['D002', 'D007', 'D009', 'D010', 'D014', 'D015', 'D022', 'D023', 'D029', 'D031', 'D042', 'D043', 'D054', 'D115', 'D140', 'D143', 'D144', 'D145', 'D146', 'D157', 'D167'] differ from HEXAGON.md's ['D002', 'D007', 'D009', 'D010', 'D015', 'D022', 'D029']",
     "file": "HEXAGON.md",
     "line": null,
     "contractSection": "front matter"
   },
   {
-    "id": "code-vs-contract-c9f51793",
+    "id": "code-vs-contract-aea28ac1",
     "kind": "code-vs-contract",
-    "summary": "Contract §10 lists the app-studio schema family (`app.mission`, `app.task-plan`) as retired (D140, D146), but its bindings are still tracked: gen/python/platform_contracts/app_studio/, gen/ts/app-mission.ts and app-task-plan.ts, gen/java events/AppMissionEvent.java and AppMissionPayload.java, and gen/java/src/test/java/io/platform/contracts/AppStudioContractsTest.java. §8 plans the removal for the next minor release, so this is likely transitional.",
-    "file": "gen/python/platform_contracts/app_studio/app_mission.py",
+    "summary": "Section 10 lists the app-studio schema family (app.mission, app.task-plan) as retired by D146, but its generated bindings are still tracked: gen/python/platform_contracts/app_studio/, gen/ts/app-mission.ts, gen/ts/app-task-plan.ts, and Java AppMissionEvent and AppMissionPayload. Section 8 says removal is planned for the next minor release, so the two sections contradict each other.",
+    "file": "gen/ts/app-mission.ts",
     "line": null,
     "contractSection": "10. Retired"
   },
   {
-    "id": "code-vs-contract-b0c4c601",
+    "id": "code-vs-contract-989eb131",
     "kind": "code-vs-contract",
-    "summary": "Contract §10 says the `state.projection.guest` and `app.identity` stubs were retired, and §4 lists the stage family as retiring. The stage (companion turn) bindings are still tracked: gen/python/platform_contracts/stage/companion_turn.py and gen/java .../stage/*.java. §8 plans their removal, so this is likely transitional.",
-    "file": "gen/python/platform_contracts/stage/companion_turn.py",
-    "line": null,
-    "contractSection": "8. Planned, not built"
-  },
-  {
-    "id": "code-vs-contract-acbc2e78",
-    "kind": "code-vs-contract",
-    "summary": "HEXAGON.md says to version each contract independently and to publish to a Maven artifact, npm package and pip package. The contract zone (§1, §3) says one repo-wide semver per tag and no registry or publish step (D031). CHANGELOG.md's header also says versioning is not per contract.",
+    "summary": "HEXAGON.md says to version each contract independently and to publish a Maven artifact, npm package and pip package. The contract zone says one repo-wide semver per tag and no registry or publish step (D031).",
     "file": "HEXAGON.md",
     "line": null,
-    "contractSection": "1. Purpose"
+    "contractSection": "3. Boundaries"
+  },
+  {
+    "id": "code-vs-contract-79965ae0",
+    "kind": "code-vs-contract",
+    "summary": "HEXAGON.md lists no-theme-references (D002) as a boundary. The contract zone says functional names only, with no word scan (D145). The wording is stale but not contradictory.",
+    "file": "HEXAGON.md",
+    "line": null,
+    "contractSection": "3. Boundaries"
+  },
+  {
+    "id": "code-vs-contract-fd24e38c",
+    "kind": "code-vs-contract",
+    "summary": "HEXAGON.md says the Open Questions are in spec-contracts.md §8, but §8 is Planned, not built. Open owner questions are §9.",
+    "file": "HEXAGON.md",
+    "line": null,
+    "contractSection": "9. Open owner questions"
+  },
+  {
+    "id": "code-vs-contract-51c4eb81",
+    "kind": "code-vs-contract",
+    "summary": "HEXAGON.md Key Decisions describes D029 as removing the state.projection.guest stub in v0.68.0, while the contract zone dates that retirement 2026-10-28 under D146. This is a documentation inconsistency only.",
+    "file": "HEXAGON.md",
+    "line": null,
+    "contractSection": "10. Retired"
   }
 ]
