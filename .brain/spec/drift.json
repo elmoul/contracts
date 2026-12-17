@@ -8,43 +8,35 @@
     "contractSection": "front matter"
   },
   {
-    "id": "code-vs-contract-aea28ac1",
+    "id": "code-vs-contract-942e83bc",
     "kind": "code-vs-contract",
-    "summary": "Section 10 lists the app-studio schema family (app.mission, app.task-plan) as retired by D146, but its generated bindings are still tracked: gen/python/platform_contracts/app_studio/, gen/ts/app-mission.ts, gen/ts/app-task-plan.ts, and Java AppMissionEvent and AppMissionPayload. Section 8 says removal is planned for the next minor release, so the two sections contradict each other.",
-    "file": "gen/ts/app-mission.ts",
+    "summary": "Section 8 and section 10 say the app-studio schema family (`app.mission`, `app.task-plan`) is retired, and the Stage companion-turn schema is retired with the removal planned for the next minor release. The repo still tracks Python `app_studio/app_mission.py` and `app_task_plan.py`, the TypeScript `app-mission.ts` and `app-task-plan.ts`, Java `AppMissionEvent` and `AppMissionPayload`, and the stage bindings (`CompanionMessageRequest`, `CompanionMessageResponse`, `StageContext`, `stage/companion_turn.py`). The removal has not happened.",
+    "file": "gen/python/platform_contracts/app_studio/app_mission.py",
     "line": null,
     "contractSection": "10. Retired"
   },
   {
-    "id": "code-vs-contract-989eb131",
+    "id": "code-vs-contract-17e1589c",
     "kind": "code-vs-contract",
-    "summary": "HEXAGON.md says to version each contract independently and to publish a Maven artifact, npm package and pip package. The contract zone says one repo-wide semver per tag and no registry or publish step (D031).",
+    "summary": "Section 10 says `state.projection.guest` and `app.identity` are retired, but HEXAGON.md still describes the `state.projection.guest` stub as removed in v0.68.0, while the contract zone dates the retirement 2026-10-28 under D146. This is a documentation inconsistency only. HEXAGON.md also still lists theme-era wording (\"No theme references (D002)\") and \"Version each contract independently\" and \"publish\" language, which contradicts the contract zone's single repo-wide semver and no-publish rule (D031).",
+    "file": "HEXAGON.md",
+    "line": null,
+    "contractSection": "2. Responsibilities"
+  },
+  {
+    "id": "code-vs-contract-8b3be8ce",
+    "kind": "code-vs-contract",
+    "summary": "HEXAGON.md says 'Generate and publish language bindings (Maven artifact, npm package, pip package)' and 'Version each contract independently (semver)'. The contract zone says there is no publish step (D031) and that there is one repo-wide semver per tag.",
     "file": "HEXAGON.md",
     "line": null,
     "contractSection": "3. Boundaries"
   },
   {
-    "id": "code-vs-contract-79965ae0",
-    "kind": "code-vs-contract",
-    "summary": "HEXAGON.md lists no-theme-references (D002) as a boundary. The contract zone says functional names only, with no word scan (D145). The wording is stale but not contradictory.",
-    "file": "HEXAGON.md",
-    "line": null,
-    "contractSection": "3. Boundaries"
-  },
-  {
-    "id": "code-vs-contract-fd24e38c",
-    "kind": "code-vs-contract",
-    "summary": "HEXAGON.md says the Open Questions are in spec-contracts.md §8, but §8 is Planned, not built. Open owner questions are §9.",
-    "file": "HEXAGON.md",
-    "line": null,
-    "contractSection": "9. Open owner questions"
-  },
-  {
-    "id": "code-vs-contract-51c4eb81",
-    "kind": "code-vs-contract",
-    "summary": "HEXAGON.md Key Decisions describes D029 as removing the state.projection.guest stub in v0.68.0, while the contract zone dates that retirement 2026-10-28 under D146. This is a documentation inconsistency only.",
-    "file": "HEXAGON.md",
-    "line": null,
-    "contractSection": "10. Retired"
+    "id": "fact-mismatch-947a4b80",
+    "kind": "fact-mismatch",
+    "summary": "CHANGELOG.md's header says the repo is versioned 'per language binding' with a language's version files left untouched when its output did not change. The contract zone says all three binding version files move at every tag. Current files all read 0.85.0, so the header text is stale.",
+    "file": "CHANGELOG.md",
+    "line": 3,
+    "contractSection": "2. Responsibilities"
   }
 ]
