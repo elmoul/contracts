@@ -16,6 +16,14 @@ Fixes/clarifications bump patch.
 
 ---
 
+## v0.84.0 - 2026-12-17
+
+**Planner plan `declineReason`** (tag `v0.84.0`, local; the owner pushes). Fulfils demand `conventions-20261217-contracts-planner-plan-decline-reason`. Java, TypeScript and Python versions at 0.84.0. Additive (minor): every plan run served today still validates.
+
+- **Added** optional `declineReason` (string, 1 to 500 characters, or `null`) on `youtrack/planner.plan-run` and `youtrack/planner.plan-summary`; NOT in `required`. It carries the reason the owner typed when declining a plan.
+- TypeScript and Python bindings updated by hand (small additive change). Java has no planner binding; only its version moved.
+- Tests: `tests/validate_observe.py` gains cases for a valid reason, `null`, an empty string and a 501-character string.
+
 ## v0.83.0 - 2026-12-17
 
 **Planner plan `createdBy` + origin `brief`** (tag `v0.83.0`, local; the owner pushes). Fulfils demand `conventions-20261217-contracts-planner-plan-created-by`. Java, TypeScript and Python versions at 0.83.0. Additive (minor): every plan run served today still validates.

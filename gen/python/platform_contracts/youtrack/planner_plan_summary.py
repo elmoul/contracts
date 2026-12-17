@@ -80,3 +80,9 @@ class PlannerPlanSummary(BaseModel):
         None,
         description='Optional (v0.82.0). When the owner declined the whole previewed plan (status `declined`; nothing was written to the tracker). Always carries a UTC offset. `null` or absent unless declined.',
     )
+    declineReason: str | None = Field(
+        None,
+        min_length=1,
+        max_length=500,
+        description='Optional (v0.84.0). The reason the owner typed when declining the whole previewed plan (status `declined`). 1 to 500 characters. `null` or absent unless declined, or when no reason was given.',
+    )

@@ -143,6 +143,14 @@ expect(SUMMARY, mut(SUMDOC, status="declined", declinedAt="2026-12-16T11:00:00+0
 expect(SUMMARY, mut(SUMDOC, status="declined"), True, "plan-summary declined without declinedAt")
 expect(SUMMARY, mut(SUMDOC, declinedAt=5), False, "plan-summary int declinedAt")
 
+# v0.84.0: plan run declineReason
+for _dr in ("Too broad for one sprint", None, "x" * 500):
+    expect(RUN, mut(RUNDOC, declineReason=_dr), True, "plan-run declineReason %s" % (_dr and len(_dr)))
+    expect(SUMMARY, mut(SUMDOC, declineReason=_dr), True, "plan-summary declineReason %s" % (_dr and len(_dr)))
+for _bad in ("", "x" * 501):
+    expect(RUN, mut(RUNDOC, declineReason=_bad), False, "plan-run bad declineReason %d" % len(_bad))
+    expect(SUMMARY, mut(SUMDOC, declineReason=_bad), False, "plan-summary bad declineReason %d" % len(_bad))
+
 # v0.83.0: plan run createdBy + origin brief
 for _cb in ("owner", "architect", "factory", None):
     expect(RUN, mut(RUNDOC, createdBy=_cb), True, "plan-run createdBy %s" % _cb)
