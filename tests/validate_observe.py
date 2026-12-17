@@ -168,5 +168,24 @@ expect(CONFIRM, {"confirmedBy": ""}, False, "confirm empty name")
 expect(CONFIRM, {"confirmedBy": 1}, False, "confirm int name")
 expect(CONFIRM, {"by": "owner"}, False, "confirm extra key")
 
+# v0.85.0: planner.brief-plan-summary (a plan made from a Harvest brief)
+BRIEF = validator("youtrack/planner.brief-plan-summary.json")
+H = "a" * 64
+BDOC = {"id": H, "briefHash": "b" * 64, "project": {"key": "PLA", "id": None, "isNew": True}, "status": "derived",
+        "createdAt": "2026-12-17T10:00:00+00:00", "proposedCount": 5, "createdCount": 0, "origin": "brief"}
+expect(BRIEF, BDOC, True, "brief-plan minimal")
+expect(BRIEF, mut(BDOC, status="complete", confirmedAt="2026-12-17T10:05:00+00:00", createdCount=5, createdBy="factory",
+                  confirmedBy="owner", lastError=None, created=[{"key": "e1", "id": "PLA-1", "title": "T", "url": "https://yt.example/issue/PLA-1"}]), True, "brief-plan complete")
+expect(BRIEF, mut(BDOC, status="partial", lastError="boom", confirmedAt=None, confirmedBy=None), True, "brief-plan partial")
+for _k, _v, _l in [("id", "x" * 63, "short id"), ("id", "A" * 64, "uppercase id"), ("briefHash", "zz", "bad hash"),
+                   ("status", "previewed", "plan-run status"), ("origin", "prompt", "origin not brief"),
+                   ("createdBy", "nobody", "unknown createdBy"), ("proposedCount", -1, "negative count"),
+                   ("extra", 1, "extra key")]:
+    expect(BRIEF, mut(BDOC, **{_k: _v}), False, "brief-plan " + _l)
+for _k in ["id", "briefHash", "project", "status", "createdAt", "proposedCount", "createdCount", "origin"]:
+    expect(BRIEF, mut(BDOC, **{_k: KeyError}), False, "brief-plan missing " + _k)
+expect(BRIEF, mut(BDOC, project={"key": "PLA", "isNew": True}), False, "brief-plan project without id")
+expect(BRIEF, mut(BDOC, created=[{"key": "e1"}]), False, "brief-plan created item incomplete")
+
 print("FAIL: " + ", ".join(fails) if fails else "observe shapes: all cases pass")
 sys.exit(1 if fails else 0)

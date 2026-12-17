@@ -16,6 +16,15 @@ Fixes/clarifications bump patch.
 
 ---
 
+## v0.85.0 - 2026-12-17
+
+**Planner brief-plan summary** (tag `v0.85.0`, local; the owner pushes). Fulfils demand `conventions-20261217-contracts-planner-brief-plan-summary`. Java, TypeScript and Python versions at 0.85.0. Additive (minor): a new schema; no existing schema changed.
+
+- **Added** `youtrack/planner.brief-plan-summary` (closed): a plan made from an approved Harvest brief, as the planner's `GET /plans/briefs` list serves it. `id` and `briefHash` are 64-hex strings; `status` is `derived` / `partial` / `complete`; `origin` is the constant `brief`. Required: id, briefHash, project, status, createdAt, proposedCount, createdCount, origin.
+- No separate list schema: the planner answers lists as `{"data": [...]}` and `planner.plan-summary` has no list schema either, so this is the item schema only.
+- TypeScript and Python bindings added (Java has no planner binding; only its version moved).
+- Tests: `tests/validate_observe.py` gains valid and invalid brief-plan cases.
+
 ## v0.84.0 - 2026-12-17
 
 **Planner plan `declineReason`** (tag `v0.84.0`, local; the owner pushes). Fulfils demand `conventions-20261217-contracts-planner-plan-decline-reason`. Java, TypeScript and Python versions at 0.84.0. Additive (minor): every plan run served today still validates.

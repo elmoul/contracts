@@ -28,6 +28,7 @@ export type { PlannerModel } from "./planner-model";
 export type { PlannerPlanRequest } from "./planner-plan-request";
 export type { PlannerPlanIssue } from "./planner-plan-issue";
 export type { PlannerPlanSummary } from "./planner-plan-summary";
+export type { PlannerBriefPlanSummary } from "./planner-brief-plan-summary";
 export type { PlannerPlanRun } from "./planner-plan-run";
 export type { PlannerConfirmRequest } from "./planner-confirm-request";
 export type { PlannerError } from "./planner-error";

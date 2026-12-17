@@ -1,0 +1,88 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://platform/contracts/youtrack/planner.brief-plan-summary",
+  "title": "PlannerBriefPlanSummary",
+  "description": "One plan the `backlog-planner` made from an approved Harvest brief (`POST /plans/from-brief`), as the brief-run list `GET /plans/briefs` serves it (newest first, in the planner's usual `{data: [...]}` answer). A brief run has no prompt, stored model, usage or uuid id, so it is not a `planner.plan-summary`; the console merges the two lists. Source: planner `brief_runs` and `BriefRun`.",
+  "type": "object",
+  "required": ["id", "briefHash", "project", "status", "createdAt", "proposedCount", "createdCount", "origin"],
+  "additionalProperties": false,
+  "properties": {
+    "id": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{64}$",
+      "description": "The brief run's idempotency key (64 lowercase hex characters), not a uuid."
+    },
+    "briefHash": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{64}$",
+      "description": "Hash of the approved brief this run was made from (64 lowercase hex characters)."
+    },
+    "project": {
+      "type": "object",
+      "required": ["key", "id", "isNew"],
+      "additionalProperties": false,
+      "properties": {
+        "key": { "type": "string", "description": "The tracker project's short key." },
+        "id": { "type": ["string", "null"], "description": "`null` for a new project until it is actually created in the tracker." },
+        "isNew": { "type": "boolean", "description": "True when the run creates the project." }
+      }
+    },
+    "status": {
+      "type": "string",
+      "enum": ["derived", "partial", "complete"],
+      "description": "`derived`: the epics were derived from the brief and nothing was written to the tracker yet. `partial`: some epics or tasks were written, the run is not finished (see `lastError`). `complete`: everything was written."
+    },
+    "createdAt": {
+      "type": "string",
+      "format": "date-time",
+      "description": "When the brief run started. Always carries a UTC offset."
+    },
+    "confirmedAt": {
+      "type": ["string", "null"],
+      "format": "date-time",
+      "description": "When the run was confirmed and began writing to the tracker. `null` or absent while `derived`."
+    },
+    "proposedCount": {
+      "type": "integer",
+      "minimum": 0,
+      "description": "Epics plus tasks the run derived from the brief."
+    },
+    "createdCount": {
+      "type": "integer",
+      "minimum": 0,
+      "description": "Epics plus tasks actually written to the tracker so far."
+    },
+    "created": {
+      "type": "array",
+      "description": "The tracker issues written so far, in creation order. Empty while `derived`.",
+      "items": {
+        "type": "object",
+        "required": ["key", "id", "title", "url"],
+        "additionalProperties": false,
+        "properties": {
+          "key": { "type": "string", "description": "The planner's key for the epic or task." },
+          "id": { "type": "string", "description": "The readable tracker id, e.g. `PLA-12`.", "examples": ["PLA-12"] },
+          "title": { "type": "string" },
+          "url": { "type": "string", "format": "uri", "description": "Link into the tracker for this issue." }
+        }
+      }
+    },
+    "lastError": {
+      "type": ["string", "null"],
+      "description": "The last failure that stopped the run (status `partial`). `null` or absent when none."
+    },
+    "origin": {
+      "const": "brief",
+      "description": "Always `brief`: the plan came from a Harvest brief."
+    },
+    "createdBy": {
+      "type": "string",
+      "enum": ["owner", "architect", "factory"],
+      "description": "Who started the brief run. Absent when not recorded."
+    },
+    "confirmedBy": {
+      "type": ["string", "null"],
+      "description": "The name of whoever confirmed the run. `null` or absent until confirmed."
+    }
+  }
+}
