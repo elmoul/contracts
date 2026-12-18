@@ -1,0 +1,156 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://platform/contracts/factory/factory.app-conception",
+  "title": "FactoryAppConception",
+  "description": "One revision of an app's conception, the record Factory drafts after the brief is approved (Phase 5 part A): the conceived `SPEC.md` text plus its structured parts, the stack, the numbered requirements and the first release. The owner approves a revision with `factory.app-conception-approval`, like the brief. Hash rule (same as the brief's): the hash is sha256 over the revision record minus its own `hash` key, serialised as JSON with keys sorted at every level, compact separators (`,` and `:`) and non-ASCII characters left unescaped (Factory's `domain.digest`). The schema states the rule and does not compute it.",
+  "type": "object",
+  "required": [
+    "specText",
+    "stack",
+    "requirements",
+    "firstRelease",
+    "number",
+    "author",
+    "at",
+    "inputHash",
+    "hash"
+  ],
+  "additionalProperties": false,
+  "properties": {
+    "specText": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 60000,
+      "description": "The conceived `SPEC.md` text (SPEC_TEMPLATE v2, kind app, with the conception block)."
+    },
+    "stack": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "frontend",
+        "backend",
+        "database",
+        "reason"
+      ],
+      "description": "The stack, picked from the ruled stacks only, with the reason.",
+      "properties": {
+        "frontend": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 200
+        },
+        "backend": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 200
+        },
+        "database": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 200
+        },
+        "reason": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 2000
+        }
+      }
+    },
+    "requirements": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "$ref": "#/$defs/requirement"
+      },
+      "description": "Numbered requirements `REQ-1..n`. Ids are unique; a cross-field rule (every id in `firstRelease.requirementIds` names a requirement with `firstRelease` true) is checked by the writer and the planner, not by this schema."
+    },
+    "firstRelease": {
+      "$ref": "#/$defs/firstRelease"
+    },
+    "number": {
+      "type": "integer",
+      "minimum": 1,
+      "description": "Revision number, from 1."
+    },
+    "author": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 100
+    },
+    "at": {
+      "type": "string",
+      "description": "ISO-8601 time the revision was made."
+    },
+    "inputHash": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{64}$",
+      "description": "Hash of the approved brief revision this conception was conceived from."
+    },
+    "hash": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{64}$",
+      "description": "The record's own digest; excluded when rehashing."
+    }
+  },
+  "$defs": {
+    "requirement": {
+      "type": "object",
+      "title": "ConceptionRequirement",
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "text",
+        "source",
+        "firstRelease"
+      ],
+      "description": "One numbered requirement of the conceived spec, derived from the brief's requirements and acceptance sections.",
+      "properties": {
+        "id": {
+          "type": "string",
+          "pattern": "^REQ-[1-9][0-9]*$",
+          "description": "`REQ-n`, n a positive integer without leading zeros, unique within the conception."
+        },
+        "text": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 2000
+        },
+        "source": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 2000,
+          "description": "The brief section and the sentence this requirement comes from."
+        },
+        "firstRelease": {
+          "type": "boolean",
+          "description": "True when the requirement belongs to the first release."
+        }
+      }
+    },
+    "firstRelease": {
+      "type": "object",
+      "title": "ConceptionFirstRelease",
+      "additionalProperties": false,
+      "required": [
+        "name",
+        "requirementIds"
+      ],
+      "description": "The first release: its name and the REQ ids it contains (each must be the id of a requirement with `firstRelease` true).",
+      "properties": {
+        "name": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 100
+        },
+        "requirementIds": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "pattern": "^REQ-[1-9][0-9]*$"
+          },
+          "uniqueItems": true
+        }
+      }
+    }
+  }
+}

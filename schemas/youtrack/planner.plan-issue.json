@@ -45,6 +45,13 @@
       "items": { "type": "string" },
       "default": [],
       "description": "Keys of issues in the same plan this one relates to."
+    },
+    "requirements": {
+      "type": "array",
+      "items": { "type": "string", "pattern": "^REQ-[1-9][0-9]*$" },
+      "uniqueItems": true,
+      "default": [],
+      "description": "The app-conception requirement ids (`REQ-n`) this task serves; written into the task's `## Provenance` section as `Requirements: REQ-3, REQ-5`. Absent or empty for plans made without a conception."
     }
   }
 }

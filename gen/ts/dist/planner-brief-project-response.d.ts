@@ -106,6 +106,20 @@ export interface PlannerBriefProjectResponse {
         failed: TaskFailed[];
     };
     setup?: Setup;
+    /**
+     * Present only when the request carried `conception`. Which tasks serve which requirement. `uncovered` lists first-release requirement ids with no task and no waiver (these block the hand-over); `waived` lists those covered by a `coverageWaivers` entry.
+     */
+    coverage?: {
+        requirements: {
+            id: string;
+            /**
+             * Keys of the tasks (the `key` of a `tasks` item) that serve the requirement.
+             */
+            tasks: string[];
+        }[];
+        uncovered: string[];
+        waived: string[];
+    };
 }
 export interface TaskCreated {
     /**

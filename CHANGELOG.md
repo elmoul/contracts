@@ -16,6 +16,18 @@ Fixes/clarifications bump patch.
 
 ---
 
+## v0.86.0 - 2026-12-18
+
+**App conception shapes (Phase 5 part A)** (tag `v0.86.0`, local; the owner pushes). Fulfils demand `conventions-20261218-contracts-app-conception-shapes`. Java, TypeScript and Python versions at 0.86.0. Additive (minor): every request and answer valid before still validates.
+
+- **Added** `factory/factory.app-conception` (closed): one revision of an app's conception: `specText` (the conceived SPEC.md), `stack` {frontend, backend, database, reason}, `requirements` [{id `REQ-n`, text, source, firstRelease}], `firstRelease` {name, requirementIds}, `number`, `author`, `at`, `inputHash` (the brief revision it was conceived from), `hash`. The hash rule is the brief's, written in the description.
+- **Added** `factory/factory.app-conception-approval` (closed): `{revision, hash, inputHash, at, actor}`, shaped like the brief's approval.
+- **Added (optional)** to `youtrack/planner.brief-project-request`: `conception` {revision, approval, requirements, firstRelease} beside `brief`/`approval`, and `coverageWaivers` [{requirementId, reason, at, actor}] (ruling S4).
+- **Added (optional)** to `youtrack/planner.brief-project-response`: `coverage` {requirements: [{id, tasks}], uncovered, waived}, present when the request carried `conception`.
+- **Added (optional)** to `youtrack/planner.plan-issue`: `requirements`, the REQ ids a drafted task serves (written into its Provenance section).
+- TypeScript and Python bindings added or regenerated (Java has no factory or planner binding; only its version moved).
+- Tests: new `tests/validate_conception.py` (valid and invalid cases for each shape), wired into `tests/run_all.py`.
+
 ## v0.85.0 - 2026-12-17
 
 **Planner brief-plan summary** (tag `v0.85.0`, local; the owner pushes). Fulfils demand `conventions-20261217-contracts-planner-brief-plan-summary`. Java, TypeScript and Python versions at 0.85.0. Additive (minor): a new schema; no existing schema changed.

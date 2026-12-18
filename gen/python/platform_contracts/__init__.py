@@ -26,6 +26,8 @@ from platform_contracts.factory import (
     factory_evidence_receipt,
     factory_continuation,
     factory_recovery_checkpoint,
+    factory_app_conception,
+    factory_app_conception_approval,
     release_record,
 )
 from platform_contracts.agent_runner import (
@@ -149,6 +151,8 @@ __all__ = [
     "factory_evidence_receipt",
     "factory_continuation",
     "factory_recovery_checkpoint",
+    "factory_app_conception",
+    "factory_app_conception_approval",
     "release_record",
     "runner_dispatch_request",
     "runner_dispatch_reservation",

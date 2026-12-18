@@ -149,6 +149,8 @@ export type { PlannerSetupProgressResponse } from "./planner-setup-progress-resp
 export type { PlannerSetupGate } from "./planner-setup-gate";
 export type { PlannerSetupError } from "./planner-setup-error";
 export type { FactoryHandoverSetup } from "./factory-handover-setup";
+export type { FactoryAppConception } from "./factory-app-conception";
+export type { FactoryAppConceptionApproval } from "./factory-app-conception-approval";
 export type { ReleaseRecord, ReleaseServerSettings, ReleaseServerSetting, ReleaseRedeploy } from "./release-record";
 // D144 conventions compliance and living-spec status. conventions-run.ts and spec-status.ts inline copies of the types they $ref
 // (ConventionsRepoResult/Finding, BrainJob); export those from their own files only.

@@ -34,6 +34,30 @@ export interface PlannerBriefProjectRequest {
      * Optional; omitted means false, exactly the behaviour before this property existed. True is the owner's 'Local only' choice on the hand-over: no remote repository is created and nothing is published, so the setup step's `app-repo` and `hexagon-repo` are `skipped`. Echoed as `setup.localOnly` in the answer.
      */
     localOnly?: boolean;
+    /**
+     * Optional (Phase 5 part A); absent means exactly the behaviour before this property existed. The approved app conception travelling beside `brief`/`approval`. When present the planner must cite requirements: every task it drafts lists the REQ ids it serves, and the answer carries `coverage`. The planner rehashes `revision` by the conception hash rule (see `$defs/conceptionRevision`) and checks `approval.revision` equals `revision.number`, `approval.hash` equals `revision.hash` and `approval.inputHash` equals the brief's `hash`/`revision.inputHash`. `requirements` and `firstRelease` repeat the revision's own values for the planner's convenience and must equal them.
+     */
+    conception?: {
+        revision: AppConceptionRevisionRecord;
+        approval: AppConceptionApprovalRecord;
+        /**
+         * @minItems 1
+         */
+        requirements: [ConceptionRequirement, ...ConceptionRequirement[]];
+        firstRelease: ConceptionFirstRelease;
+    };
+    /**
+     * Optional (ruling S4). The owner's waivers of first-release requirements that have no task; a waived requirement does not block the hand-over and is listed in the answer's `coverage.waived`.
+     */
+    coverageWaivers?: {
+        requirementId: string;
+        reason: string;
+        /**
+         * ISO-8601 time of the waiver.
+         */
+        at: string;
+        actor: string;
+    }[];
 }
 /**
  * The approved Harvest revision record, sent WHOLE (Factory `harvest.py` `revision`). Every key beside `sections` is part of what was hashed, so none may be dropped or added. Brief hash rule: the hash is sha256 over the revision record minus its own `hash` key, serialised as JSON with keys sorted at every level, compact separators (`,` and `:`) and non-ASCII characters left unescaped (Factory's `domain.digest`). The planner rehashes the record it receives that way and refuses the call (`brief_hash_mismatch`) when the result is not `approval.hash`; the schema states the rule and does not compute it.
@@ -88,6 +112,86 @@ export interface BriefRevisionRecord {
  * The owner's approval as Factory holds it. `actor` must be `owner`, otherwise the planner refuses with `actor_not_owner`.
  */
 export interface BriefApprovalRecord {
+    revision: number;
+    hash: string;
+    inputHash: string;
+    /**
+     * ISO-8601 time of the approval.
+     */
+    at: string;
+    actor: string;
+}
+/**
+ * The approved conception revision, sent WHOLE; identical to `factory.app-conception`. Hash rule (same as the brief's): the hash is sha256 over the revision record minus its own `hash` key, serialised as JSON with keys sorted at every level, compact separators (`,` and `:`) and non-ASCII characters left unescaped (Factory's `domain.digest`). The schema states the rule and does not compute it.
+ */
+export interface AppConceptionRevisionRecord {
+    /**
+     * The conceived `SPEC.md` text (SPEC_TEMPLATE v2, kind app, with the conception block).
+     */
+    specText: string;
+    /**
+     * The stack, picked from the ruled stacks only, with the reason.
+     */
+    stack: {
+        frontend: string;
+        backend: string;
+        database: string;
+        reason: string;
+    };
+    /**
+     * Numbered requirements `REQ-1..n`. Ids are unique; a cross-field rule (every id in `firstRelease.requirementIds` names a requirement with `firstRelease` true) is checked by the writer and the planner, not by this schema.
+     *
+     * @minItems 1
+     */
+    requirements: [ConceptionRequirement, ...ConceptionRequirement[]];
+    firstRelease: ConceptionFirstRelease;
+    /**
+     * Revision number, from 1.
+     */
+    number: number;
+    author: string;
+    /**
+     * ISO-8601 time the revision was made.
+     */
+    at: string;
+    /**
+     * Hash of the approved brief revision this conception was conceived from.
+     */
+    inputHash: string;
+    /**
+     * The record's own digest; excluded when rehashing.
+     */
+    hash: string;
+}
+/**
+ * One numbered requirement of the conceived spec, derived from the brief's requirements and acceptance sections.
+ */
+export interface ConceptionRequirement {
+    /**
+     * `REQ-n`, n a positive integer without leading zeros, unique within the conception.
+     */
+    id: string;
+    text: string;
+    /**
+     * The brief section and the sentence this requirement comes from.
+     */
+    source: string;
+    /**
+     * True when the requirement belongs to the first release.
+     */
+    firstRelease: boolean;
+}
+/**
+ * The first release: its name and the REQ ids it contains (each must be the id of a requirement with `firstRelease` true).
+ */
+export interface ConceptionFirstRelease {
+    name: string;
+    requirementIds: string[];
+}
+/**
+ * Identical to `factory.app-conception-approval`.
+ */
+export interface AppConceptionApprovalRecord {
     revision: number;
     hash: string;
     inputHash: string;

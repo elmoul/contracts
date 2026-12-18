@@ -346,6 +346,56 @@
     },
     "setup": {
       "$ref": "#/$defs/setup"
+    },
+    "coverage": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "requirements",
+        "uncovered",
+        "waived"
+      ],
+      "description": "Present only when the request carried `conception`. Which tasks serve which requirement. `uncovered` lists first-release requirement ids with no task and no waiver (these block the hand-over); `waived` lists those covered by a `coverageWaivers` entry.",
+      "properties": {
+        "requirements": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "id",
+              "tasks"
+            ],
+            "properties": {
+              "id": {
+                "type": "string",
+                "pattern": "^REQ-[1-9][0-9]*$"
+              },
+              "tasks": {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                },
+                "description": "Keys of the tasks (the `key` of a `tasks` item) that serve the requirement."
+              }
+            }
+          }
+        },
+        "uncovered": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "pattern": "^REQ-[1-9][0-9]*$"
+          }
+        },
+        "waived": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "pattern": "^REQ-[1-9][0-9]*$"
+          }
+        }
+      }
     }
   },
   "$defs": {

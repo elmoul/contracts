@@ -37,4 +37,8 @@ export interface PlannerPlanIssue {
      * Keys of issues in the same plan this one relates to.
      */
     relatesTo?: string[];
+    /**
+     * The app-conception requirement ids (`REQ-n`) this task serves; written into the task's `## Provenance` section as `Requirements: REQ-3, REQ-5`. Absent or empty for plans made without a conception.
+     */
+    requirements?: string[];
 }
