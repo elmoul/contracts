@@ -16,6 +16,16 @@ Fixes/clarifications bump patch.
 
 ---
 
+## v0.88.0 - 2026-12-18
+
+**Planner project delete shapes** (tag `v0.88.0`, local; the owner pushes). Fulfils demand `conventions-20261218-contracts-planner-project-delete`. Java, TypeScript and Python versions at 0.88.0. Additive (minor): two new schemas, nothing existing changes.
+
+- **Added** `youtrack/planner.project-delete-request` {projectKey, appName, harvestId, confirmName, requestedBy} (closed, all required): the owner's delete of a brief-created project, relayed by Factory. `confirmName` must equal `appName` (cross-field rule, checked by the planner and the test, not the schema).
+- **Added** `youtrack/planner.project-delete-response` {projectKey, outcome: deleted | already-absent | refused, deletedIssues, at, reason} (closed). `reason` (closed set: not-brief-created, name-mismatch, youtrack-refused) is required exactly when `outcome` is `refused`. Transport errors stay `planner.error`.
+- Why: owner rulings 2026-12-18 (demand `conventions-20261218-platform-vault-delete-test-app-rulings`): the YouTrack project of a Harvest-born app is deleted for good when the owner deletes the app.
+- TypeScript and Python bindings hand-written (Java has no planner binding; only its version moved).
+- Tests: `tests/validate_planner_project_delete.py`, wired into `tests/run_all.py`.
+
 ## v0.87.0 - 2026-12-18
 
 **Scaffolded-template marker on the brief-project request** (tag `v0.87.0`, local; the owner pushes). Fulfils demand `youtrack-20261218-contracts-planner-request-scaffolded-template`. Java, TypeScript and Python versions at 0.87.0. Additive (minor): a request valid before still validates.

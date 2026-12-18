@@ -90,6 +90,8 @@ export type { AppDescriptor, AppReleaseServerSettings } from "./app-descriptor";
 export type { PlannerBriefProjectRequest } from "./planner-brief-project-request";
 export type { PlannerBriefProjectResponse } from "./planner-brief-project-response";
 export type { PlannerBriefProjectError } from "./planner-brief-project-error";
+export type { PlannerProjectDeleteRequest } from "./planner-project-delete-request";
+export type { PlannerProjectDeleteResponse } from "./planner-project-delete-response";
 export type { PlannerSetupProgressRequest } from "./planner-setup-progress-request";
 export type { PlannerSetupProgressResponse } from "./planner-setup-progress-response";
 export type { PlannerSetupGate } from "./planner-setup-gate";

@@ -1,0 +1,40 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://platform/contracts/youtrack/planner.project-delete-request",
+  "title": "PlannerProjectDeleteRequest",
+  "description": "The `backlog-planner` request body to delete, for good, a YouTrack project the planner created from a Harvest brief. It is the owner's act (the owner deletes the app, ruling 2026-12-18), relayed by Factory. The planner refuses unless the project was brief-created and `confirmName` equals `appName`. Rule no schema can state: `confirmName` must equal `appName` exactly; the planner checks it and answers `refused` with reason `name-mismatch`, and the conformance test checks the pair. Success and refusal are both `planner.project-delete-response` in `{\"data\": ...}`; transport and validation failures are `{\"error\": <planner.error>}`.",
+  "type": "object",
+  "required": ["projectKey", "appName", "harvestId", "confirmName", "requestedBy"],
+  "additionalProperties": false,
+  "properties": {
+    "projectKey": {
+      "type": "string",
+      "pattern": "^[A-Za-z][A-Za-z0-9_]{1,9}$",
+      "description": "The tracker project to delete; same form as `planner.brief-project-request.projectKey` (the planner upper-cases it). It names the target."
+    },
+    "appName": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 100,
+      "description": "The name of the app the project belongs to, as Factory holds it. The planner compares it with the name it recorded when it created the project, so a key reused for another app is not deleted."
+    },
+    "harvestId": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 100,
+      "description": "The id of the Harvest brief the project was created from (`planner.brief-project-request.briefId`). It is how the planner proves the project is brief-created and ties the delete to one origin."
+    },
+    "confirmName": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 100,
+      "description": "The app name the owner typed to confirm the destructive act. It must equal `appName` exactly; a mismatch is refused (`name-mismatch`) so a mistaken or scripted call cannot delete a project."
+    },
+    "requestedBy": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 100,
+      "description": "Who asked (the owner, relayed by Factory). The planner records it for the audit trail of an irreversible act."
+    }
+  }
+}
