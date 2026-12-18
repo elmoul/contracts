@@ -8,27 +8,35 @@
     "contractSection": "front matter"
   },
   {
-    "id": "code-vs-contract-4e258d81",
+    "id": "code-vs-contract-71111ec7",
     "kind": "code-vs-contract",
-    "summary": "Section 10 lists the app-studio schema family (`app.mission`, `app.task-plan`) as retired on 2026-10-28 (D140, D146). Section 8 says its removal is planned for the next minor release. The repo still tracks its generated bindings: gen/python/platform_contracts/app_studio/app_mission.py, gen/python/platform_contracts/app_studio/app_task_plan.py, gen/ts/app-mission.ts, gen/ts/app-task-plan.ts, gen/java/src/main/java/io/platform/contracts/events/AppMissionEvent.java and gen/java/src/test/java/io/platform/contracts/AppStudioContractsTest.java.",
+    "summary": "Contract §10 lists the app-studio schema family (app.mission, app.task-plan) as retired (D146), but generated bindings for it still exist: gen/python/platform_contracts/app_studio/, gen/ts/app-mission.ts, gen/ts/app-task-plan.ts, and Java AppMissionEvent/AppMissionPayload plus a StateEventAppMissionTest. §8 says removal is planned for the next minor release.",
     "file": "gen/python/platform_contracts/app_studio/app_mission.py",
     "line": null,
     "contractSection": "10. Retired"
   },
   {
-    "id": "code-vs-contract-e2ae29ea",
+    "id": "code-vs-contract-18038444",
     "kind": "code-vs-contract",
-    "summary": "Section 10 retires `state.projection.guest` and `app.identity`. HEXAGON.md still says the guest stub was removed in v0.68.0, which is consistent, and I found no remaining files for either. This is noted only because the retirement date of 2026-10-28 and the v0.68.0 removal could not be checked against the sources I was given. It is not a confirmed drift.",
+    "summary": "HEXAGON.md says to version each contract independently and to publish bindings as Maven, npm and pip packages. The contract says one repo-wide semver per tag and no registry or publish step (D031).",
+    "file": "HEXAGON.md",
+    "line": null,
+    "contractSection": "2. Responsibilities"
+  },
+  {
+    "id": "code-vs-contract-bb2025ff",
+    "kind": "code-vs-contract",
+    "summary": "HEXAGON.md Boundaries mention theme references (D002) and the Key Decisions line says state.projection.guest was removed in v0.68.0. The contract §10 says the theme framing was retired (D145) and states functional names only.",
     "file": "HEXAGON.md",
     "line": null,
     "contractSection": "10. Retired"
   },
   {
-    "id": "code-vs-contract-d084afb6",
+    "id": "code-vs-contract-38251a81",
     "kind": "code-vs-contract",
-    "summary": "Section 3 says versioning is repo-wide and that all three binding version files move at every tag. The CHANGELOG.md header says versions are bumped per language binding, and that v0.6.1 was a Java-only patch that left the TS and Python versions untouched. HEXAGON.md says each contract is versioned independently and that bindings are published as a Maven artifact, npm package and pip package. This conflicts with section 3 (no registry, no publish) and with the repo-wide rule.",
-    "file": "HEXAGON.md",
+    "summary": "CHANGELOG.md header says versions are bumped per language binding, only for the languages whose output changed. The contract §2 says all three binding version files move at every tag.",
+    "file": "CHANGELOG.md",
     "line": null,
-    "contractSection": "3. Boundaries"
+    "contractSection": "2. Responsibilities"
   }
 ]
