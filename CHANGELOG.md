@@ -16,6 +16,14 @@ Fixes/clarifications bump patch.
 
 ---
 
+## v0.87.0 - 2026-12-18
+
+**Scaffolded-template marker on the brief-project request** (tag `v0.87.0`, local; the owner pushes). Fulfils demand `youtrack-20261218-contracts-planner-request-scaffolded-template`. Java, TypeScript and Python versions at 0.87.0. Additive (minor): a request valid before still validates.
+
+- **Added (optional)** to `youtrack/planner.brief-project-request`: `scaffoldedFrom` {template, version} (closed, both required), meaning the app repository was scaffolded from that template, which already contains CI and tests. The planner then writes 'Set up CI and tests' already done with the note 'done at birth: template <version>'.
+- TypeScript and Python bindings hand-edited (Java has no planner binding; only its version moved).
+- Tests: `tests/validate_planner_brief.py` gains valid and invalid `scaffoldedFrom` cases.
+
 ## v0.86.0 - 2026-12-18
 
 **App conception shapes (Phase 5 part A)** (tag `v0.86.0`, local; the owner pushes). Fulfils demand `conventions-20261218-contracts-app-conception-shapes`. Java, TypeScript and Python versions at 0.86.0. Additive (minor): every request and answer valid before still validates.

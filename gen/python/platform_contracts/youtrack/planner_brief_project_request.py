@@ -15,6 +15,14 @@ class Scope(StrEnum):
     all = 'all'
 
 
+class ScaffoldedFrom(BaseModel):
+    model_config = ConfigDict(
+        extra='forbid',
+    )
+    template: constr(min_length=1, max_length=100)
+    version: constr(min_length=1, max_length=50)
+
+
 class CoverageWaiver(BaseModel):
     model_config = ConfigDict(
         extra='forbid',
@@ -224,6 +232,10 @@ class PlannerBriefProjectRequest(BaseModel):
     localOnly: bool | None = Field(
         False,
         description="Optional; omitted means false, exactly the behaviour before this property existed. True is the owner's 'Local only' choice on the hand-over: no remote repository is created and nothing is published, so the setup step's `app-repo` and `hexagon-repo` are `skipped`. Echoed as `setup.localOnly` in the answer.",
+    )
+    scaffoldedFrom: ScaffoldedFrom | None = Field(
+        None,
+        description="Optional; absent means exactly the behaviour before this property existed. Present means the app repository was scaffolded from this template, which already contains CI and tests, so the planner writes the Foundations task 'Set up CI and tests' already done with the note 'done at birth: template <version>'. `template` is the template's name, `version` the version it was scaffolded at. Existing projects do not carry it.",
     )
     conception: Conception | None = Field(
         None,

@@ -240,6 +240,14 @@ for bad in ("yes", 1, None):
     r["localOnly"] = bad
     expect(errors(REQ, r), f"localOnly {bad!r} refused")
 
+r = copy.deepcopy(base_req)
+r["scaffoldedFrom"] = {"template": "t", "version": "1.2.0"}
+expect(not errors(REQ, r), "scaffoldedFrom validates")
+for bad in ({"template": "t"}, {"version": "1"}, {"template": "", "version": "1"}, {"template": "t", "version": "1", "x": 1}, "t", None):
+    r = copy.deepcopy(base_req)
+    r["scaffoldedFrom"] = bad
+    expect(errors(REQ, r), f"scaffoldedFrom {bad!r} refused")
+
 IDS = ["app-repo", "hexagon-repo", "onboard", "register-project", "verify-discovery"]
 T = "2026-10-09T10:00:00Z"
 

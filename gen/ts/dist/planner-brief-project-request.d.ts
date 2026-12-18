@@ -34,6 +34,13 @@ export interface PlannerBriefProjectRequest {
      * Optional; omitted means false, exactly the behaviour before this property existed. True is the owner's 'Local only' choice on the hand-over: no remote repository is created and nothing is published, so the setup step's `app-repo` and `hexagon-repo` are `skipped`. Echoed as `setup.localOnly` in the answer.
      */
     localOnly?: boolean;
+  /**
+   * Optional; absent means exactly the behaviour before this property existed. Present means the app repository was scaffolded from this template, which already contains CI and tests, so the planner writes the Foundations task 'Set up CI and tests' already done with the note 'done at birth: template <version>'. `template` is the template's name, `version` the version it was scaffolded at. Existing projects do not carry it.
+   */
+  scaffoldedFrom?: {
+    template: string;
+    version: string;
+  };
     /**
      * Optional (Phase 5 part A); absent means exactly the behaviour before this property existed. The approved app conception travelling beside `brief`/`approval`. When present the planner must cite requirements: every task it drafts lists the REQ ids it serves, and the answer carries `coverage`. The planner rehashes `revision` by the conception hash rule (see `$defs/conceptionRevision`) and checks `approval.revision` equals `revision.number`, `approval.hash` equals `revision.hash` and `approval.inputHash` equals the brief's `hash`/`revision.inputHash`. `requirements` and `firstRelease` repeat the revision's own values for the planner's convenience and must equal them.
      */
