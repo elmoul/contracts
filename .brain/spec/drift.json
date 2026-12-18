@@ -8,35 +8,27 @@
     "contractSection": "front matter"
   },
   {
-    "id": "code-vs-contract-942e83bc",
+    "id": "code-vs-contract-4e258d81",
     "kind": "code-vs-contract",
-    "summary": "Section 8 and section 10 say the app-studio schema family (`app.mission`, `app.task-plan`) is retired, and the Stage companion-turn schema is retired with the removal planned for the next minor release. The repo still tracks Python `app_studio/app_mission.py` and `app_task_plan.py`, the TypeScript `app-mission.ts` and `app-task-plan.ts`, Java `AppMissionEvent` and `AppMissionPayload`, and the stage bindings (`CompanionMessageRequest`, `CompanionMessageResponse`, `StageContext`, `stage/companion_turn.py`). The removal has not happened.",
+    "summary": "Section 10 lists the app-studio schema family (`app.mission`, `app.task-plan`) as retired on 2026-10-28 (D140, D146). Section 8 says its removal is planned for the next minor release. The repo still tracks its generated bindings: gen/python/platform_contracts/app_studio/app_mission.py, gen/python/platform_contracts/app_studio/app_task_plan.py, gen/ts/app-mission.ts, gen/ts/app-task-plan.ts, gen/java/src/main/java/io/platform/contracts/events/AppMissionEvent.java and gen/java/src/test/java/io/platform/contracts/AppStudioContractsTest.java.",
     "file": "gen/python/platform_contracts/app_studio/app_mission.py",
     "line": null,
     "contractSection": "10. Retired"
   },
   {
-    "id": "code-vs-contract-17e1589c",
+    "id": "code-vs-contract-e2ae29ea",
     "kind": "code-vs-contract",
-    "summary": "Section 10 says `state.projection.guest` and `app.identity` are retired, but HEXAGON.md still describes the `state.projection.guest` stub as removed in v0.68.0, while the contract zone dates the retirement 2026-10-28 under D146. This is a documentation inconsistency only. HEXAGON.md also still lists theme-era wording (\"No theme references (D002)\") and \"Version each contract independently\" and \"publish\" language, which contradicts the contract zone's single repo-wide semver and no-publish rule (D031).",
+    "summary": "Section 10 retires `state.projection.guest` and `app.identity`. HEXAGON.md still says the guest stub was removed in v0.68.0, which is consistent, and I found no remaining files for either. This is noted only because the retirement date of 2026-10-28 and the v0.68.0 removal could not be checked against the sources I was given. It is not a confirmed drift.",
     "file": "HEXAGON.md",
     "line": null,
-    "contractSection": "2. Responsibilities"
+    "contractSection": "10. Retired"
   },
   {
-    "id": "code-vs-contract-8b3be8ce",
+    "id": "code-vs-contract-d084afb6",
     "kind": "code-vs-contract",
-    "summary": "HEXAGON.md says 'Generate and publish language bindings (Maven artifact, npm package, pip package)' and 'Version each contract independently (semver)'. The contract zone says there is no publish step (D031) and that there is one repo-wide semver per tag.",
+    "summary": "Section 3 says versioning is repo-wide and that all three binding version files move at every tag. The CHANGELOG.md header says versions are bumped per language binding, and that v0.6.1 was a Java-only patch that left the TS and Python versions untouched. HEXAGON.md says each contract is versioned independently and that bindings are published as a Maven artifact, npm package and pip package. This conflicts with section 3 (no registry, no publish) and with the repo-wide rule.",
     "file": "HEXAGON.md",
     "line": null,
     "contractSection": "3. Boundaries"
-  },
-  {
-    "id": "fact-mismatch-947a4b80",
-    "kind": "fact-mismatch",
-    "summary": "CHANGELOG.md's header says the repo is versioned 'per language binding' with a language's version files left untouched when its output did not change. The contract zone says all three binding version files move at every tag. Current files all read 0.85.0, so the header text is stale.",
-    "file": "CHANGELOG.md",
-    "line": 3,
-    "contractSection": "2. Responsibilities"
   }
 ]
