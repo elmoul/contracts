@@ -12,7 +12,11 @@
  *
  * **Idempotency.** `key` is caller-minted, 8-200 characters (same pattern as `runner.dispatch-request.dispatchKey`; a `<caller>-verification:<uuid>` token fits). Mint it once per intended verification and reuse it for every retry; a repeat with the same key and the same request replays the existing job, never a second one. The answer is `verification.result`, read by key.
  *
- * **Steps.** `steps.test` asks for the test receipt, `steps.review` for the reviewer's record. At least one is true.
+ * **Steps.** `steps.test` asks for the test receipt, `steps.review` for the reviewer's record, and the optional `steps.ui` for a look at a served site at the viewports named in `site` (screens at phone and PC sizes). At least one of the three is true; `ui` absent means not asked. A request without `ui` is exactly what it was before v0.89.0.
+ *
+ * **UI step.** When `steps.ui` is true, `site` is required and says what to look at: `site.url` (loopback `http` only: `localhost`, `127.0.0.1` or `[::1]`, optional port and path; it is the task's review environment, never a public address), `site.viewports[]` (1-6, each `name`, `width`, `height` in CSS pixels; the Factory sends `phone` 390x844 and `desktop` 1440x900; names are unique within the request, which JSON Schema cannot check), `site.routes[]` (1-20 paths to visit, each starting with a single `/`, with an optional `name`; one screen is taken per viewport and route) and the optional `site.signIn`, which is **by reference only**: `mode` is `none` (the default when `signIn` is absent) or `fixture-account`, in which case `fixture` names a fixture account that the job itself creates on that site. The request never carries a password, a token or a cookie, and the schema has no property that could hold one. When `steps.ui` is not true, `site` is absent. The answer is the `ui` block of `verification.result`.
+ *
+ * **Conditional rules in this schema** (`if`/`then`; generated TypeScript and Python types do not enforce them): `steps.ui` true requires `site`; `site` is refused unless `steps.ui` is true; `signIn.mode` `fixture-account` requires `fixture` and `none` refuses it.
  *
  * **Promise.** `promise.criteria[]` are the acceptance criteria the reviewer must give a status each; `plan` is the task's plan text when the promise is a Factory task, bounded at 20,000 characters.
  */
@@ -60,7 +64,12 @@ export interface VerificationRequest {
      * Run the reviewer role and produce a verification record.
      */
     review: boolean;
+    /**
+     * Look at the served site in `site` at each viewport and produce the `ui` block of the result. Absent means not asked; when true, `site` is required.
+     */
+    ui?: boolean;
   };
+  site?: VerificationSite;
   /**
    * Where the caller can find this verification again. Both members are optional; the object itself is always present.
    */
@@ -74,4 +83,65 @@ export interface VerificationRequest {
      */
     taskId?: string;
   };
+}
+
+/**
+ * The served site the UI step looks at. Required when `steps.ui` is true, refused otherwise.
+ */
+export interface VerificationSite {
+  /**
+   * Where the site is served: `http` on loopback only (`localhost`, `127.0.0.1` or `[::1]`), an optional port, an optional path. No user info, query or fragment, and no other host: the job looks at the task's review environment, never at a public address.
+   */
+  url: string;
+  /**
+   * The screen sizes to look at, one screen per viewport and route. The Factory sends `phone` 390x844 and `desktop` 1440x900. `name` is unique within the list.
+   *
+   * @minItems 1
+   * @maxItems 6
+   */
+  viewports: VerificationViewport[];
+  /**
+   * The paths to visit on the site, in order. `path` is unique within the list.
+   *
+   * @minItems 1
+   * @maxItems 20
+   */
+  routes: VerificationRoute[];
+  /**
+   * How the job gets past a sign-in screen, by reference only. Absent means `none`. There is no property for a password, token or cookie, by design.
+   */
+  signIn?: {
+    /**
+     * `none`: visit as an anonymous visitor. `fixture-account`: the job creates the account named in `fixture` on the site and signs in with it.
+     */
+    mode: "none" | "fixture-account";
+    /**
+     * The name of the fixture account the job creates on the site. A name only, never a credential. Required when `mode` is `fixture-account`, refused when it is `none`.
+     */
+    fixture?: string;
+  };
+}
+export interface VerificationViewport {
+  /**
+   * Short lowercase name (`phone`, `desktop`); the result refers to a viewport by it.
+   */
+  name: string;
+  /**
+   * Viewport width in CSS pixels.
+   */
+  width: number;
+  /**
+   * Viewport height in CSS pixels.
+   */
+  height: number;
+}
+export interface VerificationRoute {
+  /**
+   * A path on the site, starting with a single `/` (a leading `//` would name another host and is refused), optionally with a query; no fragment, no whitespace.
+   */
+  path: string;
+  /**
+   * Optional short name for the route (`home`, `settings`), for readable reports.
+   */
+  name?: string;
 }

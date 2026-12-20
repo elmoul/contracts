@@ -247,6 +247,80 @@ REQUEST_CASES = [
     ("repository uppercase", mut(REQUEST, repository="Note-Taker"), False),
 ]
 
+# UI step (v0.89.0): steps.ui plus a site block, both optional.
+SITE = {
+    "url": "http://localhost:5173",
+    "viewports": [{"name": "phone", "width": 390, "height": 844}, {"name": "desktop", "width": 1440, "height": 900}],
+    "routes": [{"path": "/", "name": "home"}, {"path": "/notes?filter=pinned"}, {"path": "/settings", "name": "settings"}],
+}
+REQUEST_UI = mut(REQUEST, steps={"test": True, "review": True, "ui": True}, site=SITE)
+REQUEST_UI_ONLY = mut(REQUEST, steps={"test": False, "review": False, "ui": True}, site=SITE)
+
+
+def ui_site(**changes) -> dict:
+    return mut(REQUEST_UI, site={**SITE, **changes})
+
+
+REQUEST_UI_CASES = [
+    ("ui asked with a site", REQUEST_UI, True),
+    ("ui is the only step asked", REQUEST_UI_ONLY, True),
+    ("ui false, no site", mut(REQUEST, steps={"test": True, "review": False, "ui": False}), True),
+    ("ui absent stays valid (pre-v0.89.0 request)", REQUEST, True),
+    ("url 127.0.0.1 with path", ui_site(url="http://127.0.0.1:8080/app"), True),
+    ("url [::1]", ui_site(url="http://[::1]:3000"), True),
+    ("url localhost without port", ui_site(url="http://localhost"), True),
+    ("sign-in none", ui_site(signIn={"mode": "none"}), True),
+    ("sign-in fixture account by name", ui_site(signIn={"mode": "fixture-account", "fixture": "owner-account"}), True),
+    ("six viewports", ui_site(viewports=[{"name": f"v{i}", "width": 300 + i, "height": 600} for i in range(6)]), True),
+    ("twenty routes", ui_site(routes=[{"path": f"/r{i}"} for i in range(20)]), True),
+    ("neither test, review nor ui", mut(REQUEST, steps={"test": False, "review": False}), False),
+    ("neither test, review nor ui (ui false)", mut(REQUEST, steps={"test": False, "review": False, "ui": False}), False),
+    ("ui true without site", mut(REQUEST, steps={"test": True, "review": True, "ui": True}), False),
+    ("ui true, ui-only, without site", mut(REQUEST, steps={"test": False, "review": False, "ui": True}), False),
+    ("site without ui", mut(REQUEST, site=SITE), False),
+    ("site with ui false", mut(REQUEST, steps={"test": True, "review": True, "ui": False}, site=SITE), False),
+    ("ui not a boolean", mut(REQUEST, steps={"test": True, "review": True, "ui": "yes"}, site=SITE), False),
+    ("non-loopback host", ui_site(url="http://example.com"), False),
+    ("non-loopback host on a loopback-looking name", ui_site(url="http://localhost.example.com"), False),
+    ("loopback prefix of another host", ui_site(url="http://127.0.0.1.example.com/"), False),
+    ("user info before the host", ui_site(url="http://localhost@example.com/"), False),
+    ("https is not loopback http", ui_site(url="https://localhost:5173"), False),
+    ("private network address", ui_site(url="http://192.168.1.10:3000"), False),
+    ("0.0.0.0", ui_site(url="http://0.0.0.0:3000"), False),
+    ("url with a query", ui_site(url="http://localhost:3000/?x=1"), False),
+    ("url with a space", ui_site(url="http://localhost:3000/a b"), False),
+    ("url over 300 chars", ui_site(url="http://localhost/" + "a" * 300), False),
+    ("site without url", mut(REQUEST_UI, site=without(SITE, "url")), False),
+    ("site without viewports", mut(REQUEST_UI, site=without(SITE, "viewports")), False),
+    ("site without routes", mut(REQUEST_UI, site=without(SITE, "routes")), False),
+    ("no viewport", ui_site(viewports=[]), False),
+    ("seven viewports", ui_site(viewports=[{"name": f"v{i}", "width": 300 + i, "height": 600} for i in range(7)]), False),
+    ("no route", ui_site(routes=[]), False),
+    ("twenty-one routes", ui_site(routes=[{"path": f"/r{i}"} for i in range(21)]), False),
+    ("viewport without height", ui_site(viewports=[{"name": "phone", "width": 390}]), False),
+    ("viewport width zero", ui_site(viewports=[{"name": "phone", "width": 0, "height": 844}]), False),
+    ("viewport width over 4000", ui_site(viewports=[{"name": "wall", "width": 4001, "height": 844}]), False),
+    ("viewport name with capitals", ui_site(viewports=[{"name": "Phone", "width": 390, "height": 844}]), False),
+    ("viewport with extra property", ui_site(viewports=[{"name": "phone", "width": 390, "height": 844, "userAgent": "x"}]), False),
+    ("route without scheme slash", ui_site(routes=[{"path": "settings"}]), False),
+    ("route naming another host", ui_site(routes=[{"path": "//example.com/x"}]), False),
+    ("route with a full url", ui_site(routes=[{"path": "http://example.com/"}]), False),
+    ("route with a fragment", ui_site(routes=[{"path": "/a#b"}]), False),
+    ("route with a space", ui_site(routes=[{"path": "/a b"}]), False),
+    ("route path over 300 chars", ui_site(routes=[{"path": "/" + "a" * 300}]), False),
+    ("route without path", ui_site(routes=[{"name": "home"}]), False),
+    ("route with extra property", ui_site(routes=[{"path": "/", "waitFor": "#app"}]), False),
+    ("site with extra property", ui_site(timeoutMs=1), False),
+    ("sign-in with a password", ui_site(signIn={"mode": "fixture-account", "fixture": "owner", "password": "hunter2"}), False),
+    ("sign-in with a token", ui_site(signIn={"mode": "fixture-account", "fixture": "owner", "token": "abc"}), False),
+    ("sign-in fixture account without a name", ui_site(signIn={"mode": "fixture-account"}), False),
+    ("sign-in none with a fixture", ui_site(signIn={"mode": "none", "fixture": "owner"}), False),
+    ("sign-in mode outside enum", ui_site(signIn={"mode": "password"}), False),
+    ("sign-in without mode", ui_site(signIn={}), False),
+    ("sign-in fixture name is not a name", ui_site(signIn={"mode": "fixture-account", "fixture": "Owner Account!"}), False),
+]
+REQUEST_CASES += REQUEST_UI_CASES
+
 # --- verification result ------------------------------------------------------------------------
 
 OUTCOME_PASS = {"tests": "passed", "criteriaFailed": 0, "blocking": 0, "advisory": 1,
@@ -320,6 +394,118 @@ RESULT_CASES = [
     ("extra property", mut(RESULT_QUEUED, verdict="ok"), False),
 ]
 
+# UI block (v0.89.0): optional `ui` on the result.
+SHOT_SHA = hashlib.sha256(b"png bytes").hexdigest()
+
+
+def ui_finding_id(route: str, viewport: str, summary: str) -> str:
+    return hashlib.sha256("\n".join([route, viewport, summary]).encode("utf-8")).hexdigest()
+
+
+def screen(viewport="phone", route="/", **changes) -> dict:
+    base = {
+        "viewport": viewport, "route": route,
+        "screenshot": {"ref": f"verifications/{REQUEST['key']}/ui/{viewport}-home.png", "sha256": SHOT_SHA},
+        "overflowPx": 0,
+        "consoleErrors": {"count": 0, "sample": []},
+        "httpErrors": {"count4xx": 0, "count5xx": 0, "sample": []},
+        "loadMs": 840,
+    }
+    base.update(changes)
+    return base
+
+
+UI_FINDING_BLOCKING = {
+    "id": ui_finding_id("/notes", "phone", "The note list is wider than the screen"),
+    "severity": "blocking", "route": "/notes", "viewport": "phone",
+    "summary": "The note list is wider than the screen",
+    "evidence": "On the 390 px screenshot the table is cut at the right edge; overflowPx is 212.",
+}
+UI_FINDING_ADVISORY = {
+    "id": ui_finding_id("/", "desktop", "The hero image is soft"),
+    "severity": "advisory", "route": "/", "viewport": "desktop",
+    "summary": "The hero image is soft", "evidence": "The 1440 px screenshot shows a blurred hero.",
+}
+UI_PASSED = {"state": "passed", "screens": [screen("phone"), screen("desktop")], "findings": [UI_FINDING_ADVISORY]}
+UI_FAILED = {
+    "state": "failed", "reason": "The note list overflows by 212 px on the phone.",
+    "screens": [screen("phone", "/notes", overflowPx=212,
+                       consoleErrors={"count": 2, "sample": ["TypeError: x is undefined"]},
+                       httpErrors={"count4xx": 1, "count5xx": 0, "sample": ["404 GET /api/notes/9"]},
+                       loadMs=2100)],
+    "findings": [UI_FINDING_BLOCKING],
+}
+UI_COULD_NOT_RUN = {"state": "could-not-run", "reason": "http://localhost:5173 did not answer within 30 s.", "screens": [], "findings": []}
+UI_SKIPPED = {"state": "skipped", "reason": "The UI step was not asked.", "screens": [], "findings": []}
+
+
+def with_ui(ui, base=RESULT_FINISHED_PASS) -> dict:
+    return {**base, "ui": ui}
+
+
+def ui_mut(ui: dict, **changes) -> dict:
+    return with_ui({**ui, **changes})
+
+
+def one_screen(**changes) -> dict:
+    return with_ui({**UI_PASSED, "screens": [screen(**changes)]})
+
+
+RESULT_UI_CASES = [
+    ("ui passed with an advisory finding", with_ui(UI_PASSED), True),
+    ("ui failed with a blocking finding", with_ui(UI_FAILED), True),
+    ("ui could-not-run", with_ui(UI_COULD_NOT_RUN), True),
+    ("ui skipped", with_ui(UI_SKIPPED), True),
+    ("ui on a still running job", with_ui(UI_PASSED, RESULT_RUNNING), True),
+    ("ui on a failed job", with_ui(UI_COULD_NOT_RUN, RESULT_FAILED), True),
+    ("ui does not enter pass: pass true beside a failed ui", with_ui(UI_FAILED), True),
+    ("no ui at all (pre-v0.89.0 result)", RESULT_FINISHED_PASS, True),
+    ("passed may carry a reason", ui_mut(UI_PASSED, reason="all clear"), True),
+    ("screens: 120 of them", with_ui({**UI_PASSED, "screens": [screen(route=f"/r{i}") for i in range(120)]}), True),
+    ("findings: 100 of them", with_ui({**UI_FAILED, "findings": [{**UI_FINDING_BLOCKING, "id": ui_finding_id("/n", "phone", f"s{i}"), "summary": f"s{i}"} for i in range(100)]}), True),
+    ("sample of 5", one_screen(consoleErrors={"count": 9, "sample": ["e"] * 5}), True),
+    ("failed without reason", with_ui(without(UI_FAILED, "reason")), False),
+    ("could-not-run without reason", with_ui(without(UI_COULD_NOT_RUN, "reason")), False),
+    ("skipped without reason", with_ui(without(UI_SKIPPED, "reason")), False),
+    ("passed with a blocking finding", ui_mut(UI_PASSED, findings=[UI_FINDING_BLOCKING]), False),
+    ("skipped with a screen", ui_mut(UI_SKIPPED, screens=[screen()]), False),
+    ("skipped with a finding", ui_mut(UI_SKIPPED, findings=[UI_FINDING_ADVISORY]), False),
+    ("state outside enum", ui_mut(UI_PASSED, state="green"), False),
+    ("ui without screens", with_ui(without(UI_PASSED, "screens")), False),
+    ("ui without findings", with_ui(without(UI_PASSED, "findings")), False),
+    ("ui with an extra property", ui_mut(UI_PASSED, score=9), False),
+    ("121 screens", with_ui({**UI_PASSED, "screens": [screen(route=f"/r{i}") for i in range(121)]}), False),
+    ("101 findings", with_ui({**UI_FAILED, "findings": [{**UI_FINDING_BLOCKING, "summary": f"s{i}"} for i in range(101)]}), False),
+    ("sample of 6 console messages", one_screen(consoleErrors={"count": 9, "sample": ["e"] * 6}), False),
+    ("sample of 6 http errors", one_screen(httpErrors={"count4xx": 6, "count5xx": 0, "sample": ["404 GET /a"] * 6}), False),
+    ("sample string over 500 chars", one_screen(consoleErrors={"count": 1, "sample": ["x" * 501]}), False),
+    ("screenshot carried as bytes", one_screen(screenshot={"ref": "x", "sha256": SHOT_SHA, "data": "iVBORw0KGgo="}), False),
+    ("screenshot without sha256", one_screen(screenshot={"ref": "verifications/k/ui/a.png"}), False),
+    ("screenshot sha256 not hex", one_screen(screenshot={"ref": "a.png", "sha256": "zz"}), False),
+    ("screenshot ref over 500 chars", one_screen(screenshot={"ref": "a" * 501, "sha256": SHOT_SHA}), False),
+    ("screenshot ref empty", one_screen(screenshot={"ref": "", "sha256": SHOT_SHA}), False),
+    ("negative overflow", one_screen(overflowPx=-1), False),
+    ("overflow as a float", one_screen(overflowPx=1.5), False),
+    ("negative load time", one_screen(loadMs=-1), False),
+    ("negative console count", one_screen(consoleErrors={"count": -1, "sample": []}), False),
+    ("http errors without count5xx", one_screen(httpErrors={"count4xx": 0, "sample": []}), False),
+    ("screen without overflowPx", with_ui({**UI_PASSED, "screens": [without(screen(), "overflowPx")]}), False),
+    ("screen without loadMs", with_ui({**UI_PASSED, "screens": [without(screen(), "loadMs")]}), False),
+    ("screen with an extra property", one_screen(dom="<html>"), False),
+    ("screen viewport with capitals", one_screen(viewport="Phone"), False),
+    ("screen route without a slash", one_screen(route="notes"), False),
+    ("finding severity outside enum", ui_mut(UI_FAILED, findings=[{**UI_FINDING_BLOCKING, "severity": "major"}]), False),
+    ("finding id not a sha256", ui_mut(UI_FAILED, findings=[{**UI_FINDING_BLOCKING, "id": "f1"}]), False),
+    ("finding without route", ui_mut(UI_FAILED, findings=[without(UI_FINDING_BLOCKING, "route")]), False),
+    ("finding without viewport", ui_mut(UI_FAILED, findings=[without(UI_FINDING_BLOCKING, "viewport")]), False),
+    ("finding without evidence", ui_mut(UI_FAILED, findings=[without(UI_FINDING_BLOCKING, "evidence")]), False),
+    ("finding with a code-review file", ui_mut(UI_FAILED, findings=[{**UI_FINDING_BLOCKING, "file": "a.css"}]), False),
+    ("finding summary over 1000 chars", ui_mut(UI_FAILED, findings=[{**UI_FINDING_BLOCKING, "summary": "s" * 1001}]), False),
+    ("finding evidence over 4000 chars", ui_mut(UI_FAILED, findings=[{**UI_FINDING_BLOCKING, "evidence": "e" * 4001}]), False),
+    ("ui null", with_ui(None), False),
+]
+RESULT_CASES += RESULT_UI_CASES
+
 # --- launcher checks-read answer ----------------------------------------------------------------
 
 CHECKS_GREEN = {
@@ -383,10 +569,33 @@ def check_descriptions() -> list[str]:
     for phrase in ("only skipped is not green", "merge-pull-request.js", "forge-unsupported"):
         if phrase not in checks:
             failures.append(f"checks-read description lost: {phrase}")
-    request = load(RUNNER, "verification.request.json")["properties"]
+    request_schema = load(RUNNER, "verification.request.json")
+    request = request_schema["properties"]
     if set(request) & {"command", "prompt", "model"}:
         failures.append("request must carry no command, prompt or model")
+    for phrase in ("by reference only", "loopback", "never carries a password", "At least one of the three"):
+        if phrase not in request_schema["description"] and phrase.lower() not in json.dumps(request_schema).lower():
+            failures.append(f"request description lost: {phrase}")
+    if "ui" in request_schema["required"] or "site" in request_schema["required"]:
+        failures.append("steps.ui and site must stay optional (consumer-first, v0.89.0)")
+    if "ui" in load(RUNNER, "verification.result.json")["required"]:
+        failures.append("result.ui must stay optional (consumer-first, v0.89.0)")
+    if "ui" in request_schema["properties"]["steps"]["required"]:
+        failures.append("steps.ui must stay optional (consumer-first, v0.89.0)")
+    site_props = request_schema["$defs"]["site"]["properties"]["signIn"]["properties"]
+    if set(site_props) != {"mode", "fixture"}:
+        failures.append("signIn must carry a mode and a fixture name only, never a credential")
+    ui_desc = load(RUNNER, "verification.result.json")["$defs"]["ui"]["description"]
+    for phrase in ("by reference", "never as bytes", "scrollWidth", "Not part of `outcome.pass`"):
+        if phrase not in ui_desc:
+            failures.append(f"result ui description lost: {phrase}")
     return failures
+
+
+def check_ui_finding_id() -> list[str]:
+    a = ui_finding_id("/", "phone", "s")
+    stable = a == ui_finding_id("/", "phone", "s") and a != ui_finding_id("/", "desktop", "s") and a != ui_finding_id("/x", "phone", "s")
+    return [] if stable else ["ui finding id is not stable"]
 
 
 def check_finding_id() -> list[str]:
@@ -443,6 +652,7 @@ def main() -> int:
                 failures.append(f"{name} / {label}: expected INVALID fixture to be rejected")
     failures += check_descriptions()
     failures += check_finding_id()
+    failures += check_ui_finding_id()
     failures += check_bindings()
     for f in failures:
         print("FAIL ", f)

@@ -2,7 +2,7 @@
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "$id": "https://platform/contracts/agent-runner/verification.result",
   "title": "VerificationResult",
-  "description": "What `agent-runner` serves, by `key`, for a verification job started with a `verification.request`: the job's state, the test receipt, the reviewer's record and the mechanical outcome. Part of the shared verification job (Factory roadmap Phase 2, D166 point 4). Fulfils demand `conventions-20261212-contracts-verification-shapes`.\n\n**States.** `queued`: accepted, not started. `running`: the test or the review is in progress (`receipt` may already be present). `finished`: both asked-for steps ended; `outcome` is present and says whether the job passed. `failed`: the job itself broke (the runner could not complete it); `outcome` is `null` and `reason` says why. A `failed` job is a gap, never a pass.\n\n**`pass` is mechanical.** `outcome.pass` is true only when ALL of these hold: the tests passed or were not asked (`outcome.tests` is `passed` or `skipped`); `recordValid` (the reviewer's record validated against `verification.record`, or no review was asked); `workspaceUntouched` (the runner checked after the review that the reviewer changed nothing in the workspace); no criterion is `checked-failed` (`criteriaFailed` is 0); and no finding is `blocking` (`blocking` is 0). Nothing else enters it: not the reviewer's own `result`, not advisory findings, not a `not-checkable` criterion. What a pass allows, and what a red receipt or a blocking finding refuses, stays with each caller.\n\n**`outcome.tests`** is the receipt's `result`, or `skipped` when `steps.test` was false. A `not-declared` or `could-not-run` receipt is a gap and makes `pass` false.\n\n**`reason`** is required when the job `failed` or when `outcome.pass` is false, and says in one or two sentences which of the rules above did not hold.\n\n**Conditional rules in this schema** (`if`/`then`; generated TypeScript and Python types do not enforce them): `finished` requires a non-null `outcome`; `failed` requires `reason`; `outcome.pass: true` requires `tests` in (`passed`, `skipped`), `recordValid` true, `workspaceUntouched` true, `criteriaFailed` 0 and `blocking` 0; `outcome.pass: false` requires `reason`.",
+  "description": "What `agent-runner` serves, by `key`, for a verification job started with a `verification.request`: the job's state, the test receipt, the reviewer's record and the mechanical outcome. Part of the shared verification job (Factory roadmap Phase 2, D166 point 4). Fulfils demand `conventions-20261212-contracts-verification-shapes`.\n\n**States.** `queued`: accepted, not started. `running`: the test or the review is in progress (`receipt` may already be present). `finished`: both asked-for steps ended; `outcome` is present and says whether the job passed. `failed`: the job itself broke (the runner could not complete it); `outcome` is `null` and `reason` says why. A `failed` job is a gap, never a pass.\n\n**`pass` is mechanical.** `outcome.pass` is true only when ALL of these hold: the tests passed or were not asked (`outcome.tests` is `passed` or `skipped`); `recordValid` (the reviewer's record validated against `verification.record`, or no review was asked); `workspaceUntouched` (the runner checked after the review that the reviewer changed nothing in the workspace); no criterion is `checked-failed` (`criteriaFailed` is 0); and no finding is `blocking` (`blocking` is 0). Nothing else enters it: not the reviewer's own `result`, not advisory findings, not a `not-checkable` criterion. What a pass allows, and what a red receipt or a blocking finding refuses, stays with each caller.\n\n**`outcome.tests`** is the receipt's `result`, or `skipped` when `steps.test` was false. A `not-declared` or `could-not-run` receipt is a gap and makes `pass` false.\n\n**`ui`** is the optional answer to the request's UI step (`steps.ui`, added in v0.89.0; a request without it never gets one): screens at each viewport and route by reference, measured overflow, console and HTTP errors, and the reviewer's UI findings. It is not part of `pass`; see `$defs/ui`.\n\n**`reason`** is required when the job `failed` or when `outcome.pass` is false, and says in one or two sentences which of the rules above did not hold.\n\n**Conditional rules in this schema** (`if`/`then`; generated TypeScript and Python types do not enforce them): `finished` requires a non-null `outcome`; `failed` requires `reason`; `outcome.pass: true` requires `tests` in (`passed`, `skipped`), `recordValid` true, `workspaceUntouched` true, `criteriaFailed` 0 and `blocking` 0; `outcome.pass: false` requires `reason`.",
   "type": "object",
   "required": ["key", "state", "repository", "commit", "receipt", "record", "reviewRunId", "outcome", "startedAt", "finishedAt"],
   "additionalProperties": false,
@@ -55,6 +55,7 @@
       "maxLength": 4000,
       "description": "Why the job failed or did not pass. Required when `state` is `failed` or `outcome.pass` is false."
     },
+    "ui": { "$ref": "#/$defs/ui" },
     "startedAt": {
       "type": ["string", "null"],
       "format": "date-time",
@@ -88,6 +89,164 @@
     }
   ],
   "$defs": {
+    "ui": {
+      "title": "VerificationUi",
+      "description": "The answer to the request's UI step (`steps.ui`): what the job saw when it looked at the served site at each viewport and route. Absent when the UI step was not asked (an old producer never sends it); present, possibly with state `skipped`, when it was.\n\n**`state`.** `passed`: every viewport and route was looked at, and nothing blocks (no `blocking` finding). `failed`: the site was looked at and something blocks, or a route could not be shown properly; `reason` says what. `could-not-run`: the look did not happen (the site did not answer, the browser did not start, sign-in with the fixture account failed); `reason` says why, and this is a gap, never a pass. `skipped`: the UI step was not asked or was not applicable; `screens` and `findings` are empty. `reason` is required unless `state` is `passed`.\n\n**`screens[]`** has one entry per viewport and route looked at (at most 120: 6 viewports by 20 routes). A screenshot is carried **by reference** (a path or an id the runner serves, plus its sha256), never as bytes. `overflowPx` is the horizontal overflow, `scrollWidth` minus `clientWidth` of the document, so 0 means nothing sticks out sideways; the measurement is the runner's, the reviewer cannot change it. Console errors and HTTP 4xx/5xx responses are counted, with a short sample each (at most 5 strings of 500 characters). `loadMs` is the time to the load event, in milliseconds; a route that never loaded reports the limit that expired.\n\n**`findings[]`** are the reviewer's UI findings, in the shape of the code review's findings (`id`, `severity`, `summary`, `evidence`) with `route` and `viewport` instead of `file`, `line` and `rule`. `id` is stable: the lowercase hex SHA-256 of `route`, `viewport` and `summary` joined by single line feeds (UTF-8, no other normalization). `viewport` is a viewport `name` of the request; `route` is a route `path`. At most 100.\n\n**Not part of `outcome.pass`.** The mechanical `pass` rule above is unchanged: the `ui` block never enters it, and `outcome.blocking` and `outcome.advisory` count only the code review's findings. A caller that asked for the UI step reads `ui.state` and the `ui.findings` itself; what a failed or blocking UI result refuses stays with each caller.\n\n**Conditional rules in this block** (`if`/`then`; generated TypeScript and Python types do not enforce them): `reason` is required unless `state` is `passed`; `passed` allows no `blocking` finding; `skipped` allows no screens and no findings.",
+      "type": "object",
+      "required": ["state", "screens", "findings"],
+      "additionalProperties": false,
+      "properties": {
+        "state": {
+          "type": "string",
+          "enum": ["passed", "failed", "could-not-run", "skipped"]
+        },
+        "reason": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 4000,
+          "description": "One or two sentences on why. Required unless `state` is `passed`."
+        },
+        "screens": {
+          "type": "array",
+          "maxItems": 120,
+          "items": { "$ref": "#/$defs/uiScreen" }
+        },
+        "findings": {
+          "type": "array",
+          "maxItems": 100,
+          "items": { "$ref": "#/$defs/uiFinding" }
+        }
+      },
+      "allOf": [
+        {
+          "if": { "properties": { "state": { "not": { "const": "passed" } } }, "required": ["state"] },
+          "then": { "required": ["reason"] }
+        },
+        {
+          "if": { "properties": { "state": { "const": "passed" } }, "required": ["state"] },
+          "then": { "properties": { "findings": { "items": { "properties": { "severity": { "const": "advisory" } } } } } }
+        },
+        {
+          "if": { "properties": { "state": { "const": "skipped" } }, "required": ["state"] },
+          "then": { "properties": { "screens": { "maxItems": 0 }, "findings": { "maxItems": 0 } } }
+        }
+      ]
+    },
+    "uiScreen": {
+      "title": "VerificationUiScreen",
+      "description": "What the job saw on one route at one viewport.",
+      "type": "object",
+      "required": ["viewport", "route", "screenshot", "overflowPx", "consoleErrors", "httpErrors", "loadMs"],
+      "additionalProperties": false,
+      "properties": {
+        "viewport": {
+          "type": "string",
+          "pattern": "^[a-z0-9][a-z0-9-]{0,39}$",
+          "description": "The viewport `name` from the request."
+        },
+        "route": {
+          "type": "string",
+          "maxLength": 300,
+          "pattern": "^/([^/\\s#][^\\s#]*)?$",
+          "description": "The route `path` from the request."
+        },
+        "screenshot": {
+          "type": "object",
+          "required": ["ref", "sha256"],
+          "additionalProperties": false,
+          "properties": {
+            "ref": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 500,
+              "description": "Where the image is: a path or an id `agent-runner` serves it under. Never the bytes."
+            },
+            "sha256": {
+              "type": "string",
+              "pattern": "^[0-9a-f]{64}$",
+              "description": "Lowercase hex SHA-256 of the image bytes."
+            }
+          }
+        },
+        "overflowPx": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 100000,
+          "description": "Horizontal overflow in pixels: the document's `scrollWidth` minus `clientWidth`. 0 means none."
+        },
+        "consoleErrors": {
+          "type": "object",
+          "required": ["count", "sample"],
+          "additionalProperties": false,
+          "properties": {
+            "count": { "type": "integer", "minimum": 0, "description": "Console messages at level error seen while loading the route." },
+            "sample": {
+              "type": "array",
+              "maxItems": 5,
+              "items": { "type": "string", "minLength": 1, "maxLength": 500 },
+              "description": "The first few messages, shortened. At most 5."
+            }
+          }
+        },
+        "httpErrors": {
+          "type": "object",
+          "required": ["count4xx", "count5xx", "sample"],
+          "additionalProperties": false,
+          "properties": {
+            "count4xx": { "type": "integer", "minimum": 0, "description": "Responses with a 4xx status seen while loading the route." },
+            "count5xx": { "type": "integer", "minimum": 0, "description": "Responses with a 5xx status seen while loading the route." },
+            "sample": {
+              "type": "array",
+              "maxItems": 5,
+              "items": { "type": "string", "minLength": 1, "maxLength": 500 },
+              "description": "The first few failing requests, each as status, method and path (for example `404 GET /api/notes/9`). At most 5."
+            }
+          }
+        },
+        "loadMs": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 3600000,
+          "description": "Time to the load event, in milliseconds."
+        }
+      }
+    },
+    "uiFinding": {
+      "title": "VerificationUiFinding",
+      "type": "object",
+      "required": ["id", "severity", "route", "viewport", "summary", "evidence"],
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{64}$",
+          "description": "Stable id: lowercase hex SHA-256 of `route`, `viewport` and `summary` joined by single line feeds (UTF-8)."
+        },
+        "severity": {
+          "type": "string",
+          "enum": ["blocking", "advisory"],
+          "description": "`blocking`: the UI step does not pass while it stands. `advisory`: shown, never blocks."
+        },
+        "route": {
+          "type": "string",
+          "maxLength": 300,
+          "pattern": "^/([^/\\s#][^\\s#]*)?$",
+          "description": "The route `path` the finding is about."
+        },
+        "viewport": {
+          "type": "string",
+          "pattern": "^[a-z0-9][a-z0-9-]{0,39}$",
+          "description": "The viewport `name` the finding is about."
+        },
+        "summary": { "type": "string", "minLength": 1, "maxLength": 1000 },
+        "evidence": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 4000,
+          "description": "What the reviewer saw (on the screenshot, in the counts) that makes this a finding."
+        }
+      }
+    },
     "outcome": {
       "title": "VerificationOutcome",
       "type": "object",

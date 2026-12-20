@@ -16,6 +16,17 @@ Fixes/clarifications bump patch.
 
 ---
 
+## v0.89.0 - 2026-12-20
+
+**UI step in the verification job** (tag `v0.89.0`, local; the owner pushes). Fulfils demand `conventions-20261220-contracts-verification-ui-step`. Java, TypeScript and Python versions at 0.89.0. Additive (minor): both new fields are optional, so a request or result without them is exactly what it was at v0.88.0. Consumer-first: `agent-runner` and `factory` re-pin before any producer sends them.
+
+- **`agent-runner/verification.request`**: optional `steps.ui` (boolean, absent = not asked) and a `site` block, required exactly when `steps.ui` is true and refused otherwise. `site` = `url` (`http` on loopback only: `localhost`, `127.0.0.1` or `[::1]`, optional port and path, at most 300 characters, no user info, query or fragment), `viewports` (1-6, each `name`, `width`, `height`; the Factory sends `phone` 390x844 and `desktop` 1440x900), `routes` (1-20, each `path` starting with a single `/` and an optional `name`) and an optional `signIn` by reference only (`mode` `none` or `fixture-account`, plus the `fixture` name the job creates on the site; there is no property that could carry a password). The not-all-false rule now covers three steps: at least one of `test`, `review`, `ui` is true.
+- **`agent-runner/verification.result`**: optional `ui` block: `state` (`passed`, `failed`, `could-not-run`, `skipped`), `reason` (required unless `passed`), `screens[]` (at most 120; per viewport and route: `screenshot` {`ref`, `sha256`} by reference, `overflowPx` = scrollWidth minus clientWidth, `consoleErrors` {count, sample}, `httpErrors` {count4xx, count5xx, sample}, `loadMs`; samples at most 5 strings of 500 characters) and `findings[]` (at most 100; `id`, `severity` blocking or advisory, `route`, `viewport`, `summary`, `evidence`; `id` is the SHA-256 of route, viewport and summary joined by line feeds). Conditional rules (not enforced by the generated TypeScript and Python types): `passed` allows no blocking finding, `skipped` allows no screens and no findings.
+- **`outcome.pass` is unchanged**: the `ui` block does not enter it, and `outcome.blocking` and `outcome.advisory` still count only the code review's findings. A caller that asked for the UI step reads `ui` itself. Raised in the fulfilment report as an open choice.
+- Why: owner 2026-12-20, after a pre-release QA of meetreze found a broken phone layout and a lost AI draft that CI, tests and code review had all passed.
+- TypeScript (`verification-request.ts`, `verification-result.ts`, `dist`, `index.ts` exports `VerificationSite`, `VerificationViewport`, `VerificationRoute`, `VerificationUi`, `VerificationUiScreen`, `VerificationUiFinding`) and Python (`verification_request.py`, `verification_result.py`) regenerated; the TypeScript length-bounded arrays are written as plain arrays instead of tuple unions. Java has no binding for these schemas; only its version moved.
+- Tests: `tests/validate_verification.py` gains 56 request and 51 result cases (non-loopback url, `steps.ui` without `site`, oversized lists, credentials in `signIn`, screenshot bytes, and the valid shapes).
+
 ## v0.88.0 - 2026-12-18
 
 **Planner project delete shapes** (tag `v0.88.0`, local; the owner pushes). Fulfils demand `conventions-20261218-contracts-planner-project-delete`. Java, TypeScript and Python versions at 0.88.0. Additive (minor): two new schemas, nothing existing changes.

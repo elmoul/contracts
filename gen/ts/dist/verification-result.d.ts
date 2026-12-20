@@ -12,6 +12,8 @@
  *
  * **`outcome.tests`** is the receipt's `result`, or `skipped` when `steps.test` was false. A `not-declared` or `could-not-run` receipt is a gap and makes `pass` false.
  *
+ * **`ui`** is the optional answer to the request's UI step (`steps.ui`, added in v0.89.0; a request without it never gets one): screens at each viewport and route by reference, measured overflow, console and HTTP errors, and the reviewer's UI findings. It is not part of `pass`; see `$defs/ui`.
+ *
  * **`reason`** is required when the job `failed` or when `outcome.pass` is false, and says in one or two sentences which of the rules above did not hold.
  *
  * **Conditional rules in this schema** (`if`/`then`; generated TypeScript and Python types do not enforce them): `finished` requires a non-null `outcome`; `failed` requires `reason`; `outcome.pass: true` requires `tests` in (`passed`, `skipped`), `recordValid` true, `workspaceUntouched` true, `criteriaFailed` 0 and `blocking` 0; `outcome.pass: false` requires `reason`.
@@ -44,6 +46,7 @@ export type VerificationResult = {
      * Why the job failed or did not pass. Required when `state` is `failed` or `outcome.pass` is false.
      */
     reason?: string;
+    ui?: VerificationUi;
     /**
      * When the job started running; `null` while `queued`.
      */
@@ -218,6 +221,20 @@ export type VerificationCriterion = {
     evidence?: string;
 };
 export type VerificationOutcome = Outcome;
+/**
+ * The answer to the request's UI step (`steps.ui`): what the job saw when it looked at the served site at each viewport and route. Absent when the UI step was not asked (an old producer never sends it); present, possibly with state `skipped`, when it was.
+ *
+ * **`state`.** `passed`: every viewport and route was looked at, and nothing blocks (no `blocking` finding). `failed`: the site was looked at and something blocks, or a route could not be shown properly; `reason` says what. `could-not-run`: the look did not happen (the site did not answer, the browser did not start, sign-in with the fixture account failed); `reason` says why, and this is a gap, never a pass. `skipped`: the UI step was not asked or was not applicable; `screens` and `findings` are empty. `reason` is required unless `state` is `passed`.
+ *
+ * **`screens[]`** has one entry per viewport and route looked at (at most 120: 6 viewports by 20 routes). A screenshot is carried **by reference** (a path or an id the runner serves, plus its sha256), never as bytes. `overflowPx` is the horizontal overflow, `scrollWidth` minus `clientWidth` of the document, so 0 means nothing sticks out sideways; the measurement is the runner's, the reviewer cannot change it. Console errors and HTTP 4xx/5xx responses are counted, with a short sample each (at most 5 strings of 500 characters). `loadMs` is the time to the load event, in milliseconds; a route that never loaded reports the limit that expired.
+ *
+ * **`findings[]`** are the reviewer's UI findings, in the shape of the code review's findings (`id`, `severity`, `summary`, `evidence`) with `route` and `viewport` instead of `file`, `line` and `rule`. `id` is stable: the lowercase hex SHA-256 of `route`, `viewport` and `summary` joined by single line feeds (UTF-8, no other normalization). `viewport` is a viewport `name` of the request; `route` is a route `path`. At most 100.
+ *
+ * **Not part of `outcome.pass`.** The mechanical `pass` rule above is unchanged: the `ui` block never enters it, and `outcome.blocking` and `outcome.advisory` count only the code review's findings. A caller that asked for the UI step reads `ui.state` and the `ui.findings` itself; what a failed or blocking UI result refuses stays with each caller.
+ *
+ * **Conditional rules in this block** (`if`/`then`; generated TypeScript and Python types do not enforce them): `reason` is required unless `state` is `passed`; `passed` allows no `blocking` finding; `skipped` allows no screens and no findings.
+ */
+export type VerificationUi = Ui;
 export interface VerificationFinding {
     /**
      * Stable id: lowercase hex SHA-256 of `file`, `rule` and `summary` joined by single line feeds (UTF-8). The same file, rule and summary always give the same id; the line is not part of it.
@@ -284,4 +301,101 @@ export interface Outcome {
      * True only when tests passed or were not asked, `recordValid`, `workspaceUntouched`, `criteriaFailed` is 0 and `blocking` is 0.
      */
     pass: boolean;
+}
+export interface Ui {
+    state: "passed" | "failed" | "could-not-run" | "skipped";
+    /**
+     * One or two sentences on why. Required unless `state` is `passed`.
+     */
+    reason?: string;
+    /**
+     * @maxItems 120
+     */
+    screens: VerificationUiScreen[];
+    /**
+     * @maxItems 100
+     */
+    findings: VerificationUiFinding[];
+}
+/**
+ * What the job saw on one route at one viewport.
+ */
+export interface VerificationUiScreen {
+    /**
+     * The viewport `name` from the request.
+     */
+    viewport: string;
+    /**
+     * The route `path` from the request.
+     */
+    route: string;
+    screenshot: {
+        /**
+         * Where the image is: a path or an id `agent-runner` serves it under. Never the bytes.
+         */
+        ref: string;
+        /**
+         * Lowercase hex SHA-256 of the image bytes.
+         */
+        sha256: string;
+    };
+    /**
+     * Horizontal overflow in pixels: the document's `scrollWidth` minus `clientWidth`. 0 means none.
+     */
+    overflowPx: number;
+    consoleErrors: {
+        /**
+         * Console messages at level error seen while loading the route.
+         */
+        count: number;
+        /**
+         * The first few messages, shortened. At most 5.
+         *
+         * @maxItems 5
+         */
+        sample: [] | [string] | [string, string] | [string, string, string] | [string, string, string, string] | [string, string, string, string, string];
+    };
+    httpErrors: {
+        /**
+         * Responses with a 4xx status seen while loading the route.
+         */
+        count4xx: number;
+        /**
+         * Responses with a 5xx status seen while loading the route.
+         */
+        count5xx: number;
+        /**
+         * The first few failing requests, each as status, method and path (for example `404 GET /api/notes/9`). At most 5.
+         *
+         * @maxItems 5
+         */
+        sample: [] | [string] | [string, string] | [string, string, string] | [string, string, string, string] | [string, string, string, string, string];
+    };
+    /**
+     * Time to the load event, in milliseconds.
+     */
+    loadMs: number;
+}
+export interface VerificationUiFinding {
+    /**
+     * Stable id: lowercase hex SHA-256 of `route`, `viewport` and `summary` joined by single line feeds (UTF-8).
+     */
+    id: string;
+    /**
+     * `blocking`: the UI step does not pass while it stands. `advisory`: shown, never blocks.
+     */
+    severity: "blocking" | "advisory";
+    /**
+     * The route `path` the finding is about.
+     */
+    route: string;
+    /**
+     * The viewport `name` the finding is about.
+     */
+    viewport: string;
+    summary: string;
+    /**
+     * What the reviewer saw (on the screenshot, in the counts) that makes this a finding.
+     */
+    evidence: string;
 }

@@ -129,8 +129,8 @@ export type { CommandError } from "./command-error";
 // $refs, same duplication as noted above); the canonical exports are the owning modules.
 export type { TestReceipt, TestReceiptResult } from "./verification-test-receipt";
 export type { VerificationRecord, VerificationCriterion, VerificationFinding, VerificationReceiptRef } from "./verification-record";
-export type { VerificationRequest } from "./verification-request";
-export type { VerificationResult, VerificationOutcome } from "./verification-result";
+export type { VerificationRequest, VerificationSite, VerificationViewport, VerificationRoute } from "./verification-request";
+export type { VerificationResult, VerificationOutcome, VerificationUi, VerificationUiScreen, VerificationUiFinding } from "./verification-result";
 export type { ChecksReadResult, RequiredCheckState } from "./checks-read-result";
 // Launcher connection shapes (demand conventions-20261213-contracts-launcher-connection-shapes, Factory roadmap Phase 1 reduced).
 export type { LauncherConnection } from "./launcher-connection";

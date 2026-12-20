@@ -2,7 +2,7 @@
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "$id": "https://platform/contracts/agent-runner/verification.request",
   "title": "VerificationRequest",
-  "description": "The request a caller (Factory, later `demand-coordinator`) sends `agent-runner` to start the shared verification job on one commit: run the app's declared tests, have the reviewer role examine the commit against a promise, or both. Part of the shared verification job (Factory roadmap Phase 2, D166 point 4). Fulfils demand `conventions-20261212-contracts-verification-shapes`.\n\n**It carries no command, no prompt and no model.** The runner reads the declared test command from the app's `app.descriptor` (`commands.test`) at `commit`, and the reviewer's runtime, model and effort from its own reviewer role setting. A caller cannot choose either, which is the point: the same job gives the same kind of answer for every caller.\n\n**Idempotency.** `key` is caller-minted, 8-200 characters (same pattern as `runner.dispatch-request.dispatchKey`; a `<caller>-verification:<uuid>` token fits). Mint it once per intended verification and reuse it for every retry; a repeat with the same key and the same request replays the existing job, never a second one. The answer is `verification.result`, read by key.\n\n**Steps.** `steps.test` asks for the test receipt, `steps.review` for the reviewer's record. At least one is true.\n\n**Promise.** `promise.criteria[]` are the acceptance criteria the reviewer must give a status each; `plan` is the task's plan text when the promise is a Factory task, bounded at 20,000 characters.",
+  "description": "The request a caller (Factory, later `demand-coordinator`) sends `agent-runner` to start the shared verification job on one commit: run the app's declared tests, have the reviewer role examine the commit against a promise, or both. Part of the shared verification job (Factory roadmap Phase 2, D166 point 4). Fulfils demand `conventions-20261212-contracts-verification-shapes`.\n\n**It carries no command, no prompt and no model.** The runner reads the declared test command from the app's `app.descriptor` (`commands.test`) at `commit`, and the reviewer's runtime, model and effort from its own reviewer role setting. A caller cannot choose either, which is the point: the same job gives the same kind of answer for every caller.\n\n**Idempotency.** `key` is caller-minted, 8-200 characters (same pattern as `runner.dispatch-request.dispatchKey`; a `<caller>-verification:<uuid>` token fits). Mint it once per intended verification and reuse it for every retry; a repeat with the same key and the same request replays the existing job, never a second one. The answer is `verification.result`, read by key.\n\n**Steps.** `steps.test` asks for the test receipt, `steps.review` for the reviewer's record, and the optional `steps.ui` for a look at a served site at the viewports named in `site` (screens at phone and PC sizes). At least one of the three is true; `ui` absent means not asked. A request without `ui` is exactly what it was before v0.89.0.\n\n**UI step.** When `steps.ui` is true, `site` is required and says what to look at: `site.url` (loopback `http` only: `localhost`, `127.0.0.1` or `[::1]`, optional port and path; it is the task's review environment, never a public address), `site.viewports[]` (1-6, each `name`, `width`, `height` in CSS pixels; the Factory sends `phone` 390x844 and `desktop` 1440x900; names are unique within the request, which JSON Schema cannot check), `site.routes[]` (1-20 paths to visit, each starting with a single `/`, with an optional `name`; one screen is taken per viewport and route) and the optional `site.signIn`, which is **by reference only**: `mode` is `none` (the default when `signIn` is absent) or `fixture-account`, in which case `fixture` names a fixture account that the job itself creates on that site. The request never carries a password, a token or a cookie, and the schema has no property that could hold one. When `steps.ui` is not true, `site` is absent. The answer is the `ui` block of `verification.result`.\n\n**Conditional rules in this schema** (`if`/`then`; generated TypeScript and Python types do not enforce them): `steps.ui` true requires `site`; `site` is refused unless `steps.ui` is true; `signIn.mode` `fixture-account` requires `fixture` and `none` refuses it.\n\n**Promise.** `promise.criteria[]` are the acceptance criteria the reviewer must give a status each; `plan` is the task's plan text when the promise is a Factory task, bounded at 20,000 characters.",
   "type": "object",
   "required": ["key", "repository", "commit", "promise", "steps", "correlation"],
   "additionalProperties": false,
@@ -66,13 +66,15 @@
       "additionalProperties": false,
       "properties": {
         "test": { "type": "boolean", "description": "Run the declared test command and produce a test receipt." },
-        "review": { "type": "boolean", "description": "Run the reviewer role and produce a verification record." }
+        "review": { "type": "boolean", "description": "Run the reviewer role and produce a verification record." },
+        "ui": { "type": "boolean", "description": "Look at the served site in `site` at each viewport and produce the `ui` block of the result. Absent means not asked; when true, `site` is required." }
       },
       "not": {
         "required": ["test", "review"],
-        "properties": { "test": { "const": false }, "review": { "const": false } }
+        "properties": { "test": { "const": false }, "review": { "const": false }, "ui": { "not": { "const": true } } }
       }
     },
+    "site": { "$ref": "#/$defs/site" },
     "correlation": {
       "type": "object",
       "additionalProperties": false,
@@ -88,6 +90,106 @@
           "minLength": 1,
           "maxLength": 200,
           "description": "The Factory task this verification is for, when there is one."
+        }
+      }
+    }
+  },
+  "allOf": [
+    {
+      "if": {
+        "properties": { "steps": { "type": "object", "properties": { "ui": { "const": true } }, "required": ["ui"] } },
+        "required": ["steps"]
+      },
+      "then": { "required": ["site"] },
+      "else": { "not": { "required": ["site"] } }
+    }
+  ],
+  "$defs": {
+    "site": {
+      "title": "VerificationSite",
+      "description": "The served site the UI step looks at. Required when `steps.ui` is true, refused otherwise.",
+      "type": "object",
+      "required": ["url", "viewports", "routes"],
+      "additionalProperties": false,
+      "properties": {
+        "url": {
+          "type": "string",
+          "maxLength": 300,
+          "pattern": "^http://(localhost|127\\.0\\.0\\.1|\\[::1\\])(:[0-9]{1,5})?(/[^\\s?#]*)?$",
+          "description": "Where the site is served: `http` on loopback only (`localhost`, `127.0.0.1` or `[::1]`), an optional port, an optional path. No user info, query or fragment, and no other host: the job looks at the task's review environment, never at a public address."
+        },
+        "viewports": {
+          "type": "array",
+          "minItems": 1,
+          "maxItems": 6,
+          "items": { "$ref": "#/$defs/viewport" },
+          "description": "The screen sizes to look at, one screen per viewport and route. The Factory sends `phone` 390x844 and `desktop` 1440x900. `name` is unique within the list."
+        },
+        "routes": {
+          "type": "array",
+          "minItems": 1,
+          "maxItems": 20,
+          "items": { "$ref": "#/$defs/route" },
+          "description": "The paths to visit on the site, in order. `path` is unique within the list."
+        },
+        "signIn": {
+          "type": "object",
+          "required": ["mode"],
+          "additionalProperties": false,
+          "description": "How the job gets past a sign-in screen, by reference only. Absent means `none`. There is no property for a password, token or cookie, by design.",
+          "properties": {
+            "mode": {
+              "type": "string",
+              "enum": ["none", "fixture-account"],
+              "description": "`none`: visit as an anonymous visitor. `fixture-account`: the job creates the account named in `fixture` on the site and signs in with it."
+            },
+            "fixture": {
+              "type": "string",
+              "pattern": "^[a-z0-9][a-z0-9._-]{0,79}$",
+              "description": "The name of the fixture account the job creates on the site. A name only, never a credential. Required when `mode` is `fixture-account`, refused when it is `none`."
+            }
+          },
+          "allOf": [
+            {
+              "if": { "properties": { "mode": { "const": "fixture-account" } }, "required": ["mode"] },
+              "then": { "required": ["fixture"] },
+              "else": { "not": { "required": ["fixture"] } }
+            }
+          ]
+        }
+      }
+    },
+    "viewport": {
+      "title": "VerificationViewport",
+      "type": "object",
+      "required": ["name", "width", "height"],
+      "additionalProperties": false,
+      "properties": {
+        "name": {
+          "type": "string",
+          "pattern": "^[a-z0-9][a-z0-9-]{0,39}$",
+          "description": "Short lowercase name (`phone`, `desktop`); the result refers to a viewport by it."
+        },
+        "width": { "type": "integer", "minimum": 200, "maximum": 4000, "description": "Viewport width in CSS pixels." },
+        "height": { "type": "integer", "minimum": 200, "maximum": 4000, "description": "Viewport height in CSS pixels." }
+      }
+    },
+    "route": {
+      "title": "VerificationRoute",
+      "type": "object",
+      "required": ["path"],
+      "additionalProperties": false,
+      "properties": {
+        "path": {
+          "type": "string",
+          "maxLength": 300,
+          "pattern": "^/([^/\\s#][^\\s#]*)?$",
+          "description": "A path on the site, starting with a single `/` (a leading `//` would name another host and is refused), optionally with a query; no fragment, no whitespace."
+        },
+        "name": {
+          "type": "string",
+          "pattern": "^[a-z0-9][a-z0-9-]{0,39}$",
+          "description": "Optional short name for the route (`home`, `settings`), for readable reports."
         }
       }
     }
