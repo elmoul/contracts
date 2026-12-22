@@ -138,6 +138,9 @@ export type { LauncherConnectionTest } from "./launcher-connection-test";
 export type { LauncherConnectionRun } from "./launcher-connection-run";
 export type { LauncherBranchStatus } from "./launcher-branch-status";
 export type { LauncherPublicationReceipt, PublishDiscardReceipt, MergeReceipt, ReleaseMergeReceipt, ReleaseTagReceipt } from "./launcher-publication-receipt";
+// Phase 7 production setup (demand conventions-20261222-contracts-phase7-provider-accounts-and-setup-receipts).
+export type { LauncherProviderAccount } from "./launcher-provider-account";
+export type { LauncherSetupReceipt } from "./launcher-setup-receipt";
 
 // app.descriptor (app.yaml) — distinct from app.manifest.
 export type { AppDescriptor, AppReleaseServerSettings } from "./app-descriptor";

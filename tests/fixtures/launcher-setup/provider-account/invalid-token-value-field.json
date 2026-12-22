@@ -1,0 +1,11 @@
+{
+  "name": "vercel-main",
+  "kind": "vercel",
+  "vercel": {
+    "tokenFile": "C:/Users/owner/.secrets/vercel.token",
+    "team": "moulworks",
+    "token": "xxxxxxxxxxxxxxxxxxxxxxxx"
+  },
+  "createdAt": "2026-12-22T10:00:00Z",
+  "updatedAt": "2026-12-22T10:00:00Z"
+}

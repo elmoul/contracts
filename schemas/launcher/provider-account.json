@@ -1,0 +1,159 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://platform/contracts/launcher/provider-account",
+  "title": "LauncherProviderAccount",
+  "description": "One production provider account kept by `launcher` (`launcher.provider-account/1`): the Vercel, Porkbun or VPS access the setup commands (`launcher.setup-receipt`) use. Phase 7, production setup without hand steps (D174). Fulfils demand `conventions-20261222-contracts-phase7-provider-accounts-and-setup-receipts`.\n\n**No secret value ever appears in this record.** It holds references and public facts only. `tokenFile`, `apiKeyFile`, `secretKeyFile`, `registryTokenFile` and `sshKey` are absolute paths of files on the launcher's host, outside any repository; the launcher reads them at the moment of use. Nothing here may carry a token, an API key, a password, a private key or a key passphrase, and a reader that finds one must treat the record as invalid. Every object is closed, so there is no field to put a value in.\n\n**One block per kind.** `kind` names the provider, and the record carries exactly the block of the same name (`vercel`, `porkbun` or `vps`), never another kind's.\n\n**Test.** `testedAt` and `lastTest` are absent when the account was never tested. `lastTest.line` is one line for the owner and never contains a secret value; the schema can only bound it, so the producer must scrub it.\n\n**Conditional rules in this schema** (`allOf` of `if`/`then`; generated TypeScript, Python and Java types do not enforce them): `kind` requires its own block and refuses the other two.",
+  "type": "object",
+  "required": ["name", "kind", "createdAt", "updatedAt"],
+  "additionalProperties": false,
+  "properties": {
+    "name": {
+      "type": "string",
+      "pattern": "^[a-z][a-z0-9-]*$",
+      "maxLength": 64,
+      "description": "The account's name in the launcher's provider store."
+    },
+    "kind": {
+      "type": "string",
+      "enum": ["vercel", "porkbun", "vps"],
+      "description": "Which provider the account belongs to."
+    },
+    "vercel": {
+      "type": "object",
+      "description": "Present exactly when `kind` is `vercel`.",
+      "required": ["tokenFile"],
+      "additionalProperties": false,
+      "properties": {
+        "tokenFile": {
+          "type": "string",
+          "maxLength": 1024,
+          "pattern": "^(/|[A-Za-z]:[\\\\/])[^\\r\\n]*$",
+          "description": "Absolute path of the file holding the Vercel token. The path only, never the token."
+        },
+        "team": {
+          "type": "string",
+          "maxLength": 64,
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9_-]*$",
+          "description": "The Vercel team's slug or id (public). Absent for a personal account."
+        }
+      }
+    },
+    "porkbun": {
+      "type": "object",
+      "description": "Present exactly when `kind` is `porkbun`.",
+      "required": ["apiKeyFile", "secretKeyFile", "allowedDomains"],
+      "additionalProperties": false,
+      "properties": {
+        "apiKeyFile": {
+          "type": "string",
+          "maxLength": 1024,
+          "pattern": "^(/|[A-Za-z]:[\\\\/])[^\\r\\n]*$",
+          "description": "Absolute path of the file holding the Porkbun API key. The path only, never the key."
+        },
+        "secretKeyFile": {
+          "type": "string",
+          "maxLength": 1024,
+          "pattern": "^(/|[A-Za-z]:[\\\\/])[^\\r\\n]*$",
+          "description": "Absolute path of the file holding the Porkbun secret API key. The path only, never the key."
+        },
+        "allowedDomains": {
+          "type": "array",
+          "minItems": 1,
+          "uniqueItems": true,
+          "description": "The domains the setup commands may write records under. A name outside all of them is never written.",
+          "items": {
+            "type": "string",
+            "maxLength": 253,
+            "pattern": "^([a-z0-9]([a-z0-9-]{0,61}[a-z0-9])?\\.)+[a-z][a-z0-9-]{0,61}[a-z0-9]$"
+          }
+        }
+      }
+    },
+    "vps": {
+      "type": "object",
+      "description": "Present exactly when `kind` is `vps`.",
+      "required": ["host", "user", "sshKey", "registryTokenFile", "proxy"],
+      "additionalProperties": false,
+      "properties": {
+        "host": {
+          "type": "string",
+          "maxLength": 253,
+          "pattern": "^[a-z0-9]([a-z0-9-]*[a-z0-9])?(\\.[a-z0-9]([a-z0-9-]*[a-z0-9])?)*$",
+          "description": "The server's host name or IPv4 address: no user, port, scheme or path."
+        },
+        "user": {
+          "type": "string",
+          "maxLength": 32,
+          "pattern": "^[a-z_][a-z0-9_-]*$",
+          "description": "The deploy user ssh logs in as."
+        },
+        "sshKey": {
+          "type": "string",
+          "maxLength": 1024,
+          "pattern": "^(/|[A-Za-z]:[\\\\/])[^\\r\\n]*$",
+          "description": "Absolute path of the SSH private key file on the launcher's host. The path only, never the key."
+        },
+        "registryTokenFile": {
+          "type": "string",
+          "maxLength": 1024,
+          "pattern": "^(/|[A-Za-z]:[\\\\/])[^\\r\\n]*$",
+          "description": "Absolute path, on the launcher's host, of the file holding a read-only package token for the VPS's registry login. The path only, never the token."
+        },
+        "proxy": {
+          "type": "object",
+          "description": "The shared reverse proxy on the server.",
+          "required": ["sitesDir", "network"],
+          "additionalProperties": false,
+          "properties": {
+            "sitesDir": {
+              "type": "string",
+              "maxLength": 1024,
+              "pattern": "^/[^\\r\\n]*$",
+              "description": "Absolute path on the VPS of the directory holding one site file per app."
+            },
+            "network": {
+              "type": "string",
+              "maxLength": 64,
+              "pattern": "^[A-Za-z0-9][A-Za-z0-9_.-]*$",
+              "description": "Name of the Docker network the proxy and the apps share."
+            }
+          }
+        }
+      }
+    },
+    "createdAt": { "type": "string", "format": "date-time", "description": "When the record was first stored." },
+    "updatedAt": { "type": "string", "format": "date-time", "description": "When the record last changed." },
+    "testedAt": { "type": "string", "format": "date-time", "description": "When the last Test finished. Absent when never tested." },
+    "lastTest": {
+      "type": "object",
+      "description": "Outcome of the last Test. Absent when never tested.",
+      "required": ["ok", "at", "line"],
+      "additionalProperties": false,
+      "properties": {
+        "ok": { "type": "boolean", "description": "Whether the Test passed." },
+        "at": { "type": "string", "format": "date-time", "description": "When the Test finished." },
+        "line": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 300,
+          "pattern": "^[^\\r\\n]*$",
+          "description": "One line saying what the Test found, scrubbed. Never a secret value."
+        }
+      }
+    }
+  },
+  "allOf": [
+    {
+      "if": { "properties": { "kind": { "const": "vercel" } }, "required": ["kind"] },
+      "then": { "required": ["vercel"], "not": { "anyOf": [{ "required": ["porkbun"] }, { "required": ["vps"] }] } }
+    },
+    {
+      "if": { "properties": { "kind": { "const": "porkbun" } }, "required": ["kind"] },
+      "then": { "required": ["porkbun"], "not": { "anyOf": [{ "required": ["vercel"] }, { "required": ["vps"] }] } }
+    },
+    {
+      "if": { "properties": { "kind": { "const": "vps" } }, "required": ["kind"] },
+      "then": { "required": ["vps"], "not": { "anyOf": [{ "required": ["vercel"] }, { "required": ["porkbun"] }] } }
+    }
+  ]
+}

@@ -1,0 +1,9 @@
+{
+  "app": "foodex",
+  "command": "dns-records",
+  "mode": "plan",
+  "steps": [],
+  "ok": true,
+  "reason": "Done.",
+  "writes": []
+}

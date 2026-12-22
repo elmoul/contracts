@@ -43,6 +43,7 @@ VALIDATORS = [
     "validate_verification.py",
     "validate_hexagon_commands.py",
     "validate_launcher_connection.py",
+    "validate_launcher_setup.py",
     "validate_release_record.py",
     "validate_observe.py",
     "validate_conception.py",

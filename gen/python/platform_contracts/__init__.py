@@ -73,6 +73,8 @@ from platform_contracts.launcher import (
     connection_run as launcher_connection_run,
     branch_status as launcher_branch_status,
     publication_receipt as launcher_publication_receipt,
+    provider_account as launcher_provider_account,
+    setup_receipt as launcher_setup_receipt,
 )
 from platform_contracts.observe import observe_finding, owner_notice
 from platform_contracts.youtrack import (
@@ -196,6 +198,8 @@ __all__ = [
     "launcher_connection_run",
     "launcher_branch_status",
     "launcher_publication_receipt",
+    "launcher_provider_account",
+    "launcher_setup_receipt",
     "planner_project",
     "planner_model",
     "planner_plan_request",

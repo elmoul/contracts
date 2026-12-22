@@ -1,0 +1,18 @@
+{
+  "app": "foodex",
+  "command": "dns-records",
+  "mode": "plan",
+  "steps": [
+    {
+      "action": "create-record",
+      "target": "foodex.moulworks.com",
+      "secret": false,
+      "current": "absent",
+      "wanted": "CNAME cname.vercel-dns.com"
+    }
+  ],
+  "ok": true,
+  "code": "ok",
+  "reason": "1 record to create.",
+  "writes": []
+}

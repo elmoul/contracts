@@ -86,6 +86,8 @@ export type { LauncherConnectionTest } from "./launcher-connection-test";
 export type { LauncherConnectionRun } from "./launcher-connection-run";
 export type { LauncherBranchStatus } from "./launcher-branch-status";
 export type { LauncherPublicationReceipt, PublishDiscardReceipt, MergeReceipt, ReleaseMergeReceipt, ReleaseTagReceipt } from "./launcher-publication-receipt";
+export type { LauncherProviderAccount } from "./launcher-provider-account";
+export type { LauncherSetupReceipt } from "./launcher-setup-receipt";
 export type { AppDescriptor, AppReleaseServerSettings } from "./app-descriptor";
 export type { PlannerBriefProjectRequest } from "./planner-brief-project-request";
 export type { PlannerBriefProjectResponse } from "./planner-brief-project-response";

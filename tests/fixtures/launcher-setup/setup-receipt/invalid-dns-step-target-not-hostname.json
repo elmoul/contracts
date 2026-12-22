@@ -1,0 +1,16 @@
+{
+  "app": "foodex",
+  "command": "dns-records",
+  "mode": "plan",
+  "steps": [
+    {
+      "action": "create-record",
+      "target": "all records",
+      "secret": false
+    }
+  ],
+  "ok": true,
+  "code": "ok",
+  "reason": "Done.",
+  "writes": []
+}

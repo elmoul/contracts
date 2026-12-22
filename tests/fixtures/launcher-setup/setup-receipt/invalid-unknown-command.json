@@ -1,0 +1,10 @@
+{
+  "app": "foodex",
+  "command": "delete-server",
+  "mode": "plan",
+  "steps": [],
+  "ok": true,
+  "code": "ok",
+  "reason": "Done.",
+  "writes": []
+}

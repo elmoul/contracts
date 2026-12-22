@@ -1,0 +1,26 @@
+{
+  "app": "foodex",
+  "command": "vps-app-setup",
+  "mode": "plan",
+  "steps": [
+    {
+      "action": "generate-secret",
+      "target": "DB_PASSWORD",
+      "secret": true,
+      "result": "set"
+    },
+    {
+      "action": "grant-package-write",
+      "target": "ghcr.io/elmoul/foodex",
+      "secret": false,
+      "ownerStep": {
+        "instruction": "Give the foodex repository write access to the package.",
+        "link": "https://github.com/users/elmoul/packages/container/foodex/settings"
+      }
+    }
+  ],
+  "ok": true,
+  "code": "ok",
+  "reason": "Done.",
+  "writes": []
+}

@@ -1,0 +1,22 @@
+{
+  "app": "foodex",
+  "command": "vps-app-setup",
+  "mode": "apply",
+  "steps": [
+    {
+      "action": "registry-login",
+      "target": "ghcr.io",
+      "secret": false,
+      "result": "failed"
+    },
+    {
+      "action": "generate-secret",
+      "target": "DB_PASSWORD",
+      "secret": true
+    }
+  ],
+  "ok": false,
+  "code": "registry-login-failed",
+  "reason": "The registry refused the login.",
+  "writes": []
+}

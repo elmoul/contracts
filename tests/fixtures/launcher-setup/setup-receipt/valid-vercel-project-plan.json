@@ -1,0 +1,23 @@
+{
+  "app": "foodex",
+  "command": "vercel-project",
+  "mode": "plan",
+  "steps": [
+    {
+      "action": "create-project",
+      "target": "foodex",
+      "secret": false
+    },
+    {
+      "action": "attach-domain",
+      "target": "foodex.moulworks.com",
+      "secret": false,
+      "current": "not attached",
+      "wanted": "attached"
+    }
+  ],
+  "ok": true,
+  "code": "ok",
+  "reason": "Done.",
+  "writes": []
+}

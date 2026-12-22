@@ -1,0 +1,10 @@
+{
+  "app": "foodex",
+  "command": "dns-records",
+  "mode": "plan",
+  "steps": [],
+  "ok": false,
+  "code": "domain-not-allowed",
+  "reason": "The hostname is under no allowed domain.",
+  "writes": []
+}

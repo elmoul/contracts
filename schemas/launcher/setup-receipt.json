@@ -1,0 +1,184 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://platform/contracts/launcher/setup-receipt",
+  "title": "LauncherSetupReceipt",
+  "description": "The plan or the receipt of one production setup command `launcher` runs for one app (`launcher.setup-receipt/1`): `dns-records`, `vercel-project`, `github-secrets` or `vps-app-setup`. One envelope for all four, plan and apply. Phase 7, production setup without hand steps (D174). Fulfils demand `conventions-20261222-contracts-phase7-provider-accounts-and-setup-receipts`.\n\n**Plan and apply.** `mode: plan` says what apply would do and writes nothing, so `writes` is empty. `mode: apply` lists in `writes` every write that was made, including those made before a failure. `ok`, `code` and `reason` give the outcome: `code` is a stable short code, `reason` one line.\n\n**No secret value ever appears.** A step about a secret has `secret: true`: its `target` is the secret's name, it has no `current` and no `wanted`, and its `result` is `set` or `kept` (in a plan: what apply would do), never the value. `result` is required on such a step when `ok` is true and the step is not the owner's. `reason`, `current`, `wanted` and `result` are scrubbed one-line text; no field may carry a token, a key or a password.\n\n**Owner steps.** Something no provider API can do is a step carrying `ownerStep` (what to do and a direct link). The launcher never performs it.\n\n**Hostnames.** On `dns-records`, every step `target` and write `target` is a host name, and names only the app's own hostnames. The schema checks the shape; that the name belongs to the app is the launcher's rule.\n\n**Conditional rules in this schema** (`if`/`then`; generated TypeScript, Python and Java types do not enforce them): `mode: plan` has empty `writes`; a `secret: true` step has no `current` or `wanted`, a name as `target` and `result` `set` or `kept`; `ok: true` requires `result` on every secret step that is not an owner step; `dns-records` targets are host names.",
+  "type": "object",
+  "required": ["app", "command", "mode", "steps", "ok", "code", "reason", "writes"],
+  "additionalProperties": false,
+  "properties": {
+    "app": {
+      "type": "string",
+      "pattern": "^[a-z][a-z0-9-]+$",
+      "description": "The app's name (`app.descriptor` `name`)."
+    },
+    "command": {
+      "type": "string",
+      "enum": ["dns-records", "vercel-project", "github-secrets", "vps-app-setup"],
+      "description": "Which setup command ran."
+    },
+    "mode": {
+      "type": "string",
+      "enum": ["plan", "apply"],
+      "description": "`plan` writes nothing; `apply` performs the plan."
+    },
+    "steps": {
+      "type": "array",
+      "description": "The command's steps, in order. Empty when the command was refused before it had any.",
+      "items": {
+        "type": "object",
+        "required": ["action", "target", "secret"],
+        "additionalProperties": false,
+        "properties": {
+          "action": {
+            "type": "string",
+            "maxLength": 64,
+            "pattern": "^[a-z][a-z0-9-]*$",
+            "description": "What the step does, as a short slug."
+          },
+          "target": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 300,
+            "pattern": "^[^\\r\\n]*$",
+            "description": "What it acts on: a host name, a secret or variable name, a file or directory."
+          },
+          "secret": {
+            "type": "boolean",
+            "description": "True when the step is about a secret value. Always stated, so a secret step is never taken for a plain one."
+          },
+          "current": {
+            "type": "string",
+            "maxLength": 500,
+            "pattern": "^[^\\r\\n]*$",
+            "description": "What is there now. Never on a secret step."
+          },
+          "wanted": {
+            "type": "string",
+            "maxLength": 500,
+            "pattern": "^[^\\r\\n]*$",
+            "description": "What should be there. Never on a secret step."
+          },
+          "result": {
+            "type": "string",
+            "maxLength": 300,
+            "pattern": "^[^\\r\\n]*$",
+            "description": "What happened to the step. `set` or `kept` on a secret step."
+          },
+          "ownerStep": {
+            "type": "object",
+            "description": "Present when the owner must do this step by hand.",
+            "required": ["instruction", "link"],
+            "additionalProperties": false,
+            "properties": {
+              "instruction": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 300,
+                "pattern": "^[^\\r\\n]*$",
+                "description": "One line saying what to do."
+              },
+              "link": {
+                "type": "string",
+                "maxLength": 500,
+                "pattern": "^https://[^\\s/?#@]+([/?#]\\S*)?$",
+                "description": "Direct link to the page where it is done. No user info in the URL."
+              }
+            }
+          }
+        },
+        "if": { "properties": { "secret": { "const": true } }, "required": ["secret"] },
+        "then": {
+          "not": { "anyOf": [{ "required": ["current"] }, { "required": ["wanted"] }] },
+          "properties": {
+            "target": { "pattern": "^[A-Za-z_][A-Za-z0-9_.-]{0,99}$" },
+            "result": { "enum": ["set", "kept"] }
+          }
+        }
+      }
+    },
+    "ok": { "type": "boolean", "description": "Whether the command succeeded." },
+    "code": {
+      "type": "string",
+      "maxLength": 64,
+      "pattern": "^[a-z0-9][a-z0-9_-]*$",
+      "description": "Stable short code of the outcome, for a caller to act on."
+    },
+    "reason": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 300,
+      "pattern": "^[^\\r\\n]*$",
+      "description": "One line saying what happened, scrubbed."
+    },
+    "writes": {
+      "type": "array",
+      "description": "Every write made. Empty on a plan.",
+      "items": {
+        "type": "object",
+        "required": ["what", "target", "at"],
+        "additionalProperties": false,
+        "properties": {
+          "what": {
+            "type": "string",
+            "maxLength": 64,
+            "pattern": "^[a-z][a-z0-9-]*$",
+            "description": "The kind of write, as a short slug."
+          },
+          "target": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 300,
+            "pattern": "^[^\\r\\n]*$",
+            "description": "What was written: a host name, a secret or variable name, a file."
+          },
+          "at": { "type": "string", "format": "date-time", "description": "When the write was made." }
+        }
+      }
+    }
+  },
+  "allOf": [
+    {
+      "if": { "properties": { "mode": { "const": "plan" } }, "required": ["mode"] },
+      "then": { "properties": { "writes": { "maxItems": 0 } } }
+    },
+    {
+      "if": { "properties": { "ok": { "const": true } }, "required": ["ok"] },
+      "then": {
+        "properties": {
+          "steps": {
+            "items": {
+              "if": {
+                "properties": { "secret": { "const": true } },
+                "required": ["secret"],
+                "not": { "required": ["ownerStep"] }
+              },
+              "then": { "required": ["result"] }
+            }
+          }
+        }
+      }
+    },
+    {
+      "if": { "properties": { "command": { "const": "dns-records" } }, "required": ["command"] },
+      "then": {
+        "properties": {
+          "steps": {
+            "items": {
+              "properties": {
+                "target": { "pattern": "^([a-z0-9]([a-z0-9-]{0,61}[a-z0-9])?\\.)+[a-z][a-z0-9-]{0,61}[a-z0-9]$" }
+              }
+            }
+          },
+          "writes": {
+            "items": {
+              "properties": {
+                "target": { "pattern": "^([a-z0-9]([a-z0-9-]{0,61}[a-z0-9])?\\.)+[a-z][a-z0-9-]{0,61}[a-z0-9]$" }
+              }
+            }
+          }
+        }
+      }
+    }
+  ]
+}

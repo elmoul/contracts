@@ -1,0 +1,20 @@
+{
+  "app": "foodex",
+  "command": "vps-app-setup",
+  "mode": "plan",
+  "steps": [
+    {
+      "action": "grant-package-write",
+      "target": "ghcr.io/elmoul/foodex",
+      "secret": false,
+      "ownerStep": {
+        "instruction": "Do it.",
+        "link": "http://example.com"
+      }
+    }
+  ],
+  "ok": true,
+  "code": "ok",
+  "reason": "Done.",
+  "writes": []
+}

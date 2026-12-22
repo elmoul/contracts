@@ -16,6 +16,17 @@ Fixes/clarifications bump patch.
 
 ---
 
+## v0.90.0 - 2026-12-22
+
+**Phase 7: provider accounts and setup receipts** (version 0.90.0, not tagged, not pushed). Fulfils demand `conventions-20261222-contracts-phase7-provider-accounts-and-setup-receipts`. Java, TypeScript and Python versions at 0.90.0. Additive (minor): two new schemas, nothing existing changes.
+
+- **Added** `launcher/provider-account` (`launcher.provider-account/1`, closed): `name`, `kind` (`vercel`, `porkbun`, `vps`), exactly the block named after the kind (`vercel` {`tokenFile`, `team?`}; `porkbun` {`apiKeyFile`, `secretKeyFile`, `allowedDomains`}; `vps` {`host`, `user`, `sshKey`, `registryTokenFile`, `proxy` {`sitesDir`, `network`}}), `createdAt`, `updatedAt`, `testedAt?`, `lastTest?` {`ok`, `at`, `line`}. Secrets are file paths only; no field takes a value.
+- **Added** `launcher/setup-receipt` (`launcher.setup-receipt/1`, closed): one envelope for the plan and the receipt of `dns-records`, `vercel-project`, `github-secrets` and `vps-app-setup`: `app`, `command`, `mode`, `steps[]` {`action`, `target`, `secret`, `current?`, `wanted?`, `result?`, `ownerStep?` {`instruction`, `link`}}, `ok`, `code`, `reason`, `writes[]` {`what`, `target`, `at`}. A secret step carries a name and `set` or `kept`, never a value; a plan has no writes; `dns-records` targets are host names.
+- Beyond the demand's field list: the required `secret` flag (what lets the schema refuse a value on a secret step) and the optional `ownerStep` (the launcher, factory and dashboard Phase 7 demands need owner steps with links).
+- Conditional rules are not enforced by the generated TypeScript, Python and Java types.
+- Bindings: Java package `io.platform.contracts.launchersetup`; TypeScript `LauncherProviderAccount`, `LauncherSetupReceipt`; Python `platform_contracts.launcher.provider_account`, `.setup_receipt`.
+- Tests: `tests/validate_launcher_setup.py` with examples under `tests/fixtures/launcher-setup/`, wired into `tests/run_all.py`.
+
 ## v0.89.0 - 2026-12-20
 
 **UI step in the verification job** (tag `v0.89.0`, local; the owner pushes). Fulfils demand `conventions-20261220-contracts-verification-ui-step`. Java, TypeScript and Python versions at 0.89.0. Additive (minor): both new fields are optional, so a request or result without them is exactly what it was at v0.88.0. Consumer-first: `agent-runner` and `factory` re-pin before any producer sends them.
