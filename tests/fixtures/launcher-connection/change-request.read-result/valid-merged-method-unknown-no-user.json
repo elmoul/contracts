@@ -1,0 +1,23 @@
+{
+  "app": "client-app",
+  "branch": "feature/APP-12-export",
+  "forge": {
+    "kind": "gitlab",
+    "host": "gitlab.client.example"
+  },
+  "readable": true,
+  "number": 12,
+  "url": "https://gitlab.client.example/team/client-app/-/merge_requests/12",
+  "state": "merged",
+  "headSha": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+  "pipeline": {
+    "state": "success"
+  },
+  "reviewComments": [],
+  "truncated": false,
+  "merged": {
+    "at": "2026-12-23T10:00:00Z",
+    "method": "unknown",
+    "commit": "cccccccccccccccccccccccccccccccccccccccc"
+  }
+}

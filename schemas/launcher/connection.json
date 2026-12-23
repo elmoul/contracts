@@ -2,7 +2,7 @@
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "$id": "https://platform/contracts/launcher/connection",
   "title": "LauncherConnection",
-  "description": "One client connection record kept by `launcher` (`launcher.connection/1`): who an app's commits are made as, and which forge account and SSH key the owner expects to push with. Factory roadmap Phase 1 reduced (D166, D127 extension 2026-12-10). Fulfils demand `conventions-20261213-contracts-launcher-connection-shapes`.\n\n**No secret value ever appears in this record.** `sshKey` is the absolute path of a key file on the launcher's host, never the key. `readToken.path` is the absolute path of a file outside any repository, a reference and never the token. Nothing here may carry a password, a token, a private key or a key passphrase, and a reader that finds one must treat the record as invalid.\n\n**`name`** is the value an app puts in `app.descriptor` `code.credential` to select this connection.\n\n**Complete.** `identity` (name and e-mail, both required once present), `sshKey` and `attribution` are all optional in the record so an incomplete connection can be stored and shown; `complete` is derived and is true only when `identity`, `sshKey` and `attribution` are all present. `attribution` has no default: absent means the connection is incomplete. `named` means commits carry the connection's identity as author and committer with the agent named in the trailer; `not-named` means they carry the identity alone. A run on an app that names an incomplete connection is refused (see `launcher.connection-run`).\n\n**Source.** `connections` is a record created through the launcher's connection store; `legacy-credentials` is one derived from the older `credentials.json` entry of the same name, which carries no identity, so it is never complete until the owner completes it.\n\nForges with a port in the host name, and HTTPS token access, are out of scope: `forge.host` is a lowercase DNS name without a port.\n\n**Legacy entries (v0.75.1).** `forge` and `account` are required only when `source` is `connections` or `complete` is true. A `legacy-credentials` record with `complete` false carries only `name`, `sshKey`, `complete`, `source`, `createdAt` and `updatedAt`: the older `credentials.json` entry has a name and a key path and nothing else, and the launcher must not invent a forge or an account for it.\n\n**Conditional rules in this schema** (`allOf` of `if`/`then`; generated TypeScript, Python and Java types do not enforce them): `complete: true` requires `identity`, `sshKey` and `attribution`; `source: connections` or `complete: true` requires `forge` and `account`.",
+  "description": "One client connection record kept by `launcher` (`launcher.connection/1`): who an app's commits are made as, and which forge account and SSH key the owner expects to push with. Factory roadmap Phase 1 reduced (D166, D127 extension 2026-12-10). Fulfils demand `conventions-20261213-contracts-launcher-connection-shapes`.\n\n**No secret value ever appears in this record.** `sshKey` is the absolute path of a key file on the launcher's host, never the key. `readToken.path` and `openToken.path` are each the absolute path of a file outside any repository, a reference and never the token. Nothing here may carry a password, a token, a private key or a key passphrase, and a reader that finds one must treat the record as invalid.\n\n**`name`** is the value an app puts in `app.descriptor` `code.credential` to select this connection.\n\n**Complete.** `identity` (name and e-mail, both required once present), `sshKey` and `attribution` are all optional in the record so an incomplete connection can be stored and shown; `complete` is derived and is true only when `identity`, `sshKey` and `attribution` are all present. `attribution` has no default: absent means the connection is incomplete. `named` means commits carry the connection's identity as author and committer with the agent named in the trailer; `not-named` means they carry the identity alone. A run on an app that names an incomplete connection is refused (see `launcher.connection-run`).\n\n**Source.** `connections` is a record created through the launcher's connection store; `legacy-credentials` is one derived from the older `credentials.json` entry of the same name, which carries no identity, so it is never complete until the owner completes it.\n\n**Forge.** `forge.host` is a lowercase DNS name without a port. A self-hosted GitLab is `kind: gitlab` with its own `host`. `forge.port` is the SSH port, absent meaning 22. HTTPS token access (clone and push without an SSH key) is out of scope: connections are SSH (owner ruling 2026-12-23, P6-R3).\n\n**Tokens (Phase 6, demand `conventions-20261223-contracts-phase6-connection-port-token-and-forge-read`).** `readToken` is what the launcher reads the forge with: change-request state, pipeline and check status, review comments, Dependabot alerts and the connection Test's e-mail answer. `openToken` may open pull requests: a GitHub connection other than the owner's main login opens them with its own fine-grained token (pull requests write, its repositories only; owner ruling 2026-12-23, P6-R2). It is allowed for `forge.kind: github` only; opening a GitLab merge request stays token-free (push options). The record cannot tell which login is the main one, so `openToken` is optional.\n\n**Legacy entries (v0.75.1).** `forge` and `account` are required only when `source` is `connections` or `complete` is true. A `legacy-credentials` record with `complete` false carries only `name`, `sshKey`, `complete`, `source`, `createdAt` and `updatedAt`: the older `credentials.json` entry has a name and a key path and nothing else, and the launcher must not invent a forge or an account for it.\n\n**Conditional rules in this schema** (`allOf` of `if`/`then`; generated TypeScript, Python and Java types do not enforce them): `complete: true` requires `identity`, `sshKey` and `attribution`; `source: connections` or `complete: true` requires `forge` and `account`; `openToken` requires `forge` with `kind: github`.",
   "type": "object",
   "required": ["name", "complete", "source", "createdAt", "updatedAt"],
   "additionalProperties": false,
@@ -28,7 +28,13 @@
           "type": "string",
           "pattern": "^[a-z0-9]([a-z0-9-]*[a-z0-9])?(\\.[a-z0-9]([a-z0-9-]*[a-z0-9])?)*$",
           "maxLength": 253,
-          "description": "The forge's host name: lowercase DNS name, no port, no scheme, no path (for example `github.com`)."
+          "description": "The forge's host name: lowercase DNS name, no port, no scheme, no path (for example `github.com`, or the host of a self-hosted GitLab)."
+        },
+        "port": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 65535,
+          "description": "The forge's SSH port. Absent means 22."
         }
       }
     },
@@ -56,7 +62,21 @@
     },
     "readToken": {
       "type": "object",
-      "description": "Optional reference to a read-only forge token. A reference, never the token.",
+      "description": "Optional reference to a read-only forge token, used to read change-request state, pipeline and check status, review comments and Dependabot alerts (and the connection Test's e-mail answer). A reference, never the token.",
+      "required": ["path"],
+      "additionalProperties": false,
+      "properties": {
+        "path": {
+          "type": "string",
+          "minLength": 1,
+          "pattern": "^(/|[A-Za-z]:[\\\\/])",
+          "description": "Absolute path of a file holding the token, outside any repository. The path only, never the token."
+        }
+      }
+    },
+    "openToken": {
+      "type": "object",
+      "description": "Optional reference to a token that may open pull requests, for `forge.kind: github` only. A reference, never the token.",
       "required": ["path"],
       "additionalProperties": false,
       "properties": {
@@ -99,6 +119,13 @@
         ]
       },
       "then": { "required": ["forge", "account"] }
+    },
+    {
+      "if": { "required": ["openToken"] },
+      "then": {
+        "required": ["forge"],
+        "properties": { "forge": { "properties": { "kind": { "const": "github" } } } }
+      }
     }
   ]
 }

@@ -1,0 +1,23 @@
+{
+  "name": "client-acme",
+  "forge": {
+    "kind": "gitlab",
+    "host": "gitlab.client.example",
+    "port": 0
+  },
+  "account": "acme-dev",
+  "identity": {
+    "name": "Acme Dev",
+    "email": "dev@acme.example"
+  },
+  "sshKey": "/home/owner/.ssh/acme_ed25519",
+  "readToken": {
+    "path": "/home/owner/.secrets/client-a-read"
+  },
+  "attribution": "named",
+  "complete": true,
+  "source": "connections",
+  "createdAt": "2026-12-13T10:00:00.000Z",
+  "updatedAt": "2026-12-13T10:00:05.000Z",
+  "testedAt": "2026-12-13T10:00:05.000Z"
+}

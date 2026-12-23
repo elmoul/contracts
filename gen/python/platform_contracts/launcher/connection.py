@@ -22,11 +22,15 @@ class Forge(BaseModel):
     host: Annotated[
         str,
         Field(
-            description="The forge's host name: lowercase DNS name, no port, no scheme, no path (for example `github.com`).",
+            description="The forge's host name: lowercase DNS name, no port, no scheme, no path (for example `github.com`, or the host of a self-hosted GitLab).",
             max_length=253,
             pattern='^[a-z0-9]([a-z0-9-]*[a-z0-9])?(\\.[a-z0-9]([a-z0-9-]*[a-z0-9])?)*$',
         ),
     ]
+    port: Annotated[
+        int | None,
+        Field(description="The forge's SSH port. Absent means 22.", ge=1, le=65535),
+    ] = None
 
 
 class Identity(BaseModel):
@@ -51,6 +55,20 @@ class Identity(BaseModel):
 
 
 class ReadToken(BaseModel):
+    model_config = ConfigDict(
+        extra='forbid',
+    )
+    path: Annotated[
+        str,
+        Field(
+            description='Absolute path of a file holding the token, outside any repository. The path only, never the token.',
+            min_length=1,
+            pattern='^(/|[A-Za-z]:[\\\\/])',
+        ),
+    ]
+
+
+class OpenToken(BaseModel):
     model_config = ConfigDict(
         extra='forbid',
     )
@@ -114,7 +132,13 @@ class LauncherConnection(BaseModel):
     readToken: Annotated[
         ReadToken | None,
         Field(
-            description='Optional reference to a read-only forge token. A reference, never the token.'
+            description="Optional reference to a read-only forge token, used to read change-request state, pipeline and check status, review comments and Dependabot alerts (and the connection Test's e-mail answer). A reference, never the token."
+        ),
+    ] = None
+    openToken: Annotated[
+        OpenToken | None,
+        Field(
+            description='Optional reference to a token that may open pull requests, for `forge.kind: github` only. A reference, never the token.'
         ),
     ] = None
     attribution: Annotated[

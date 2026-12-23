@@ -1,0 +1,18 @@
+{
+  "app": "client-app",
+  "branch": "feature/APP-12-export",
+  "forge": {
+    "kind": "gitlab",
+    "host": "gitlab.client.example"
+  },
+  "readable": true,
+  "number": 12,
+  "url": "https://gitlab.client.example/team/client-app/-/merge_requests/12",
+  "state": "closed",
+  "headSha": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+  "pipeline": {
+    "state": "failed"
+  },
+  "reviewComments": [],
+  "truncated": false
+}

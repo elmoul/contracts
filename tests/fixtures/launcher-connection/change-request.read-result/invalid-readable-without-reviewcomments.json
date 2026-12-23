@@ -1,0 +1,17 @@
+{
+  "app": "client-app",
+  "branch": "feature/APP-12-export",
+  "forge": {
+    "kind": "github",
+    "host": "github.com"
+  },
+  "readable": true,
+  "number": 12,
+  "url": "https://github.com/client-a/client-app/pull/12",
+  "state": "open",
+  "headSha": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+  "pipeline": {
+    "state": "success"
+  },
+  "truncated": false
+}

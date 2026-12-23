@@ -6,7 +6,7 @@
 /**
  * One client connection record kept by `launcher` (`launcher.connection/1`): who an app's commits are made as, and which forge account and SSH key the owner expects to push with. Factory roadmap Phase 1 reduced (D166, D127 extension 2026-12-10). Fulfils demand `conventions-20261213-contracts-launcher-connection-shapes`.
  *
- * **No secret value ever appears in this record.** `sshKey` is the absolute path of a key file on the launcher's host, never the key. `readToken.path` is the absolute path of a file outside any repository, a reference and never the token. Nothing here may carry a password, a token, a private key or a key passphrase, and a reader that finds one must treat the record as invalid.
+ * **No secret value ever appears in this record.** `sshKey` is the absolute path of a key file on the launcher's host, never the key. `readToken.path` and `openToken.path` are each the absolute path of a file outside any repository, a reference and never the token. Nothing here may carry a password, a token, a private key or a key passphrase, and a reader that finds one must treat the record as invalid.
  *
  * **`name`** is the value an app puts in `app.descriptor` `code.credential` to select this connection.
  *
@@ -14,11 +14,13 @@
  *
  * **Source.** `connections` is a record created through the launcher's connection store; `legacy-credentials` is one derived from the older `credentials.json` entry of the same name, which carries no identity, so it is never complete until the owner completes it.
  *
- * Forges with a port in the host name, and HTTPS token access, are out of scope: `forge.host` is a lowercase DNS name without a port.
+ * **Forge.** `forge.host` is a lowercase DNS name without a port. A self-hosted GitLab is `kind: gitlab` with its own `host`. `forge.port` is the SSH port, absent meaning 22. HTTPS token access (clone and push without an SSH key) is out of scope: connections are SSH (owner ruling 2026-12-23, P6-R3).
+ *
+ * **Tokens (Phase 6, demand `conventions-20261223-contracts-phase6-connection-port-token-and-forge-read`).** `readToken` is what the launcher reads the forge with: change-request state, pipeline and check status, review comments, Dependabot alerts and the connection Test's e-mail answer. `openToken` may open pull requests: a GitHub connection other than the owner's main login opens them with its own fine-grained token (pull requests write, its repositories only; owner ruling 2026-12-23, P6-R2). It is allowed for `forge.kind: github` only; opening a GitLab merge request stays token-free (push options). The record cannot tell which login is the main one, so `openToken` is optional.
  *
  * **Legacy entries (v0.75.1).** `forge` and `account` are required only when `source` is `connections` or `complete` is true. A `legacy-credentials` record with `complete` false carries only `name`, `sshKey`, `complete`, `source`, `createdAt` and `updatedAt`: the older `credentials.json` entry has a name and a key path and nothing else, and the launcher must not invent a forge or an account for it.
  *
- * **Conditional rules in this schema** (`allOf` of `if`/`then`; generated TypeScript, Python and Java types do not enforce them): `complete: true` requires `identity`, `sshKey` and `attribution`; `source: connections` or `complete: true` requires `forge` and `account`.
+ * **Conditional rules in this schema** (`allOf` of `if`/`then`; generated TypeScript, Python and Java types do not enforce them): `complete: true` requires `identity`, `sshKey` and `attribution`; `source: connections` or `complete: true` requires `forge` and `account`; `openToken` requires `forge` with `kind: github`.
  */
 export interface LauncherConnection {
     /**
@@ -34,9 +36,13 @@ export interface LauncherConnection {
          */
         kind: "github" | "gitlab";
         /**
-         * The forge's host name: lowercase DNS name, no port, no scheme, no path (for example `github.com`).
+         * The forge's host name: lowercase DNS name, no port, no scheme, no path (for example `github.com`, or the host of a self-hosted GitLab).
          */
         host: string;
+        /**
+         * The forge's SSH port. Absent means 22.
+         */
+        port?: number;
     };
     /**
      * The forge user name the owner expects this connection to authenticate as. The Test compares it with the account the forge reports.
@@ -60,9 +66,18 @@ export interface LauncherConnection {
      */
     sshKey?: string;
     /**
-     * Optional reference to a read-only forge token. A reference, never the token.
+     * Optional reference to a read-only forge token, used to read change-request state, pipeline and check status, review comments and Dependabot alerts (and the connection Test's e-mail answer). A reference, never the token.
      */
     readToken?: {
+        /**
+         * Absolute path of a file holding the token, outside any repository. The path only, never the token.
+         */
+        path: string;
+    };
+    /**
+     * Optional reference to a token that may open pull requests, for `forge.kind: github` only. A reference, never the token.
+     */
+    openToken?: {
         /**
          * Absolute path of a file holding the token, outside any repository. The path only, never the token.
          */

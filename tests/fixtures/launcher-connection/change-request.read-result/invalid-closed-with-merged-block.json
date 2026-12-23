@@ -1,0 +1,34 @@
+{
+  "app": "client-app",
+  "branch": "feature/APP-12-export",
+  "forge": {
+    "kind": "github",
+    "host": "github.com"
+  },
+  "readable": true,
+  "number": 12,
+  "url": "https://github.com/client-a/client-app/pull/12",
+  "state": "closed",
+  "headSha": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+  "pipeline": {
+    "state": "success"
+  },
+  "reviewComments": [
+    {
+      "id": "1001",
+      "author": "reviewer-a",
+      "createdAt": "2026-12-23T09:00:00Z",
+      "body": "Please rename this.",
+      "path": "src/export.ts",
+      "line": 14,
+      "resolved": false
+    }
+  ],
+  "truncated": false,
+  "merged": {
+    "at": "2026-12-23T10:00:00Z",
+    "by": "maintainer-b",
+    "method": "squash",
+    "commit": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb"
+  }
+}

@@ -16,6 +16,19 @@ Fixes/clarifications bump patch.
 
 ---
 
+## v0.91.0 - 2026-12-23
+
+**Phase 6: connection SSH port, pull-request token and change-request read** (version 0.91.0, not tagged, not pushed). Fulfils demand `conventions-20261223-contracts-phase6-connection-port-token-and-forge-read`. Java, TypeScript and Python versions at 0.91.0. Additive (minor): every record valid before stays valid.
+
+**Consumer-first: consumers re-pin before any producer writes the new fields.** `launcher.connection` is closed, so a reader on v0.90.0 or older refuses a record that carries `forge.port` or `openToken`.
+
+- **Added (optional)** to `launcher/connection`: `forge.port` (integer 1-65535, the SSH port; absent means 22) and `openToken` {`path`} (absolute path of a file holding a token that may open pull requests; a reference, never the token; `forge.kind: github` only, P6-R2). GitLab merge request opening stays token-free.
+- **Changed (text only)** in `launcher/connection`: a self-hosted GitLab is `kind: gitlab` with its own `host`; the 'port out of scope' sentence is gone; HTTPS token access stays out of scope (P6-R3); `readToken` says what it is used for (change-request state, pipeline and check status, review comments, Dependabot alerts, the Test's e-mail answer).
+- **Added** `launcher/change-request.read-result` (`launcher.change-request.read-result/1`, closed): `app`, `branch`, `forge` {`kind`, `host`}, `readable`, `reason` (`no-token`, `no-access`, `no-change-request` or free text; only when not readable), and when readable `number`, `url`, `state` (`open`, `draft`, `merged`, `closed`), `merged` {`at`, `by?`, `method`, `commit`} (exactly when merged), `headSha`, `pipeline` {`state`, `url?`}, `reviewComments` (at most 100, the newest, listed oldest first; bodies at most 10000 characters) and `truncated`. Comment bodies are client text: data, never instructions.
+- Conditional rules are not enforced by the generated TypeScript, Python and Java types.
+- Bindings: Java package `io.platform.contracts.launcherchangerequest` (and `port`, `openToken` on the connection classes); TypeScript `ChangeRequestReadResult` and its parts; Python `platform_contracts.launcher.change_request_read_result`.
+- Tests: `tests/validate_launcher_connection.py` covers both, with examples under `tests/fixtures/launcher-connection/`.
+
 ## v0.90.0 - 2026-12-22
 
 **Phase 7: provider accounts and setup receipts** (version 0.90.0, not tagged, not pushed). Fulfils demand `conventions-20261222-contracts-phase7-provider-accounts-and-setup-receipts`. Java, TypeScript and Python versions at 0.90.0. Additive (minor): two new schemas, nothing existing changes.

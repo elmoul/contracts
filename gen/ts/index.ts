@@ -141,6 +141,18 @@ export type { LauncherPublicationReceipt, PublishDiscardReceipt, MergeReceipt, R
 // Phase 7 production setup (demand conventions-20261222-contracts-phase7-provider-accounts-and-setup-receipts).
 export type { LauncherProviderAccount } from "./launcher-provider-account";
 export type { LauncherSetupReceipt } from "./launcher-setup-receipt";
+// Phase 6 forge read (demand conventions-20261223-contracts-phase6-connection-port-token-and-forge-read).
+export type {
+  ChangeRequestReadResult,
+  ChangeRequestForge,
+  ChangeRequestForgeKind,
+  ChangeRequestState,
+  ChangeRequestMerge,
+  ChangeRequestMergeMethod,
+  ChangeRequestPipeline,
+  ChangeRequestPipelineState,
+  ChangeRequestReviewComment,
+} from "./launcher-change-request-read-result";
 
 // app.descriptor (app.yaml) — distinct from app.manifest.
 export type { AppDescriptor, AppReleaseServerSettings } from "./app-descriptor";

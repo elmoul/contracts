@@ -1,0 +1,9 @@
+{
+  "app": "client-app",
+  "branch": "feature/APP-12-export",
+  "forge": {
+    "kind": "github",
+    "host": "github.com"
+  },
+  "readable": false
+}

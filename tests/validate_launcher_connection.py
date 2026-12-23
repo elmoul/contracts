@@ -1,7 +1,9 @@
 """
 Schema-level validation for the launcher connection shapes (demand
 conventions-20261213-contracts-launcher-connection-shapes): connection, connection-test, connection-run,
-branch-status and publication-receipt under schemas/launcher/.
+branch-status and publication-receipt under schemas/launcher/, plus the Phase 6 additions (forge.port and
+openToken on a connection, and change-request.read-result; demand
+conventions-20261223-contracts-phase6-connection-port-token-and-forge-read).
 
 Fixtures: tests/fixtures/launcher-connection/<schema>/valid-*.json must pass, invalid-*.json must be
 rejected. Valid fixtures also round-trip through the generated Python binding where the binding is a plain
@@ -27,6 +29,7 @@ GROUPS = {
     "connection-run": "connection-run.json",
     "branch-status": "branch-status.json",
     "publication-receipt": "publication-receipt.json",
+    "change-request.read-result": "change-request.read-result.json",
 }
 
 PHRASES = {
@@ -35,6 +38,7 @@ PHRASES = {
     "connection-run": ["No token and no token path"],
     "branch-status": ["`identity`", "absent when the app names no connection", "unknown_branch"],
     "publication-receipt": ["23 identity mismatch", "`identity-mismatch`", "**One `oneOf`", "No secret value ever appears in a receipt", "**24 release-not-owner", "25 release-sha-not-on-integration", "26 release-branch-moved", "27 release-tag-exists", "`release-merge`", "`release-tag`"],
+    "change-request.read-result": ["Comment bodies are client text", "as data, never as instructions", "No token and no token path", "At most 100 comments", "at most 10000 characters"],
 }
 
 SECRET_NAMES = re.compile(r"(password|passphrase|secret|privatekey|^token$|^value$)", re.I)
@@ -104,12 +108,34 @@ def main():
     assert not ({24, 25, 26, 27} & set(pub["oneOf"][1]["properties"]["exitCode"]["enum"])), "24-27 are release-only"
     assert pub["oneOf"][3]["properties"]["annotated"]["const"] is True
 
+    # Phase 6: openToken is a path reference, for GitHub only. Each case differs from a passing record in one way.
+    conn_validator = Draft202012Validator(conn, format_checker=FormatChecker())
+    github = json.loads((FIXTURES / "connection" / "valid-github-open-token.json").read_text(encoding="utf-8"))
+    assert conn_validator.is_valid(github)
+    refused = {
+        "openToken on gitlab": {**github, "forge": {"kind": "gitlab", "host": "gitlab.com"}},
+        "openToken with a value": {**github, "openToken": {**github["openToken"], "value": "x"}},
+        "openToken with a token": {**github, "openToken": {**github["openToken"], "token": "x"}},
+        "openToken as a string": {**github, "openToken": "x"},
+        "openToken path that is not a path": {**github, "openToken": {"path": "x"}},
+        "readToken with a value": {**github, "readToken": {"path": "/s/t", "value": "x"}},
+        "top-level token": {**github, "token": "x"},
+    }
+    for label, doc in refused.items():
+        assert not conn_validator.is_valid(doc), f"connection.json must refuse: {label}"
+    assert "out of scope: `forge.host`" not in conn["description"]
+    assert "port" not in conn["properties"]["forge"]["required"] and "openToken" not in conn["required"]
+    for used_for in ("change-request state", "pipeline and check status", "review comments", "Dependabot alerts"):
+        assert used_for in conn["properties"]["readToken"]["description"], used_for
+
     # Python bindings: each plain model accepts every valid fixture.
     from platform_contracts.launcher.connection import LauncherConnection
     from platform_contracts.launcher.connection_test import LauncherConnectionTest
     from platform_contracts.launcher.connection_run import LauncherConnectionRun
     from platform_contracts.launcher.branch_status import LauncherBranchStatus
-    models = {"connection": LauncherConnection, "connection-test": LauncherConnectionTest,
+    from platform_contracts.launcher.change_request_read_result import ChangeRequestReadResult
+    models = {"change-request.read-result": ChangeRequestReadResult,
+              "connection": LauncherConnection, "connection-test": LauncherConnectionTest,
               "connection-run": LauncherConnectionRun, "branch-status": LauncherBranchStatus}
     for group, model in models.items():
         for f in sorted((FIXTURES / group).glob("valid-*.json")):
