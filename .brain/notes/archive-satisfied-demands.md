@@ -1,10 +1,10 @@
 ---
 slug: archive-satisfied-demands
-title: "Satisfied demands stay listed until moved to demands/archive/"
+title: "Archive satisfied demand"
 type: procedure
 status: active
 created: 2026-10-27
-updated: 2026-11-05
+updated: 2026-12-23
 provenance:
   runs: ["a71159b6-5b73-4b32-8625-0dd826890f81"]
   files: ["demands", "demands/archive"]

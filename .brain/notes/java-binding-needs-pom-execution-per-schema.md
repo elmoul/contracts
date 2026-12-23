@@ -1,10 +1,10 @@
 ---
 slug: java-binding-needs-pom-execution-per-schema
-title: "Java binding needs pom entry"
+title: "Java needs pom entry"
 type: procedure
 status: active
 created: 2026-12-17
-updated: 2026-12-17
+updated: 2026-12-23
 provenance:
   runs: ["e66d3570-5085-448e-b7aa-57b59f386cf9", "f7ba84bc-e597-474c-b767-ea307e27f9b3"]
 ---

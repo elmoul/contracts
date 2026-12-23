@@ -1,10 +1,10 @@
 ---
 slug: static-site-receipts-lack-appidentity
-title: "Static-site receipts lack appIdentity"
+title: "Static receipts identity"
 type: gotcha
 status: active
 created: 2026-12-11
-updated: 2026-12-11
+updated: 2026-12-23
 provenance:
   runs: ["54ff1db2-bd7c-4593-9b71-9d0ce266ce97"]
 ---

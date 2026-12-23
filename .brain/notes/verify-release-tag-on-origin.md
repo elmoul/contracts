@@ -1,10 +1,10 @@
 ---
 slug: verify-release-tag-on-origin
-title: "A tag is released only once it is on origin"
+title: "Release means on origin"
 type: gotcha
 status: active
 created: 2026-10-27
-updated: 2026-12-20
+updated: 2026-12-23
 provenance:
   runs: ["49f5fe28-87f1-4ac2-bdd5-d92426451a0f", "c7fa4172-5bdd-464f-a98e-8ad27fe505bc", "f961eb35-4c57-45a4-a640-363062ebf55d", "54ff1db2-bd7c-4593-9b71-9d0ce266ce97"]
 ---

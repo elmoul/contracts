@@ -1,10 +1,10 @@
 ---
 slug: new-schema-checklist-files
-title: "Adding a schema touches many files"
+title: "New schema file list"
 type: procedure
 status: active
 created: 2026-12-13
-updated: 2026-12-13
+updated: 2026-12-23
 provenance:
   runs: []
 ---

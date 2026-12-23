@@ -1,10 +1,10 @@
 ---
 slug: regen-churn-keep-or-revert
-title: "Regen churn: keep openapi date lines, revert no-op dist"
+title: "Regen churn"
 type: gotcha
 status: active
 created: 2026-10-27
-updated: 2026-10-27
+updated: 2026-12-23
 provenance:
   runs: []
   files: ["gen/java", "gen/ts/dist"]

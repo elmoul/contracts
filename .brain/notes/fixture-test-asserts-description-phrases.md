@@ -1,10 +1,10 @@
 ---
 slug: fixture-test-asserts-description-phrases
-title: "Launcher test asserts phrases in descriptions"
+title: "Launcher phrase asserts"
 type: gotcha
 status: active
 created: 2026-12-13
-updated: 2026-12-13
+updated: 2026-12-23
 provenance:
   runs: []
 ---

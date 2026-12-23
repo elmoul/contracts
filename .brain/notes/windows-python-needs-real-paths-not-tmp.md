@@ -1,10 +1,10 @@
 ---
 slug: windows-python-needs-real-paths-not-tmp
-title: "Windows python cannot open /tmp paths"
+title: "Windows python and /tmp"
 type: gotcha
 status: active
 created: 2026-12-11
-updated: 2026-12-11
+updated: 2026-12-23
 provenance:
   runs: ["f936b5ed-955b-42d9-a2c5-eb323d67f558"]
 ---

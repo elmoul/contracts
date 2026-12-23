@@ -1,10 +1,10 @@
 ---
 slug: inspect-tree-before-starting
-title: "Check git status for a prior attempt's work before starting"
+title: "Check prior attempt work"
 type: procedure
 status: active
 created: 2026-10-27
-updated: 2026-10-27
+updated: 2026-12-23
 provenance:
   runs: []
 ---

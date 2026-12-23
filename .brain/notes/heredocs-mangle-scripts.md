@@ -1,10 +1,10 @@
 ---
 slug: heredocs-mangle-scripts
-title: "Shell heredocs mangle scripts in this harness"
+title: "Heredocs mangle scripts"
 type: gotcha
 status: active
 created: 2026-10-27
-updated: 2026-10-27
+updated: 2026-12-23
 provenance:
   runs: []
 ---

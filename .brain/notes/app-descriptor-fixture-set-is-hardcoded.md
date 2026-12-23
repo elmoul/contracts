@@ -1,10 +1,10 @@
 ---
 slug: app-descriptor-fixture-set-is-hardcoded
-title: "Register new app-descriptor fixtures in test"
+title: "Register new fixtures"
 type: gotcha
 status: active
 created: 2026-12-13
-updated: 2026-12-13
+updated: 2026-12-23
 provenance:
   runs: []
 ---

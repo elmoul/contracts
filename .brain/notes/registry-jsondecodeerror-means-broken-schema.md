@@ -1,12 +1,14 @@
 ---
 slug: registry-jsondecodeerror-means-broken-schema
-title: "Broken schema JSON"
+title: "Validator test errors"
 type: gotcha
 status: active
 created: 2026-12-20
-updated: 2026-12-20
+updated: 2026-12-23
 provenance:
   runs: ["ab867e3d-8547-4b9e-ac01-61fea7fcbc0b"]
+  files: ["tests/validate_delivery.py"]
 ---
-Registry decode error: bad JSON
-When tests/validate_*.py fails inside registry() with json.JSONDecodeError, a hand-edited schema under schemas/ is invalid JSON (stray comma or brace after a large edit). The traceback points at the test's loader, not the schema. Check each schema with python -I -c "import json;json.load(open(path,encoding='utf-8'))" to find the broken file and offset before touching the test script.
+Bad JSON or wrong schema name
+json.JSONDecodeError inside registry() in tests/validate_*.py means a hand-edited schema under schemas/ is invalid JSON; the traceback points at the loader. Load each schema with json.load to find the file and offset.
+schema_for() takes the file name with .json (schema_for('delivery.producer-result.json')); any other form raises FileNotFoundError.

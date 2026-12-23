@@ -1,10 +1,10 @@
 ---
 slug: app-descriptor-consumers-pin-own-schema-copy
-title: "app.descriptor changes need downstream pinned copies"
+title: "Descriptor pinned copies"
 type: fact
 status: active
 created: 2026-11-05
-updated: 2026-11-05
+updated: 2026-12-23
 provenance:
   runs: ["890fb4cf-a5d5-4e7e-8835-412825494e5a"]
 ---

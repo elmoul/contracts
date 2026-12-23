@@ -1,10 +1,10 @@
 ---
 slug: validator-needs-sibling-platform-vault
-title: "Validator needs sibling platform-vault for 2 checks"
+title: "Validator needs vault"
 type: fact
 status: active
 created: 2026-10-29
-updated: 2026-10-29
+updated: 2026-12-23
 provenance:
   runs: ["38d61db6-ed7b-4a34-876d-76b43358b923", "ee140ae1-68f2-4c83-9680-e3e5ec75365f"]
 ---

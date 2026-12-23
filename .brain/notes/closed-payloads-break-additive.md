@@ -1,10 +1,10 @@
 ---
 slug: closed-payloads-break-additive
-title: "Additive fields break strict consumers of closed payloads"
+title: "Closed payloads break"
 type: gotcha
 status: active
 created: 2026-10-27
-updated: 2026-10-27
+updated: 2026-12-23
 provenance:
   runs: ["c7fa4172-5bdd-464f-a98e-8ad27fe505bc"]
   files: ["schemas", "CHANGELOG.md"]

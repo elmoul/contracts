@@ -4,7 +4,7 @@ title: "Cut a contracts release"
 type: procedure
 status: active
 created: 2026-10-27
-updated: 2026-10-27
+updated: 2026-12-23
 provenance:
   runs: ["c7fa4172-5bdd-464f-a98e-8ad27fe505bc", "49f5fe28-87f1-4ac2-bdd5-d92426451a0f"]
   files: ["CHANGELOG.md", "gen/java/pom.xml", "gen/ts/package.json", "gen/python/pyproject.toml", "demands"]

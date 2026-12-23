@@ -1,10 +1,10 @@
 ---
 slug: retag-only-before-origin-demand
-title: "A tag may be re-pointed only until its origin demand is pushed"
+title: "When a tag may move"
 type: gotcha
 status: active
 created: 2026-10-27
-updated: 2026-10-27
+updated: 2026-12-23
 provenance:
   runs: []
   files: ["CHANGELOG.md"]

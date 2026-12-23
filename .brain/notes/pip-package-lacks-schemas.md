@@ -1,10 +1,10 @@
 ---
 slug: pip-package-lacks-schemas
-title: "The pip-installed Python package does not bundle schemas/"
+title: "pip ships no schemas"
 type: fact
 status: active
 created: 2026-10-27
-updated: 2026-10-27
+updated: 2026-12-23
 provenance:
   runs: []
   files: ["gen/python/pyproject.toml"]

@@ -1,10 +1,10 @@
 ---
 slug: optional-enum-row-additive-keep-required
-title: "Add brain.functions rows as optional"
+title: "brain.functions new rows"
 type: procedure
 status: active
 created: 2026-10-29
-updated: 2026-10-29
+updated: 2026-12-23
 provenance:
   runs: ["f961eb35-4c57-45a4-a640-363062ebf55d"]
 ---

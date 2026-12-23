@@ -1,10 +1,10 @@
 ---
 slug: tests-must-not-read-open-demands
-title: "Tests reading real demand files break when they are archived"
+title: "Tests and demand files"
 type: gotcha
 status: active
 created: 2026-10-27
-updated: 2026-10-27
+updated: 2026-12-23
 provenance:
   runs: []
   files: ["tests/validate_demand.py", "demands/archive"]

@@ -1,10 +1,10 @@
 ---
 slug: bindings-ignore-if-then
-title: "Generated bindings do not enforce if/then or exactly-one-of"
+title: "Bindings ignore if/then"
 type: gotcha
 status: active
 created: 2026-10-27
-updated: 2026-10-27
+updated: 2026-12-23
 provenance:
   runs: []
   files: ["gen/ts", "gen/python", "CHANGELOG.md", "DEPLOYMENT.md"]

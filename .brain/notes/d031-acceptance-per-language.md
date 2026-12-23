@@ -1,10 +1,10 @@
 ---
 slug: d031-acceptance-per-language
-title: "Run the D031 clean-install acceptance in all three languages"
+title: "D031 install acceptance"
 type: procedure
 status: active
 created: 2026-10-27
-updated: 2026-12-15
+updated: 2026-12-23
 provenance:
   runs: []
   files: [".github/workflows/verify.yml", "gen/java/pom.xml", "gen/ts/package.json", "gen/python/pyproject.toml"]

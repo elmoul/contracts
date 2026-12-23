@@ -1,10 +1,10 @@
 ---
 slug: cp1252-and-crlf-files
-title: "Mixed cp1252/CRLF/LF files"
+title: "cp1252/CRLF/LF files"
 type: gotcha
 status: active
 created: 2026-10-27
-updated: 2026-12-17
+updated: 2026-12-23
 provenance:
   runs: ["890fb4cf-a5d5-4e7e-8835-412825494e5a", "bb647faa-70fb-453f-bda0-a389353ce321", "5e35dfa1-fc5c-4ecd-8361-bf0217f0b493", "f8278f8d-081c-4e3d-9b4f-5807ba34836a"]
   files: ["CHANGELOG.md", "gen/ts/index.ts"]

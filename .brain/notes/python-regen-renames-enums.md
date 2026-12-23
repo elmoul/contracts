@@ -1,10 +1,10 @@
 ---
 slug: python-regen-renames-enums
-title: "datamodel-codegen renumbers inline enums on every regen"
+title: "Regen renames enums"
 type: gotcha
 status: active
 created: 2026-10-27
-updated: 2026-12-14
+updated: 2026-12-23
 provenance:
   runs: ["fc11e26a-09b4-487e-a770-17dbe2ff2f95"]
   files: ["gen/python", "schemas/state-feed/state.event.json"]

@@ -1,10 +1,10 @@
 ---
 slug: mvn-needs-absolute-pom-path
-title: "mvn -f with a relative pom path runs no tests"
+title: "mvn needs absolute pom"
 type: gotcha
 status: active
 created: 2026-10-27
-updated: 2026-10-27
+updated: 2026-12-23
 provenance:
   runs: []
   files: ["gen/java/pom.xml"]
