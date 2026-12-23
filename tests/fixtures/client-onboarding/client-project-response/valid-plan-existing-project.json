@@ -1,0 +1,30 @@
+{
+  "mode": "plan",
+  "project": {
+    "id": "0-12",
+    "shortName": "ACME",
+    "name": "Acme Portal",
+    "isNew": false,
+    "url": "http://localhost:8096/projects/ACME"
+  },
+  "stage": {
+    "present": false,
+    "values": [],
+    "missing": [
+      "Plan",
+      "Develop",
+      "Review",
+      "Staging"
+    ]
+  },
+  "stateField": "State",
+  "deliveryEnabled": false,
+  "steps": [
+    {
+      "action": "reuse-project",
+      "target": "ACME",
+      "result": "exists, would be reused"
+    }
+  ],
+  "ownerSteps": []
+}

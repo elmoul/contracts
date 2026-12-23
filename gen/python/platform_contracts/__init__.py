@@ -76,6 +76,7 @@ from platform_contracts.launcher import (
     provider_account as launcher_provider_account,
     setup_receipt as launcher_setup_receipt,
     change_request_read_result,
+    onboard_client_receipt as launcher_onboard_client_receipt,
 )
 from platform_contracts.observe import observe_finding, owner_notice
 from platform_contracts.youtrack import (
@@ -93,6 +94,8 @@ from platform_contracts.youtrack import (
     planner_brief_project_error,
     planner_project_delete_request,
     planner_project_delete_response,
+    planner_client_project_request,
+    planner_client_project_response,
     planner_setup_progress_request,
     planner_setup_progress_response,
     planner_setup_gate,
@@ -202,6 +205,7 @@ __all__ = [
     "launcher_provider_account",
     "launcher_setup_receipt",
     "change_request_read_result",
+    "launcher_onboard_client_receipt",
     "planner_project",
     "planner_model",
     "planner_plan_request",
@@ -216,6 +220,8 @@ __all__ = [
     "planner_brief_project_error",
     "planner_project_delete_request",
     "planner_project_delete_response",
+    "planner_client_project_request",
+    "planner_client_project_response",
     "planner_setup_progress_request",
     "planner_setup_progress_response",
     "planner_setup_gate",

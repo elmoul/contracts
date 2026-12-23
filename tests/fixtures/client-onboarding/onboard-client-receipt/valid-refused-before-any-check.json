@@ -1,0 +1,10 @@
+{
+  "app": "acme-portal",
+  "mode": "apply",
+  "action": "refused",
+  "ok": false,
+  "code": "unknown-connection",
+  "reason": "no connection named gitlab-acme",
+  "checks": [],
+  "steps": []
+}

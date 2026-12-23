@@ -1,0 +1,355 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://platform/contracts/launcher/onboard-client-receipt",
+  "title": "LauncherOnboardClientReceipt",
+  "description": "`launcher.onboard-client-receipt/1`: the final receipt of the `launcher` command `onboard-client`, which connects a client repository as a wrapped, pr-only app whose hexagon stays local (D123), in one plan-first flow replacing the hand steps (D175, Phase 6 part 1b). Fulfils demand `conventions-20261223-contracts-phase6-client-project-shapes`.\n\n**Plan and apply.** `mode: plan` writes nothing and ends `planned`, `already-onboarded` or `refused`. `mode: apply` ends `onboarded`, `already-onboarded` or `refused`. `ok` is false exactly when `action` is `refused`, including an apply that stopped part way: `code`, `reason` and `steps` then say how far it got.\n\n**Checks.** Each is `name`, `ok` and one `line`. The names are `connection-ready` (the connection is complete and tested), `forge-host-matches` (the repository's forge host is the connection's), `repo-readable` (the repository is readable with the connection's key), `branch-exists` and `folder-free`.\n\n**No secret, and no path to a key or token, ever appears.** `connection` is the connection's name, never its key or token. No object accepts an unknown field, and no string anywhere in the receipt may look like a forge token, a private key, a password or token inside a URL, or an SSH key or token file path. That pattern catches the recognisable shapes only: the launcher scrubs every line before writing it.\n\n**Conditional rules in this schema** (`allOf` of `if`/`then`; generated TypeScript, Python and Java types do not enforce them): the `action` values allowed per `mode`; `refused` exactly when `ok` is false; `display`, `trackerKey`, `repo`, `forge`, `connection`, `integrationBranch`, `pr` and `ai` present unless `refused`; `planned` and `onboarded` carry `appYaml` and no failed check; the secret-shaped string refusal.",
+  "type": "object",
+  "required": [
+    "app",
+    "mode",
+    "action",
+    "ok",
+    "code",
+    "reason",
+    "checks",
+    "steps"
+  ],
+  "additionalProperties": false,
+  "properties": {
+    "app": {
+      "type": "string",
+      "pattern": "^[a-z][a-z0-9-]+$",
+      "description": "The app's name (`app.descriptor` `name`)."
+    },
+    "mode": {
+      "type": "string",
+      "enum": [
+        "plan",
+        "apply"
+      ],
+      "description": "`plan` writes nothing; `apply` performs the plan."
+    },
+    "display": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 200,
+      "pattern": "^[^\\r\\n]*$",
+      "description": "Human display name."
+    },
+    "trackerKey": {
+      "type": "string",
+      "pattern": "^[A-Z][A-Z0-9]*$",
+      "description": "The tracker project key (`app.descriptor` `tracker.youtrack`)."
+    },
+    "repo": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 500,
+      "pattern": "^[^\\s?#]+$",
+      "description": "The repository as given to the command. No token or password inside it."
+    },
+    "forge": {
+      "type": "object",
+      "description": "The forge the repository is on.",
+      "required": [
+        "kind",
+        "host"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "kind": {
+          "type": "string",
+          "enum": [
+            "github",
+            "gitlab"
+          ],
+          "description": "Which forge software."
+        },
+        "host": {
+          "type": "string",
+          "pattern": "^[a-z0-9]([a-z0-9-]*[a-z0-9])?(\\.[a-z0-9]([a-z0-9-]*[a-z0-9])?)*$",
+          "maxLength": 253,
+          "description": "The forge's host name: lowercase DNS name, no port, no scheme, no path (for example `github.com`, or the host of a self-hosted GitLab)."
+        },
+        "port": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 65535,
+          "description": "The forge's SSH port. Absent means 22."
+        }
+      }
+    },
+    "connection": {
+      "type": "string",
+      "pattern": "^[a-z][a-z0-9-]*$",
+      "maxLength": 64,
+      "description": "The connection's name (`launcher.connection` `name`)."
+    },
+    "integrationBranch": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 200,
+      "pattern": "^[^\\s]+$",
+      "description": "The branch pull requests target."
+    },
+    "pr": {
+      "type": "string",
+      "enum": [
+        "open",
+        "draft",
+        "hold"
+      ],
+      "description": "`app.descriptor` `delivery.pr`."
+    },
+    "ai": {
+      "type": "string",
+      "enum": [
+        "allowed",
+        "forbidden"
+      ],
+      "description": "`app.descriptor` `policy.ai`."
+    },
+    "action": {
+      "type": "string",
+      "enum": [
+        "planned",
+        "onboarded",
+        "already-onboarded",
+        "refused"
+      ],
+      "description": "What the command did."
+    },
+    "ok": {
+      "type": "boolean",
+      "description": "Whether the command succeeded."
+    },
+    "code": {
+      "type": "string",
+      "maxLength": 64,
+      "pattern": "^[a-z0-9][a-z0-9_-]*$",
+      "description": "Stable short code of the outcome, for a caller to act on."
+    },
+    "reason": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 300,
+      "pattern": "^[^\\r\\n]*$",
+      "description": "One line saying what happened, scrubbed."
+    },
+    "checks": {
+      "type": "array",
+      "description": "The preflight checks that ran. Empty when the command was refused before any.",
+      "items": {
+        "type": "object",
+        "required": [
+          "name",
+          "ok",
+          "line"
+        ],
+        "additionalProperties": false,
+        "properties": {
+          "name": {
+            "type": "string",
+            "maxLength": 64,
+            "pattern": "^[a-z][a-z0-9-]*$",
+            "description": "Which check, as a short slug."
+          },
+          "ok": {
+            "type": "boolean",
+            "description": "Whether it passed."
+          },
+          "line": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 300,
+            "pattern": "^[^\\r\\n]*$",
+            "description": "One line saying what was found, scrubbed."
+          }
+        }
+      }
+    },
+    "steps": {
+      "type": "array",
+      "description": "What plan would do or apply did, in order. Empty when the command was refused before it had any.",
+      "items": {
+        "type": "object",
+        "required": [
+          "action",
+          "target",
+          "result"
+        ],
+        "additionalProperties": false,
+        "properties": {
+          "action": {
+            "type": "string",
+            "maxLength": 64,
+            "pattern": "^[a-z][a-z0-9-]*$",
+            "description": "What the step does, as a short slug."
+          },
+          "target": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 300,
+            "pattern": "^[^\\r\\n]*$",
+            "description": "What it acts on."
+          },
+          "result": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 300,
+            "pattern": "^[^\\r\\n]*$",
+            "description": "In a plan, what apply would do; in an apply, what happened. One line, scrubbed."
+          }
+        }
+      }
+    },
+    "appYaml": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 20000,
+      "description": "The `app.yaml` the command writes (apply) or would write (plan), as text."
+    }
+  },
+  "allOf": [
+    {
+      "if": {
+        "properties": {
+          "mode": {
+            "const": "plan"
+          }
+        },
+        "required": [
+          "mode"
+        ]
+      },
+      "then": {
+        "properties": {
+          "action": {
+            "enum": [
+              "planned",
+              "already-onboarded",
+              "refused"
+            ]
+          }
+        }
+      },
+      "else": {
+        "properties": {
+          "action": {
+            "enum": [
+              "onboarded",
+              "already-onboarded",
+              "refused"
+            ]
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "ok": {
+            "const": true
+          }
+        },
+        "required": [
+          "ok"
+        ]
+      },
+      "then": {
+        "properties": {
+          "action": {
+            "not": {
+              "const": "refused"
+            }
+          }
+        }
+      },
+      "else": {
+        "properties": {
+          "action": {
+            "const": "refused"
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "action": {
+            "not": {
+              "const": "refused"
+            }
+          }
+        },
+        "required": [
+          "action"
+        ]
+      },
+      "then": {
+        "required": [
+          "display",
+          "trackerKey",
+          "repo",
+          "forge",
+          "connection",
+          "integrationBranch",
+          "pr",
+          "ai"
+        ]
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "action": {
+            "enum": [
+              "planned",
+              "onboarded"
+            ]
+          }
+        },
+        "required": [
+          "action"
+        ]
+      },
+      "then": {
+        "required": [
+          "appYaml"
+        ],
+        "properties": {
+          "checks": {
+            "items": {
+              "properties": {
+                "ok": {
+                  "const": true
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "if": true,
+      "then": {
+        "$ref": "#/$defs/noSecretText"
+      }
+    }
+  ],
+  "$defs": {
+    "noSecretText": {
+      "description": "Applied to the whole receipt: no string anywhere may look like a secret or a path to a key or token.",
+      "not": {
+        "type": "string",
+        "pattern": "gh[pousr]_[A-Za-z0-9]{16,}|github_pat_[A-Za-z0-9_]{20,}|gl(pat|ptt|dt|rt|cbt|oas|soat)-[A-Za-z0-9_-]{16,}|-----BEGIN [A-Z0-9 ]*PRIVATE KEY|[Bb]earer [A-Za-z0-9._~+/=-]{16,}|[A-Za-z][A-Za-z0-9+.-]*://[^/\\s:@]+:[^/\\s@]+@|https?://[^/\\s@]+@|(^|[/\\\\])\\.ssh([/\\\\]|$)|id_(rsa|ed25519|ecdsa|dsa)|\\.(pem|ppk|token)([^A-Za-z0-9]|$)"
+      },
+      "additionalProperties": {
+        "$ref": "#/$defs/noSecretText"
+      },
+      "items": {
+        "$ref": "#/$defs/noSecretText"
+      }
+    }
+  }
+}

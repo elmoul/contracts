@@ -153,6 +153,10 @@ export type {
   ChangeRequestPipelineState,
   ChangeRequestReviewComment,
 } from "./launcher-change-request-read-result";
+// Phase 6 part 1b, connect a client repository (demand conventions-20261223-contracts-phase6-client-project-shapes).
+export type { LauncherOnboardClientReceipt } from "./launcher-onboard-client-receipt";
+export type { PlannerClientProjectRequest } from "./planner-client-project-request";
+export type { PlannerClientProjectResponse } from "./planner-client-project-response";
 
 // app.descriptor (app.yaml) — distinct from app.manifest.
 export type { AppDescriptor, AppReleaseServerSettings } from "./app-descriptor";

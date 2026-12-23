@@ -1,0 +1,41 @@
+{
+  "mode": "apply",
+  "project": {
+    "id": "0-12",
+    "shortName": "ACME",
+    "name": "Acme Portal",
+    "isNew": true,
+    "url": "http://localhost:8096/projects/ACME"
+  },
+  "stage": {
+    "present": true,
+    "values": [
+      "Plan",
+      "Develop",
+      "Review",
+      "Staging",
+      "Done"
+    ],
+    "missing": []
+  },
+  "stateField": "Stage",
+  "deliveryEnabled": true,
+  "steps": [
+    {
+      "action": "create-project",
+      "target": "ACME",
+      "result": "created"
+    },
+    {
+      "action": "add-state-field",
+      "target": "Stage",
+      "result": "added"
+    },
+    {
+      "action": "enable-delivery",
+      "target": "ACME",
+      "result": "enabled"
+    }
+  ],
+  "ownerSteps": []
+}

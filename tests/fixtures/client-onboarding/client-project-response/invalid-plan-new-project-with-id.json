@@ -1,0 +1,39 @@
+{
+  "mode": "plan",
+  "project": {
+    "shortName": "ACME",
+    "name": "Acme Portal",
+    "isNew": true,
+    "id": "0-12"
+  },
+  "stage": {
+    "present": false,
+    "values": [],
+    "missing": [
+      "Plan",
+      "Develop",
+      "Review",
+      "Staging"
+    ]
+  },
+  "stateField": "Stage",
+  "deliveryEnabled": false,
+  "steps": [
+    {
+      "action": "create-project",
+      "target": "ACME",
+      "result": "would create the project"
+    },
+    {
+      "action": "add-state-field",
+      "target": "Stage",
+      "result": "would add the field with Plan, Develop, Review, Staging, Done"
+    },
+    {
+      "action": "enable-delivery",
+      "target": "ACME",
+      "result": "would enable delivery"
+    }
+  ],
+  "ownerSteps": []
+}

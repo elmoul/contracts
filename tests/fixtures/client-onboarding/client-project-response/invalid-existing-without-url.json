@@ -1,0 +1,39 @@
+{
+  "mode": "apply",
+  "project": {
+    "id": "0-12",
+    "shortName": "ACME",
+    "name": "Acme Portal",
+    "isNew": false
+  },
+  "stage": {
+    "present": false,
+    "values": [],
+    "missing": [
+      "Plan",
+      "Develop",
+      "Review",
+      "Staging"
+    ]
+  },
+  "stateField": "State",
+  "deliveryEnabled": true,
+  "steps": [
+    {
+      "action": "reuse-project",
+      "target": "ACME",
+      "result": "already exists, reused"
+    },
+    {
+      "action": "record-state-field",
+      "target": "State",
+      "result": "recorded"
+    },
+    {
+      "action": "enable-delivery",
+      "target": "ACME",
+      "result": "enabled"
+    }
+  ],
+  "ownerSteps": []
+}

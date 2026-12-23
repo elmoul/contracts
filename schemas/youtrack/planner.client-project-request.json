@@ -1,0 +1,34 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://platform/contracts/youtrack/planner.client-project-request",
+  "title": "PlannerClientProjectRequest",
+  "description": "`youtrack.planner.client-project-request/1`: body of the `backlog-planner` call that creates a tracker project for a client app with no Harvest brief (D175, Phase 6 part 1b: connect a client repository from the console). The answer is `planner.client-project-response` inside `{\"data\": ...}`; a failure is the planner's usual `{\"error\": ...}` envelope (`planner.error`). `mode: plan` writes nothing. There is nothing else to send: the planner derives the rest. No property carries a credential; the planner's tracker token never travels in this body. Fulfils demand `conventions-20261223-contracts-phase6-client-project-shapes`.",
+  "type": "object",
+  "required": [
+    "projectKey",
+    "projectName",
+    "mode"
+  ],
+  "additionalProperties": false,
+  "properties": {
+    "projectKey": {
+      "type": "string",
+      "pattern": "^[A-Za-z][A-Za-z0-9_]{1,9}$",
+      "description": "Same rule as on the from-brief call: 2 to 10 characters, a letter, then letters, digits or `_`. The planner upper-cases it."
+    },
+    "projectName": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 100,
+      "description": "Whitespace is collapsed by the planner."
+    },
+    "mode": {
+      "type": "string",
+      "enum": [
+        "plan",
+        "apply"
+      ],
+      "description": "`plan` says what apply would do and writes nothing; `apply` does it."
+    }
+  }
+}

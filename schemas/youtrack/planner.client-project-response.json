@@ -1,0 +1,242 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://platform/contracts/youtrack/planner.client-project-response",
+  "title": "PlannerClientProjectResponse",
+  "description": "`youtrack.planner.client-project-response/1`: the `data` payload of a 200 answer to `planner.client-project-request` (D175, Phase 6 part 1b). The `project`, `stage` and `ownerSteps` parts have the shapes of `planner.brief-project-response`. A refusal or failure is not this shape: it is `{\"error\": ...}` with `planner.error`. Nothing here carries a credential or a raw upstream body. Fulfils demand `conventions-20261223-contracts-phase6-client-project-shapes`.\n\n**Plan and apply.** In `mode: plan` nothing is written. `project.isNew` is true when apply would create the project (plan) or this run created it (apply). `stage`, `stateField` and `deliveryEnabled` describe the project as it is when the answer is made; for a project that does not exist yet, `stage.present` is false, `stage.values` is empty and `deliveryEnabled` is false, and `stateField` is the field apply would record.\n\n**Conditional rules in this schema** (`allOf` of `if`/`then`; generated TypeScript and Python types do not enforce them): a plan for a project that does not exist has no `project.id` and no `project.url` and `deliveryEnabled` false; every other answer (an apply, or an existing project) has both `project.id` and `project.url`.",
+  "type": "object",
+  "required": [
+    "mode",
+    "project",
+    "stage",
+    "stateField",
+    "deliveryEnabled",
+    "steps",
+    "ownerSteps"
+  ],
+  "additionalProperties": false,
+  "properties": {
+    "mode": {
+      "type": "string",
+      "enum": [
+        "plan",
+        "apply"
+      ],
+      "description": "The request's `mode`."
+    },
+    "project": {
+      "type": "object",
+      "required": [
+        "shortName",
+        "name",
+        "isNew"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "type": "string",
+          "minLength": 1,
+          "description": "The tracker's project id. Absent in a plan when the project does not exist."
+        },
+        "shortName": {
+          "type": "string"
+        },
+        "name": {
+          "type": "string"
+        },
+        "isNew": {
+          "type": "boolean",
+          "description": "true when apply would create the project (plan) or this run created it (apply); false when an existing one is reused."
+        },
+        "url": {
+          "type": "string",
+          "minLength": 1,
+          "description": "Absent in a plan when the project does not exist."
+        }
+      }
+    },
+    "stage": {
+      "type": "object",
+      "required": [
+        "present",
+        "values",
+        "missing"
+      ],
+      "additionalProperties": false,
+      "description": "The `Stage` state field. Values the planner creates on a new project: Plan, Develop, Review, Staging, Done.",
+      "properties": {
+        "present": {
+          "type": "boolean"
+        },
+        "values": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "missing": {
+          "type": "array",
+          "items": {
+            "enum": [
+              "Plan",
+              "Develop",
+              "Review",
+              "Staging"
+            ]
+          }
+        }
+      }
+    },
+    "stateField": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "minLength": 1,
+      "description": "The state field this project's delivery reads, recorded per project. null when the project has no state field."
+    },
+    "deliveryEnabled": {
+      "type": "boolean",
+      "description": "Whether the Factory may deliver this project's issues."
+    },
+    "steps": {
+      "type": "array",
+      "description": "What plan would do or apply did, in order.",
+      "items": {
+        "type": "object",
+        "required": [
+          "action",
+          "target",
+          "result"
+        ],
+        "additionalProperties": false,
+        "properties": {
+          "action": {
+            "type": "string",
+            "maxLength": 64,
+            "pattern": "^[a-z][a-z0-9-]*$",
+            "description": "What the step does, as a short slug."
+          },
+          "target": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 300,
+            "pattern": "^[^\\r\\n]*$",
+            "description": "What it acts on."
+          },
+          "result": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 300,
+            "pattern": "^[^\\r\\n]*$",
+            "description": "In a plan, what apply would do; in an apply, what happened. One line, scrubbed."
+          }
+        }
+      }
+    },
+    "ownerSteps": {
+      "type": "array",
+      "description": "What the owner still has to do; normally empty.",
+      "items": {
+        "type": "object",
+        "required": [
+          "code",
+          "what",
+          "setting",
+          "value",
+          "command"
+        ],
+        "additionalProperties": false,
+        "properties": {
+          "code": {
+            "enum": [
+              "add_project_key",
+              "set_state_field",
+              "add_stage_field",
+              "complete_stage_values"
+            ]
+          },
+          "what": {
+            "type": "string"
+          },
+          "setting": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "value": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "command": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "Command text the owner runs (`cd youtrack && docker compose up -d backlog-planner`), or null when the step is done in YouTrack."
+          }
+        }
+      }
+    }
+  },
+  "allOf": [
+    {
+      "if": {
+        "properties": {
+          "mode": {
+            "const": "plan"
+          },
+          "project": {
+            "properties": {
+              "isNew": {
+                "const": true
+              }
+            },
+            "required": [
+              "isNew"
+            ]
+          }
+        },
+        "required": [
+          "mode",
+          "project"
+        ]
+      },
+      "then": {
+        "properties": {
+          "deliveryEnabled": {
+            "const": false
+          },
+          "project": {
+            "not": {
+              "anyOf": [
+                {
+                  "required": [
+                    "id"
+                  ]
+                },
+                {
+                  "required": [
+                    "url"
+                  ]
+                }
+              ]
+            }
+          }
+        }
+      },
+      "else": {
+        "properties": {
+          "project": {
+            "required": [
+              "id",
+              "url"
+            ]
+          }
+        }
+      }
+    }
+  ]
+}

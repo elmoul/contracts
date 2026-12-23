@@ -1,0 +1,32 @@
+{
+  "app": "acme-portal",
+  "mode": "plan",
+  "display": "Acme Portal",
+  "trackerKey": "ACME",
+  "repo": "https://github.com/acme/portal",
+  "forge": {
+    "kind": "gitlab",
+    "host": "gitlab.example.com"
+  },
+  "connection": "gitlab-acme",
+  "integrationBranch": "develop",
+  "pr": "hold",
+  "ai": "allowed",
+  "action": "refused",
+  "ok": false,
+  "code": "forge-host-mismatch",
+  "reason": "the repository host is not the connection host",
+  "checks": [
+    {
+      "name": "connection-ready",
+      "ok": true,
+      "line": "gitlab-acme is complete and its last test passed"
+    },
+    {
+      "name": "forge-host-matches",
+      "ok": false,
+      "line": "github.com is not gitlab.example.com"
+    }
+  ],
+  "steps": []
+}

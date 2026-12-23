@@ -16,6 +16,17 @@ Fixes/clarifications bump patch.
 
 ---
 
+## v0.92.0 - 2026-12-23
+
+**Phase 6 part 1b: connect a client repository** (version 0.92.0, not tagged, not pushed). Fulfils demand `conventions-20261223-contracts-phase6-client-project-shapes` (D175, D123). Java, TypeScript and Python versions at 0.92.0. Additive (minor): three new schemas, nothing existing changes.
+
+- **Added** `youtrack/planner.client-project-request` (`youtrack.planner.client-project-request/1`, closed, all required): `projectKey` (the from-brief call's pattern), `projectName`, `mode` (`plan` writes nothing, `apply`).
+- **Added** `youtrack/planner.client-project-response` (`youtrack.planner.client-project-response/1`, closed, all required): `mode`, `project` {`id?`, `shortName`, `name`, `isNew`, `url?`}, `stage` {`present`, `values`, `missing`}, `stateField` (the field this project's delivery reads; null when it has none), `deliveryEnabled`, `steps[]` {`action`, `target`, `result`}, `ownerSteps` (normally empty). `id` and `url` are absent exactly in a plan for a project that does not exist yet. `stage` and `ownerSteps` are the from-brief answer's shapes (the test fails if they drift). Errors reuse `planner.error`, unchanged.
+- **Added** `launcher/onboard-client-receipt` (`launcher.onboard-client-receipt/1`, closed): `app`, `mode`, `display`, `trackerKey`, `repo`, `forge` {`kind`, `host`, `port?`}, `connection`, `integrationBranch`, `pr`, `ai`, `action` (`planned`, `onboarded`, `already-onboarded`, `refused`), `ok`, `code`, `reason`, `checks[]` {`name`, `ok`, `line`}, `steps[]` {`action`, `target`, `result`}, `appYaml?`. No key or token path field exists, and no string may look like a forge token, a private key, a password or token in a URL, or an SSH key or token file path. A refused receipt may omit the fields it never resolved.
+- Conditional rules and the secret-shaped string refusal are not enforced by the generated TypeScript, Python and Java types.
+- Bindings: Java package `io.platform.contracts.launcheronboardclient` (the planner shapes have no Java binding, as before); TypeScript `LauncherOnboardClientReceipt`, `PlannerClientProjectRequest`, `PlannerClientProjectResponse`; Python `platform_contracts.launcher.onboard_client_receipt`, `platform_contracts.youtrack.planner_client_project_request`, `.planner_client_project_response`.
+- Tests: `tests/validate_client_onboarding.py` with examples under `tests/fixtures/client-onboarding/`, wired into `tests/run_all.py`.
+
 ## v0.91.0 - 2026-12-23
 
 **Phase 6: connection SSH port, pull-request token and change-request read** (version 0.91.0, not tagged, not pushed). Fulfils demand `conventions-20261223-contracts-phase6-connection-port-token-and-forge-read`. Java, TypeScript and Python versions at 0.91.0. Additive (minor): every record valid before stays valid.

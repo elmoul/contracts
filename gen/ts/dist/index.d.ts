@@ -89,6 +89,9 @@ export type { LauncherPublicationReceipt, PublishDiscardReceipt, MergeReceipt, R
 export type { LauncherProviderAccount } from "./launcher-provider-account";
 export type { LauncherSetupReceipt } from "./launcher-setup-receipt";
 export type { ChangeRequestReadResult, ChangeRequestForge, ChangeRequestForgeKind, ChangeRequestState, ChangeRequestMerge, ChangeRequestMergeMethod, ChangeRequestPipeline, ChangeRequestPipelineState, ChangeRequestReviewComment, } from "./launcher-change-request-read-result";
+export type { LauncherOnboardClientReceipt } from "./launcher-onboard-client-receipt";
+export type { PlannerClientProjectRequest } from "./planner-client-project-request";
+export type { PlannerClientProjectResponse } from "./planner-client-project-response";
 export type { AppDescriptor, AppReleaseServerSettings } from "./app-descriptor";
 export type { PlannerBriefProjectRequest } from "./planner-brief-project-request";
 export type { PlannerBriefProjectResponse } from "./planner-brief-project-response";

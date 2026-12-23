@@ -1,0 +1,66 @@
+{
+  "app": "acme-portal",
+  "mode": "plan",
+  "display": "Acme Portal",
+  "trackerKey": "ACME",
+  "repo": "ssh://git@gitlab.example.com:2222/acme/web/portal.git",
+  "forge": {
+    "kind": "gitlab",
+    "host": "gitlab.example.com",
+    "port": 2222
+  },
+  "connection": "gitlab-acme",
+  "integrationBranch": "develop",
+  "pr": "hold",
+  "ai": "allowed",
+  "action": "planned",
+  "ok": true,
+  "code": "ok",
+  "reason": "ready to connect",
+  "checks": [
+    {
+      "name": "connection-ready",
+      "ok": true,
+      "line": "gitlab-acme is complete and its last test passed"
+    },
+    {
+      "name": "forge-host-matches",
+      "ok": true,
+      "line": "gitlab.example.com matches the connection"
+    },
+    {
+      "name": "repo-readable",
+      "ok": true,
+      "line": "the repository is readable with the connection's key"
+    },
+    {
+      "name": "branch-exists",
+      "ok": true,
+      "line": "develop exists"
+    },
+    {
+      "name": "folder-free",
+      "ok": true,
+      "line": "acme-portal is free"
+    }
+  ],
+  "steps": [
+    {
+      "action": "init-hexagon",
+      "target": "acme-portal",
+      "result": "would create the local hexagon"
+    },
+    {
+      "action": "write-descriptor",
+      "target": "acme-portal/app.yaml",
+      "result": "would write app.yaml"
+    },
+    {
+      "action": "clone-app",
+      "target": "acme-portal/app",
+      "result": "would clone the repository"
+    }
+  ],
+  "appYaml": "schema: app.descriptor/1\nname: acme-portal\ndisplay: Acme Portal\ntracker:\n  youtrack: ACME\n  workflow:\n    planned: Plan\n    developing: Develop\n    ready-for-test: Review\n    accepted: Staging\ncode:\n  layout: wrapped\n  appRoot: app\n  ownership: third-party\n  access: push\n  repo: https://gitlab.example.com/acme/web/portal\n  host: gitlab.example.com\n  slug: acme/web/portal\n  integrationBranch: develop\n  credential: gitlab-acme\ndelivery:\n  mode: pr-only\n  pr: hold\n  requiredChecks: []\npolicy:\n  ai: allowed\n",
+  "token": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx"
+}
