@@ -47,6 +47,10 @@ export interface RegistryEntry {
   app?: {
     name: string;
     /**
+     * The descriptor's `display`: the app's human display name.
+     */
+    display?: string;
+    /**
      * YouTrack project key (descriptor tracker.youtrack).
      */
     trackerKey: string;

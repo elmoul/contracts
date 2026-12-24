@@ -148,6 +148,9 @@ class App(BaseModel):
         extra='forbid',
     )
     name: constr(pattern=r'^[a-z][a-z0-9-]+$')
+    display: constr(min_length=1, max_length=80) | None = Field(
+        None, description="The descriptor's `display`: the app's human display name."
+    )
     trackerKey: constr(pattern=r'^[A-Z][A-Z0-9]*$') = Field(
         ..., description='YouTrack project key (descriptor tracker.youtrack).'
     )

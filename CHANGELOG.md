@@ -16,6 +16,13 @@ Fixes/clarifications bump patch.
 
 ---
 
+## v0.93.0 - 2026-12-24
+
+**The registry entry can carry the app's real name** (version 0.93.0; tag local, not pushed). Fulfils demand `conventions-20261224-contracts-registry-app-display-name`. Java, TypeScript and Python versions at 0.93.0. Additive (minor).
+
+- **Added** `control-plane/registry.entry`: optional `app.display` (string, 1 to 80 characters), the descriptor's `display`. Not required: every entry served today still validates.
+- **Order of adoption:** `app` is closed, so consumers which validate the entry strictly (factory) re-pin to v0.93.0 BEFORE control-plane serves the field.
+
 ## v0.92.0 - 2026-12-23
 
 **Phase 6 part 1b: connect a client repository** (version 0.92.0, not tagged, not pushed). Fulfils demand `conventions-20261223-contracts-phase6-client-project-shapes` (D175, D123). Java, TypeScript and Python versions at 0.92.0. Additive (minor): three new schemas, nothing existing changes.

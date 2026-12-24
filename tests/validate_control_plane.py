@@ -132,6 +132,9 @@ def main() -> int:
 
     reg_base = {**GOOD_REGISTRY_ENTRY, "kind": "app"}
     expect_valid(registry_schema, {**reg_base, "app": APP_SUMMARY}, "registry.entry: app summary without design (known-good)")
+    expect_valid(registry_schema, {**reg_base, "app": {**APP_SUMMARY, "display": "PlantPal"}}, "registry.entry: app summary with display (known-good; the one above has none)")
+    for display in ("", "x" * 81):
+        expect_invalid(registry_schema, {**reg_base, "app": {**APP_SUMMARY, "display": display}}, f"registry.entry: app.display of length {len(display)} (known-bad)")
     for i, d in enumerate(GOOD_DESIGNS):
         expect_valid(registry_schema, {**reg_base, "app": {**APP_SUMMARY, "design": d}}, f"registry.entry: app.design #{i} (known-good)")
     for i, d in enumerate(BAD_DESIGNS):
