@@ -10,7 +10,7 @@ acceptance-criteria:
   - "The running factory is on v0.94.0 before youtrack sends `clientIssue`: today the youtrack demand does not wait for factory"
   - "The running factory is on v0.94.0 before control-plane serves `people` (already ordered so)"
 needs-owner: false
-status: open
+status: archived
 after: [conventions-20261224-contracts-client-run-people-and-issue-shapes]
 ---
 
