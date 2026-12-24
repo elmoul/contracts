@@ -8,7 +8,7 @@ acceptance-criteria:
   - "The control-plane demand names contracts v0.95.0 as its pin, once the owner has pushed the v0.95.0 tag"
   - "control-plane's RealCatalogTest reads the v0.95.0 contracts worktree and passes on the live catalog"
 needs-owner: false
-status: open
+status: archived
 after: [conventions-20261224-contracts-rule-scope-repo]
 ---
 
