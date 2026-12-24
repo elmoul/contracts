@@ -6,5 +6,37 @@
     "file": "HEXAGON.md",
     "line": null,
     "contractSection": "front matter"
+  },
+  {
+    "id": "code-vs-contract-d0d9f620",
+    "kind": "code-vs-contract",
+    "summary": "HEXAGON.md says each contract is versioned independently, but the contract (§2) says one repo-wide semver per tag.",
+    "file": "HEXAGON.md",
+    "line": null,
+    "contractSection": "2"
+  },
+  {
+    "id": "code-vs-contract-8c627084",
+    "kind": "code-vs-contract",
+    "summary": "HEXAGON.md says the repo publishes bindings as a Maven artifact, npm package and pip package. The contract (§3) says there is no registry and no publish step.",
+    "file": "HEXAGON.md",
+    "line": null,
+    "contractSection": "3"
+  },
+  {
+    "id": "code-vs-contract-22dec579",
+    "kind": "code-vs-contract",
+    "summary": "The CHANGELOG.md header and README.md say version files bump only for the languages whose output changed. The contract (§2) says all three version files move at every tag.",
+    "file": "CHANGELOG.md",
+    "line": null,
+    "contractSection": "2"
+  },
+  {
+    "id": "code-vs-contract-2fd4a7f0",
+    "kind": "code-vs-contract",
+    "summary": "§10 lists the app-studio schema family (`app.mission`, `app.task-plan`) as retired, but its generated bindings are still committed, and §8 says their removal is planned.",
+    "file": "gen/python/platform_contracts/app_studio/app_mission.py",
+    "line": null,
+    "contractSection": "10"
   }
 ]
