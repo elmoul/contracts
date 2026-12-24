@@ -8,7 +8,7 @@ acceptance-criteria:
   - "factory pins contracts v0.95.1, once the owner has pushed the v0.95.1 tag"
   - "factory puts `packages` into the parked resume request before it checks it with the binding, and the workaround in `src/factory/task_parking.py` is removed"
 needs-owner: false
-status: open
+status: archived
 after: [factory-20261224-contracts-parked-resume-binding-lacks-packages]
 ---
 
