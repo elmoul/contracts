@@ -93,6 +93,10 @@ export type { ClientIssuesReadResult, ClientIssuesForge, ClientIssuesForgeKind, 
 export type { LauncherOnboardClientReceipt } from "./launcher-onboard-client-receipt";
 export type { PlannerClientProjectRequest } from "./planner-client-project-request";
 export type { PlannerClientProjectResponse } from "./planner-client-project-response";
+export type { PlannerClientIssuesSetting } from "./planner-client-issues-setting";
+export type { PlannerClientIssuesSettingRequest } from "./planner-client-issues-setting-request";
+export type { PlannerClientIssuesPass } from "./planner-client-issues-pass";
+export type { PlannerClientIssuesCheck } from "./planner-client-issues-check";
 export type { AppDescriptor, AppReleaseServerSettings, AppRun, AppRunPackage, AppPerson } from "./app-descriptor";
 export type { PlannerBriefProjectRequest } from "./planner-brief-project-request";
 export type { PlannerBriefProjectResponse } from "./planner-brief-project-response";

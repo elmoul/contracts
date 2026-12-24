@@ -6,7 +6,7 @@
 
     <groupId>io.platform</groupId>
     <artifactId>contracts</artifactId>
-    <version>0.95.1</version>
+    <version>0.96.0</version>
     <packaging>jar</packaging>
 
     <name>platform-contracts</name>
@@ -421,6 +421,29 @@
                                 <sourcePath>${project.basedir}/../../schemas/launcher/client-issues.read-result.json</sourcePath>
                             </sourcePaths>
                             <targetPackage>io.platform.contracts.launcherclientissues</targetPackage>
+                            <outputDirectory>${project.basedir}/target/generated-sources/jsonschema2pojo</outputDirectory>
+                            <annotationStyle>jackson2</annotationStyle>
+                            <includeAdditionalProperties>false</includeAdditionalProperties>
+                            <includeConstructors>true</includeConstructors>
+                            <generateBuilders>false</generateBuilders>
+                            <useTitleAsClassname>true</useTitleAsClassname>
+                            <dateTimeType>java.time.OffsetDateTime</dateTimeType>
+                            <useJakartaValidation>true</useJakartaValidation>
+                        </configuration>
+                    </execution>
+                    <execution>
+                        <id>planner-client-issues</id>
+                        <goals>
+                            <goal>generate</goal>
+                        </goals>
+                        <configuration>
+                            <sourcePaths>
+                                <sourcePath>${project.basedir}/../../schemas/youtrack/planner.client-issues-setting.json</sourcePath>
+                                <sourcePath>${project.basedir}/../../schemas/youtrack/planner.client-issues-setting-request.json</sourcePath>
+                                <sourcePath>${project.basedir}/../../schemas/youtrack/planner.client-issues-pass.json</sourcePath>
+                                <sourcePath>${project.basedir}/../../schemas/youtrack/planner.client-issues-check.json</sourcePath>
+                            </sourcePaths>
+                            <targetPackage>io.platform.contracts.plannerclientissues</targetPackage>
                             <outputDirectory>${project.basedir}/target/generated-sources/jsonschema2pojo</outputDirectory>
                             <annotationStyle>jackson2</annotationStyle>
                             <includeAdditionalProperties>false</includeAdditionalProperties>

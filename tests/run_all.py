@@ -46,6 +46,7 @@ VALIDATORS = [
     "validate_launcher_setup.py",
     "validate_client_onboarding.py",
     "validate_client_run.py",
+    "validate_planner_client_issues.py",
     "validate_release_record.py",
     "validate_observe.py",
     "validate_conception.py",

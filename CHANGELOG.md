@@ -16,6 +16,19 @@ Fixes/clarifications bump patch.
 
 ---
 
+## v0.96.0 - 2026-12-24
+
+**The planner's client-issues switch and its last pass** (version 0.96.0; not tagged, not pushed: the owner's side does both). Fulfils demand `conventions-20261224-contracts-planner-client-issues-switch` (D176 point 4). Java, TypeScript and Python versions at 0.96.0. Additive (minor): four new schemas, no existing one changed. They describe what `backlog-planner` serves since youtrack 2ceb6e7; the planner changes nothing.
+
+- **Added** `youtrack/planner.client-issues-setting`: `app`, `project`, `enabled`, `lastPass` (a pass, or null). One item of `GET /client-issues` and the answer of `GET` and `PUT /client-issues/{project}/settings`.
+- **Added** `youtrack/planner.client-issues-setting-request`: the `PUT` body, `enabled` only.
+- **Added** `youtrack/planner.client-issues-pass`: `outcome`, `reason` (null exactly when `outcome` is `ok`), `created`, `noted`, `waiting`, `at`.
+- **Added** `youtrack/planner.client-issues-check`: the answer of `POST /client-issues/{project}/check`: the pass with `app` and `project`, or only `app`, `project` and `outcome: "off"` for an app that is switched off.
+- `outcome` is a plain string with its documented values, not a closed enum. **A reader treats a value it does not know as a failure, with its `reason`.**
+- The conditional rules (`reason`, and what `off` leaves out) are not enforced by the generated types.
+- Bindings: TypeScript `PlannerClientIssuesSetting`, `PlannerClientIssuesSettingRequest`, `PlannerClientIssuesPass`, `PlannerClientIssuesCheck`; Python modules of the same names in `platform_contracts.youtrack`; Java package `io.platform.contracts.plannerclientissues`, the first Java classes of the `planner.*` schemas. In Java and Python the type of `lastPass` is a class `LastPass` with the members of the pass. The Java classes leave a null out when they write JSON, so they are for reading.
+- Examples: `tests/fixtures/planner-client-issues/`. Tests: `tests/validate_planner_client_issues.py`, wired into `tests/run_all.py`, and `PlannerClientIssuesContractsTest` in Java.
+
 ## v0.95.1 - 2026-12-24
 
 **The parked resume binding accepts `dispatch.packages`** (version 0.95.1; tag local, not pushed). Fulfils demand `factory-20261224-contracts-parked-resume-binding-lacks-packages`. Java, TypeScript and Python versions at 0.95.1. Fix (patch): no schema changed.

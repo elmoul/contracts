@@ -1,0 +1,13 @@
+{
+  "app": "ezbookkeeping",
+  "project": "EZB",
+  "enabled": true,
+  "lastPass": {
+    "outcome": "unreadable",
+    "reason": "no-access",
+    "created": [],
+    "noted": [],
+    "waiting": 0,
+    "at": "2026-12-24T18:10:00Z"
+  }
+}

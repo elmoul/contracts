@@ -1,0 +1,10 @@
+{
+  "outcome": "tracker-failed",
+  "reason": "YouTrack answered 503",
+  "created": [
+    "EZB-43"
+  ],
+  "noted": [],
+  "waiting": 1,
+  "at": "2026-12-24T18:15:00Z"
+}

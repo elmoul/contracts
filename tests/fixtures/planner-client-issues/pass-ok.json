@@ -1,0 +1,14 @@
+{
+  "outcome": "ok",
+  "reason": null,
+  "created": [
+    "EZB-41",
+    "EZB-42"
+  ],
+  "noted": [
+    "EZB-12: changed",
+    "EZB-9: gone"
+  ],
+  "waiting": 3,
+  "at": "2026-12-24T18:05:00Z"
+}

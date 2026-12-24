@@ -1,0 +1,122 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://platform/contracts/youtrack/planner.client-issues-setting",
+  "title": "PlannerClientIssuesSetting",
+  "description": "`youtrack.planner.client-issues-setting/1`: whether the issues a client assigns to our account become tasks for one client app, and how the last pass went (D176 point 4). It is one item of `GET /client-issues` (`{\"data\": [<this>, ...]}`, sorted by app name, client apps only) and the `data` payload of `GET` and `PUT /client-issues/{project}/settings` (`{\"data\": <this>}`). Fulfils demand `conventions-20261224-contracts-planner-client-issues-switch`.\n\n**Failures** are `{\"error\": <planner.error>}`: `client_app_unknown` (404: no registered client app has this project), `registry_unavailable` (503), and until the planner has once read both the registry and YouTrack also its `tracker_*` codes (502, 503). The `PUT` also answers `owner_credential_required` (401, when the owner gate is on) and `invalid_request` (422). On a failure the switch is not known: a reader does not show it as off.\n\n**Conditional rule** (`if`/`then`; the generated TypeScript, Python and Java types do not enforce it): the one of `planner.client-issues-pass`, on `lastPass`.",
+  "type": "object",
+  "required": [
+    "app",
+    "project",
+    "enabled",
+    "lastPass"
+  ],
+  "additionalProperties": false,
+  "properties": {
+    "app": {
+      "type": "string",
+      "pattern": "^[a-z][a-z0-9-]{1,79}$",
+      "description": "The app's registry name."
+    },
+    "project": {
+      "type": "string",
+      "pattern": "^[A-Z][A-Z0-9]*$",
+      "description": "The app's YouTrack project key, in capitals. It is also the `{project}` of the routes, where the planner accepts any case."
+    },
+    "enabled": {
+      "type": "boolean",
+      "description": "Whether the planner copies this app's client issues. An app that existed before the planner's first pass starts off, a later one starts on."
+    },
+    "lastPass": {
+      "type": [
+        "object",
+        "null"
+      ],
+      "description": "The last finished pass (`planner.client-issues-pass`; a test keeps the two equal), null when there was none. It stays when the app is switched off.",
+      "required": [
+        "outcome",
+        "reason",
+        "created",
+        "noted",
+        "waiting",
+        "at"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "outcome": {
+          "type": "string",
+          "minLength": 1,
+          "description": "How the pass went. Deliberately a plain string, not a closed enum, so that a new value breaks no reader. The documented values:\n\n| `outcome` | Meaning |\n| --- | --- |\n| `ok` | The pass is done. |\n| `unreadable` | The launcher could not read the issues; `reason` is the launcher's own: `no-token`, `no-access` or free text (`launcher.client-issues.read-result`). |\n| `launcher-unavailable` | The launcher gave no usable answer; nothing changed. |\n| `no-project` | YouTrack has no project with this key; no task was made. |\n| `no-plan-stage` | The project's state field has no stage `Plan`; no task was made. |\n| `tracker-refused` | YouTrack refused a task or a comment; that one is tried again after an hour. |\n| `tracker-failed` | YouTrack failed, or did not accept the planner's token; what was done until then stays. |\n\n**An outcome a reader does not know is a failure**: it shows it as one, with its `reason`, and never as `ok` or as switched off. `off` is an answer of the check only and is never a stored pass.",
+          "examples": [
+            "ok",
+            "unreadable",
+            "launcher-unavailable",
+            "no-project",
+            "no-plan-stage",
+            "tracker-refused",
+            "tracker-failed"
+          ]
+        },
+        "reason": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "minLength": 1,
+          "description": "Why the outcome is not `ok`: `no-token`, `no-access` or a sentence. Always there on every other outcome, null on `ok`. It may quote the launcher or YouTrack: show it as text, never as markup."
+        },
+        "created": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "description": "The YouTrack ids of the tasks this pass made (`EZB-12`), in the order they were made; today at most ten per pass. An outcome other than `ok` can still have some."
+        },
+        "noted": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "description": "The comments this pass wrote, each as `<task id>: <kind>` (`EZB-12: changed`). The kinds today: `changed` (the client changed the issue), `gone` (closed, or no longer assigned to our account), `back` (open and assigned again)."
+        },
+        "waiting": {
+          "type": "integer",
+          "minimum": 0,
+          "description": "How many of the issues read in this pass were not copied yet. It is 0 on `unreadable` and `launcher-unavailable`, where it says nothing: no issue was read."
+        },
+        "at": {
+          "type": "string",
+          "format": "date-time",
+          "description": "When the pass ended, in UTC."
+        }
+      },
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "outcome": {
+                "const": "ok"
+              }
+            },
+            "required": [
+              "outcome"
+            ]
+          },
+          "then": {
+            "properties": {
+              "reason": {
+                "type": "null"
+              }
+            }
+          },
+          "else": {
+            "properties": {
+              "reason": {
+                "type": "string"
+              }
+            }
+          }
+        }
+      ]
+    }
+  }
+}

@@ -159,6 +159,11 @@ export type { ClientIssuesReadResult, ClientIssuesForge, ClientIssuesForgeKind, 
 export type { LauncherOnboardClientReceipt } from "./launcher-onboard-client-receipt";
 export type { PlannerClientProjectRequest } from "./planner-client-project-request";
 export type { PlannerClientProjectResponse } from "./planner-client-project-response";
+// The planner's client-issues switch and its last pass (v0.96.0, demand conventions-20261224-contracts-planner-client-issues-switch).
+export type { PlannerClientIssuesSetting } from "./planner-client-issues-setting";
+export type { PlannerClientIssuesSettingRequest } from "./planner-client-issues-setting-request";
+export type { PlannerClientIssuesPass } from "./planner-client-issues-pass";
+export type { PlannerClientIssuesCheck } from "./planner-client-issues-check";
 
 // app.descriptor (app.yaml) — distinct from app.manifest.
 export type { AppDescriptor, AppReleaseServerSettings, AppRun, AppRunPackage, AppPerson } from "./app-descriptor";
