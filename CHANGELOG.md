@@ -16,6 +16,13 @@ Fixes/clarifications bump patch.
 
 ---
 
+## v0.95.1 - 2026-12-24
+
+**The parked resume binding accepts `dispatch.packages`** (version 0.95.1; tag local, not pushed). Fulfils demand `factory-20261224-contracts-parked-resume-binding-lacks-packages`. Java, TypeScript and Python versions at 0.95.1. Fix (patch): no schema changed.
+
+- Python `parked_resume_request.Dispatch` and the TypeScript `ParkedResumeRequest` `dispatch` have the optional member `packages` (`prepared` or `none`). Both copies missed it in v0.94.0 and v0.95.0. The Java binding is generated from the schema at build time and was not changed.
+- `tests/validate_parked.py` now compares the Python `Dispatch` with `RunnerDispatchRequest`, member by member. The TypeScript copy has no such check.
+
 ## v0.95.0 - 2026-12-24
 
 **A conventions rule can be scoped to named repos** (version 0.95.0; tag local, not pushed). Fulfils demand `conventions-20261224-contracts-rule-scope-repo`. Java, TypeScript and Python versions at 0.95.0. Additive (minor): every rule valid before stays valid.

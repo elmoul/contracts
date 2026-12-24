@@ -157,6 +157,10 @@ export interface RunnerDispatchRequest {
    */
   runtime?: string;
   /**
+   * OPTIONAL (v0.94.0, D176 point 3): whether a client app's run starts with its packages installed. `prepared`: they are, and the run does not start when they cannot be. `none`: the preparation is skipped and the agent starts without packages, which is the owner's decision. ABSENT means `prepared`. Any other run is never prepared, with or without this field. When present it is part of the `requestHash` (see `runner.dispatch-reservation.json`).
+   */
+  packages?: "prepared" | "none";
+  /**
    * OPTIONAL task workspace (demand `factory-20261018-contracts-runner-workspace`; agent-runner demand `factory-20261017-agent-runner-task-workspaces`). Asks the runner to run this dispatch in a temporary git worktree on its own task branch instead of the repository's main checkout, so two tasks of one app can run at once. Only an app repository (one whose `app.yaml` says it is an app) accepts it; a hexagon or platform repository is refused and keeps the single-session rule. ABSENT means a plain run, exactly as before: every existing request stays valid, and an absent `workspace` is left out of the `requestHash` field list (see `runner.dispatch-reservation.json`). The task is named by exactly one of `taskId` or `key` (the runner treats both as the same thing).
    */
   workspace?: {

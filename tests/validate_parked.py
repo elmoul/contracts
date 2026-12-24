@@ -2,7 +2,9 @@
 Schema-level validation for schemas/agent-runner/parked.*.json (D115 parked work).
 
 Validates the JSON Schemas directly against example documents, independent of any
-language binding. Run: python tests/validate_parked.py
+language binding, then checks one thing about the Python binding: the resume
+request's own copy of the dispatch shape has every member of the dispatch request.
+Run: python tests/validate_parked.py
 """
 import copy
 import hashlib
@@ -15,6 +17,11 @@ from referencing import Registry, Resource
 
 ROOT = Path(__file__).resolve().parent.parent
 SCHEMAS = ROOT / "schemas" / "agent-runner"
+
+sys.path.insert(0, str(ROOT / "gen" / "python"))
+
+from platform_contracts.agent_runner.parked_resume_request import Dispatch  # noqa: E402
+from platform_contracts.agent_runner.runner_dispatch_request import RunnerDispatchRequest  # noqa: E402
 
 SHA = "0123456789abcdef0123456789abcdef01234567"
 DEMAND_A = "dashboard-20260930-d115-parked-work"
@@ -109,6 +116,24 @@ def resume_request(ev, action, wait_id="wait-plantpal-pr-92"):
         "dispatch": {"repo": "plantpal", "prompt": "Resume: CI failed on backend-tests. Fix it.",
                      "dispatchKey": resume_key(wait_id, ev["eventKey"])},
     }
+
+
+def check_resume_dispatch_binding():
+    expected = RunnerDispatchRequest.model_json_schema()
+    actual = Dispatch.model_json_schema()
+    # the one difference the resume schema makes: dispatchKey is required, so not nullable
+    key = expected["properties"]["dispatchKey"]
+    key.update(key.pop("anyOf")[0])
+    del key["default"]
+    expected["required"].append("dispatchKey")
+    for schema in (expected, actual):
+        del schema["title"]
+        schema["required"].sort()
+    names = expected["properties"].keys() | actual["properties"].keys()
+    differing = sorted(n for n in names if expected["properties"].get(n) != actual["properties"].get(n))
+    if differing or expected != actual:
+        raise AssertionError(f"parked_resume_request.Dispatch differs from RunnerDispatchRequest; members: {differing}")
+    print("PASS  python binding: the resume dispatch has every member of the dispatch request")
 
 
 def main():
@@ -212,6 +237,8 @@ def main():
     if after["type"] != "array" or after["items"].get("type") != "string" or "minItems" not in after:
         raise AssertionError("demand.after must stay an array of demand-id strings")
     print("PASS  demand.after is still an ordering-only array of demand ids")
+
+    check_resume_dispatch_binding()
     return 0
 
 
