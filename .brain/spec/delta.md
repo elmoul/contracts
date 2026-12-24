@@ -1,9 +1,10 @@
 # Proposed spec delta: contracts
 
-Spec `../platform-vault/spec-contracts.md`, drafted 2026-12-24 against `f871be73cb68` from 5 drift item(s) in `.brain/spec/drift.json`.
+Spec `../platform-vault/spec-contracts.md`, drafted 2026-12-24 against `fce65a2e64a0` from 4 drift item(s) in `.brain/spec/drift.json`.
 Contract-zone edits only; the vault session (or the app's next Factory task) applies them, the owner approves.
 
-## 1. 10: delete
-Drift: code-vs-contract-2fd4a7f0
-- | The app-studio schema family (`app.mission`, `app.task-plan`) | 2026-10-28 | D140, D146 | none |
-Reason: The family's bindings are still committed and §8 lists its removal as planned for the next minor release, so it is not retired yet and the row should move to §10 only once the removal ships.
+## 1. front matter: replace
+Drift: fact-mismatch-c0b9a9e6
+- ['D002', 'D007', 'D009', 'D010', 'D015', 'D022', 'D029']
++ ['D002', 'D007', 'D009', 'D010', 'D014', 'D015', 'D022', 'D023', 'D029', 'D031', 'D042', 'D043', 'D054', 'D115', 'D140', 'D143', 'D144', 'D145', 'D146', 'D157', 'D167']
+Reason: The front-matter decision list is stale. The contract zone already cites D014, D023, D031, D042, D043, D054, D115, D140, D143, D144, D145, D146 and D157, and the spec also lists D167, so the list must match the spec's set. The front matter is not in the zone text I was given, so `before` is the list as quoted in the drift item and the applier must match it against the real file.

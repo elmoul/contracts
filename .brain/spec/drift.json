@@ -8,35 +8,27 @@
     "contractSection": "front matter"
   },
   {
-    "id": "code-vs-contract-d0d9f620",
+    "id": "code-vs-contract-2171d5b3",
     "kind": "code-vs-contract",
-    "summary": "HEXAGON.md says each contract is versioned independently, but the contract (§2) says one repo-wide semver per tag.",
-    "file": "HEXAGON.md",
-    "line": null,
-    "contractSection": "2"
-  },
-  {
-    "id": "code-vs-contract-8c627084",
-    "kind": "code-vs-contract",
-    "summary": "HEXAGON.md says the repo publishes bindings as a Maven artifact, npm package and pip package. The contract (§3) says there is no registry and no publish step.",
-    "file": "HEXAGON.md",
-    "line": null,
-    "contractSection": "3"
-  },
-  {
-    "id": "code-vs-contract-22dec579",
-    "kind": "code-vs-contract",
-    "summary": "The CHANGELOG.md header and README.md say version files bump only for the languages whose output changed. The contract (§2) says all three version files move at every tag.",
-    "file": "CHANGELOG.md",
-    "line": null,
-    "contractSection": "2"
-  },
-  {
-    "id": "code-vs-contract-2fd4a7f0",
-    "kind": "code-vs-contract",
-    "summary": "§10 lists the app-studio schema family (`app.mission`, `app.task-plan`) as retired, but its generated bindings are still committed, and §8 says their removal is planned.",
+    "summary": "Section 10 lists the app-studio family (app.mission, app.task-plan) as retired on 2026-10-28 (D140, D146). Bindings for it are still committed: Python app_studio/app_mission.py and app_task_plan.py, TS app-mission.ts and app-task-plan.ts, and Java events/AppMissionEvent.java and AppMissionPayload.java. The Java test AppStudioContractsTest.java is also still there. Section 8 says removal waits for the next minor release, so this may be an intended transition.",
     "file": "gen/python/platform_contracts/app_studio/app_mission.py",
     "line": null,
-    "contractSection": "10"
+    "contractSection": "10. Retired / 8. Planned, not built"
+  },
+  {
+    "id": "code-vs-contract-7640fa27",
+    "kind": "code-vs-contract",
+    "summary": "The CHANGELOG.md header says versioning is per language binding. It says a release may bump only some of the three version files, and gives v0.6.1 as an example. Section 2 says all three binding version files move at every tag. The 0.95.1 files do agree.",
+    "file": "CHANGELOG.md",
+    "line": 3,
+    "contractSection": "2. Responsibilities"
+  },
+  {
+    "id": "code-vs-contract-372001c1",
+    "kind": "code-vs-contract",
+    "summary": "HEXAGON.md says each contract is versioned independently and that bindings are published as a Maven artifact, npm package and pip package. The contract says one repo-wide semver per tag, with no registry and no publish step (D031).",
+    "file": "HEXAGON.md",
+    "line": null,
+    "contractSection": "2. Responsibilities / 3. Boundaries"
   }
 ]
