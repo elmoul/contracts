@@ -335,6 +335,65 @@ class Observe(BaseModel):
     )
 
 
+class Toolchain(StrEnum):
+    node_22 = 'node-22'
+    node_26 = 'node-26'
+    go_node_26 = 'go-node-26'
+
+
+class Manager(StrEnum):
+    npm = 'npm'
+    pnpm = 'pnpm'
+    yarn = 'yarn'
+    go = 'go'
+
+
+class Package(BaseModel):
+    model_config = ConfigDict(
+        extra='forbid',
+    )
+    manager: Manager = Field(
+        ..., description='The package manager that owns the lock file.'
+    )
+    path: constr(
+        pattern=r'^(\.|\.?[A-Za-z0-9_-][A-Za-z0-9._-]*(/\.?[A-Za-z0-9_-][A-Za-z0-9._-]*)*)$',
+        max_length=200,
+    ) = Field(
+        ...,
+        description="The directory that holds the manifest and its lock file, relative to the root of the app's code repository (`code.repo`; for a wrapped app the `app/` clone, not the hexagon root). `.` is that root. Forward slashes, no leading `/`, no drive letter, no `..`, no trailing `/`, no spaces.",
+    )
+
+
+class Run(BaseModel):
+    model_config = ConfigDict(
+        extra='forbid',
+    )
+    toolchain: Toolchain | None = Field(
+        None,
+        description="The image the run's containers are built on. Absent means `node-22`. The list is closed: a new image is a new contracts release. The runner never builds an image; a missing one refuses the run.",
+    )
+    packages: list[Package] | None = Field(
+        None,
+        description="The package roots to prepare. Absent means agent-runner finds them from the lock files at the root of the code repository. An empty list is refused, because it would read as 'prepare nothing': that is a decision for one run (`runner.dispatch-request` `packages: none`), not for the app.",
+        min_length=1,
+    )
+
+
+class Role(StrEnum):
+    reviewer = 'reviewer'
+
+
+class Person(BaseModel):
+    model_config = ConfigDict(
+        extra='forbid',
+    )
+    account: constr(pattern=r'^[A-Za-z0-9_][A-Za-z0-9._-]*$', max_length=100) = Field(
+        ...,
+        description='The forge user name, as in its profile address: no `@`, not a display name and not an e-mail address.',
+    )
+    role: Role = Field(..., description='`reviewer` is the only role.')
+
+
 class Urls(BaseModel):
     model_config = ConfigDict(
         extra='forbid',
@@ -497,6 +556,15 @@ class AppDescriptor(BaseModel):
         None,
         description="What the platform watches on the running app (v0.81.0). Optional; a descriptor without `observe` is valid exactly as before. Read by control-plane, launcher and Factory. Holds no secret: `errors.tokenRef` is a NAME the launcher resolves to a stored read token, never the token itself.",
         title="AppObserve",
+    )
+    run: Run | None = Field(
+        None,
+        description="What a run of a client app needs before the agent starts (v0.94.0, D176 point 3). Optional; read by agent-runner straight from this file, never served in the registry. The packages are prepared in containers of their own before the agent's closed container starts. Holds no secret: there is no field for a registry address, a login or a token.",
+        title='AppRun',
+    )
+    people: list[Person] | None = Field(
+        None,
+        description="The client's people, named by their account on the app's forge (v0.94.0, D176 point 5). Optional. Only a comment by an account listed as `reviewer` may start a correction round; absent or empty means nobody's does. `uniqueItems` refuses an account listed twice; two spellings that differ only in case are the same account on both forges, which a schema cannot see, so consumers compare without case.",
     )
     urls: Urls | None = None
     commands: Commands | None = Field(

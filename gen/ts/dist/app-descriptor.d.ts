@@ -19,6 +19,8 @@
  * - `design` (optional) names the app's design system, version and pack path, plus the surfaces it governs and a check command; Factory reads it to hand the pack to the app's agent. All paths are relative to the hexagon root, with no `..`.
  * - `release` (optional, v0.76.0) describes how the owner's release act ships the app to production: the release branch, the version scheme, the app's own deploy pipeline, where the running production app reports its revision, and how a rollback works (Factory roadmap Phase 3 reduced; D113 amendment 2026-12-10 (a)). A descriptor without it is valid and unchanged. **`release.branch` and `code.releaseBranch` must be equal when both are present.** JSON Schema cannot compare two sibling values, so this schema does not enforce it: every consumer (launcher, Factory, control-plane) must refuse a descriptor where they differ, and `tests/validate_app_descriptor.py` ships the reference check (`release_branch_agrees`). `release.branch` is the release branch the release merges into; `code.releaseBranch` stays the older optional field and is not removed. `deploy.kind: pipeline` is the only kind: the app's own pipeline deploys; `command` (a launcher-run deploy) is reserved and NOT in this version. Production URLs carry no userinfo and no query string, and nothing under `release` can hold a secret, token or key path.
  * - `observe` (optional, v0.81.0) names what the platform watches on the running app: an error tracker (`errors`: kind, organization, project, region, and `tokenRef`, a name and never a token) and a production `probe` (interval and URL; the URL defaults to the first `release.identity` entry). A descriptor without it is valid and unchanged.
+ * - `run` (optional, v0.94.0) names the toolchain and the package roots a client app's run is prepared with. Read by agent-runner; not mirrored in the registry entry.
+ * - `people` (optional, v0.94.0) names the client's reviewers by forge account. An account may be listed once.
  * - No property can hold a secret: there is no free-form env map and no additional properties anywhere. Platform wiring is injected as environment by the launcher at run time.
  *
  * **Command environment contract (shipped by `launcher` 2026-10-01; described here, not redesigned).** `commands.review.start` receives `REVIEW_EXPECTED_REVISION`, `REVIEW_IDEMPOTENCY_KEY`, `REVIEW_PR_NUMBER`, `REVIEW_BRANCH` and prints a JSON receipt on stdout; `commands.deploy.dev` receives `COMMAND_PARAM_COMMIT` and prints a JSON receipt on stdout.
@@ -135,6 +137,11 @@ export type AppDescriptor = {
     };
     release?: AppRelease;
     observe?: AppObserve;
+    run?: AppRun;
+    /**
+     * The client's people, named by their account on the app's forge (v0.94.0, D176 point 5). Optional. Only a comment by an account listed as `reviewer` may start a correction round; absent or empty means nobody's does. `uniqueItems` refuses an account listed twice; two spellings that differ only in case are the same account on both forges, which a schema cannot see, so consumers compare without case.
+     */
+    people?: AppPerson[];
     urls?: {
         /**
          * A single lowercase DNS label: the `<hostname>.platform.localhost` name used for dev and review routes. Defaults to `name` when absent.
@@ -331,4 +338,39 @@ export interface AppObserveProbe {
      * The URL to probe: no userinfo, no query string. When absent the probe reads the first entry of `release.identity`.
      */
     url?: string;
+}
+/**
+ * What a run of a client app needs before the agent starts (v0.94.0, D176 point 3). Optional; read by agent-runner straight from this file, never served in the registry. The packages are prepared in containers of their own before the agent's closed container starts. Holds no secret: there is no field for a registry address, a login or a token.
+ */
+export interface AppRun {
+    /**
+     * The image the run's containers are built on. Absent means `node-22`. The list is closed: a new image is a new contracts release. The runner never builds an image; a missing one refuses the run.
+     */
+    toolchain?: "node-22" | "node-26" | "go-node-26";
+    /**
+     * The package roots to prepare. Absent means agent-runner finds them from the lock files at the root of the code repository. An empty list is refused, because it would read as 'prepare nothing': that is a decision for one run (`runner.dispatch-request` `packages: none`), not for the app.
+     *
+     * @minItems 1
+     */
+    packages?: [AppRunPackage, ...AppRunPackage[]];
+}
+export interface AppRunPackage {
+    /**
+     * The package manager that owns the lock file.
+     */
+    manager: "npm" | "pnpm" | "yarn" | "go";
+    /**
+     * The directory that holds the manifest and its lock file, relative to the root of the app's code repository (`code.repo`; for a wrapped app the `app/` clone, not the hexagon root). `.` is that root. Forward slashes, no leading `/`, no drive letter, no `..`, no trailing `/`, no spaces.
+     */
+    path: string;
+}
+export interface AppPerson {
+    /**
+     * The forge user name, as in its profile address: no `@`, not a display name and not an e-mail address.
+     */
+    account: string;
+    /**
+     * `reviewer` is the only role.
+     */
+    role: "reviewer";
 }

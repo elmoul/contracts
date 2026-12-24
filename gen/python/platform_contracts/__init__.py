@@ -76,6 +76,7 @@ from platform_contracts.launcher import (
     provider_account as launcher_provider_account,
     setup_receipt as launcher_setup_receipt,
     change_request_read_result,
+    client_issues_read_result,
     onboard_client_receipt as launcher_onboard_client_receipt,
 )
 from platform_contracts.observe import observe_finding, owner_notice
@@ -205,6 +206,7 @@ __all__ = [
     "launcher_provider_account",
     "launcher_setup_receipt",
     "change_request_read_result",
+    "client_issues_read_result",
     "launcher_onboard_client_receipt",
     "planner_project",
     "planner_model",

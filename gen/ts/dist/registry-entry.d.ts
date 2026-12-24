@@ -117,6 +117,10 @@ export interface RegistryEntry {
          */
         aiPolicy?: "allowed" | "forbidden";
         /**
+         * Descriptor `people` mirrored (v0.94.0): the client's people by forge account. Optional; absent when the descriptor declares none, and never `null`: the `default` here only makes the Java binding leave an unset `people` out instead of serving an empty list. The descriptor's `run` is deliberately NOT mirrored: agent-runner reads it from app.yaml. `uniqueItems` refuses an account listed twice; two spellings that differ only in case are the same account on both forges, which a schema cannot see, so consumers compare without case.
+         */
+        people?: AppPerson[];
+        /**
          * Descriptor design block mirrored (schemas/app/descriptor.json `design`): the design system the app is built on and where its pack lives. Optional; absent when the descriptor declares none.
          */
         design?: {
@@ -144,4 +148,14 @@ export interface RegistryEntry {
             check?: [string, ...string[]];
         };
     };
+}
+export interface AppPerson {
+    /**
+     * The forge user name, as in its profile address: no `@`, not a display name and not an e-mail address.
+     */
+    account: string;
+    /**
+     * `reviewer` is the only role.
+     */
+    role: "reviewer";
 }

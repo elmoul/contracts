@@ -6,7 +6,7 @@
 
     <groupId>io.platform</groupId>
     <artifactId>contracts</artifactId>
-    <version>0.93.0</version>
+    <version>0.94.0</version>
     <packaging>jar</packaging>
 
     <name>platform-contracts</name>
@@ -401,6 +401,26 @@
                                 <sourcePath>${project.basedir}/../../schemas/launcher/change-request.read-result.json</sourcePath>
                             </sourcePaths>
                             <targetPackage>io.platform.contracts.launcherchangerequest</targetPackage>
+                            <outputDirectory>${project.basedir}/target/generated-sources/jsonschema2pojo</outputDirectory>
+                            <annotationStyle>jackson2</annotationStyle>
+                            <includeAdditionalProperties>false</includeAdditionalProperties>
+                            <includeConstructors>true</includeConstructors>
+                            <generateBuilders>false</generateBuilders>
+                            <useTitleAsClassname>true</useTitleAsClassname>
+                            <dateTimeType>java.time.OffsetDateTime</dateTimeType>
+                            <useJakartaValidation>true</useJakartaValidation>
+                        </configuration>
+                    </execution>
+                    <execution>
+                        <id>launcher-client-issues</id>
+                        <goals>
+                            <goal>generate</goal>
+                        </goals>
+                        <configuration>
+                            <sourcePaths>
+                                <sourcePath>${project.basedir}/../../schemas/launcher/client-issues.read-result.json</sourcePath>
+                            </sourcePaths>
+                            <targetPackage>io.platform.contracts.launcherclientissues</targetPackage>
                             <outputDirectory>${project.basedir}/target/generated-sources/jsonschema2pojo</outputDirectory>
                             <annotationStyle>jackson2</annotationStyle>
                             <includeAdditionalProperties>false</includeAdditionalProperties>

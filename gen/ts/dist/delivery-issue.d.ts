@@ -55,6 +55,7 @@ export interface DeliveryIssue {
     deliveryLinks: DeliveryIssueLink[];
     readAt: string;
     startable?: DeliveryStartable;
+    clientIssue?: DeliveryClientIssue;
     /**
      * Names of the YouTrack tags on the issue, verbatim. Additive and optional (D043): absent means the producer does not say, and an empty array means the issue has no tags. A consumer must not infer either from absence. Rollout order: consumers pin the release that introduces this property BEFORE any producer starts sending `tags`, because the closed shape (`additionalProperties: false`) makes an older pin reject a document that carries it.
      */
@@ -67,13 +68,6 @@ export interface DeliveryIssue {
      * The fix tasks of bugs this issue introduced (YouTrack `Regression` link, outward: `introduced bug fixed by`). Additive and optional (D043): absent means the producer does not say and a consumer must not infer either way; an empty array means none. Rollout order: consumers pin the release that introduces this property BEFORE any producer starts sending `introducedBugFixedBy`, because the closed shape (`additionalProperties: false`) makes an older pin reject a document that carries it.
      */
     introducedBugFixedBy?: DeliveryIssueRef[];
-}
-/**
- * Whether Factory may start this issue (on the workflow answer: a task of the project). `reason` is `null` when `value` is true; otherwise `setup-not-done` (the project's setup task is not done, so every task is closed) or `setup-task` (the issue is the setup task itself, never startable by an agent). Additive and optional (D043): absent means the producer does not say, and a consumer must not infer either value. Rollout order: consumers pin the release that introduces this property BEFORE any producer starts sending `startable`, because the closed shape (`additionalProperties: false`) makes an older pin reject a document that carries it.
- */
-export interface DeliveryStartable {
-    value: boolean;
-    reason: null | "setup-not-done" | "setup-task";
 }
 /**
  * Stable identity of one YouTrack issue on the D113 task-delivery surface. `vendorId` is YouTrack's internal database id and never changes; `idReadable` (e.g. `PLA-12`) is what humans see and CAN change if an issue moves project, so correlation (operation keys, delivery records, evidence) binds to `vendorId` and carries `idReadable` for display and read-back only.
@@ -140,4 +134,32 @@ export interface DeliveryIssueLink {
      * The sync operation that wrote this link.
      */
     operationKey: string;
+}
+/**
+ * Whether Factory may start this issue (on the workflow answer: a task of the project). `reason` is `null` when `value` is true; otherwise `setup-not-done` (the project's setup task is not done, so every task is closed) or `setup-task` (the issue is the setup task itself, never startable by an agent). Additive and optional (D043): absent means the producer does not say, and a consumer must not infer either value. Rollout order: consumers pin the release that introduces this property BEFORE any producer starts sending `startable`, because the closed shape (`additionalProperties: false`) makes an older pin reject a document that carries it.
+ */
+export interface DeliveryStartable {
+    value: boolean;
+    reason: null | "setup-not-done" | "setup-task";
+}
+/**
+ * The issue on the client's own tracker this task was copied from (v0.94.0, D176 point 4). Additive and optional (D043): absent means the task did not come from a client's issue, or the producer does not say. A change request for this task may close it with `Closes #<number>`; nothing else is ever written on the client's tracker. Never one of `scope.fields`: a change by the client is shown on the task and does not change its scope. Rollout order: consumers pin the release that introduces this property BEFORE any producer starts sending `clientIssue`, because the closed shape (`additionalProperties: false`) makes an older pin reject a document that carries it.
+ */
+export interface DeliveryClientIssue {
+    /**
+     * Which forge software the client's tracker is; the host is in `url`.
+     */
+    forge: "github" | "gitlab";
+    /**
+     * The issue number on GitHub, or the issue's per-project `iid` on GitLab: what `Closes #<number>` names.
+     */
+    number: number;
+    /**
+     * Where the client's tracker shows the issue.
+     */
+    url: string;
+    /**
+     * Whether the client changed the issue's title or text after it was copied. The task's own text is never rewritten.
+     */
+    changed: boolean;
 }

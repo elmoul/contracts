@@ -105,6 +105,63 @@ class Workspace(BaseModel):
     )
 
 
+class PreparationState(StrEnum):
+    kept = 'kept'
+    fetched = 'fetched'
+    none = 'none'
+    failed = 'failed'
+
+
+class Toolchain(StrEnum):
+    node_22 = 'node-22'
+    node_26 = 'node-26'
+    go_node_26 = 'go-node-26'
+
+
+class Preparation(BaseModel):
+    model_config = ConfigDict(
+        extra='forbid',
+    )
+    state: PreparationState = Field(
+        ..., description="How it went; see this member's description."
+    )
+    toolchain: Toolchain | None = Field(
+        None,
+        description='The toolchain image the run used or was meant to use: `run.toolchain` of `app.descriptor`, or its default `node-22`.',
+    )
+    fingerprint: constr(pattern=r'^[0-9a-f]{64}$') | None = Field(
+        None,
+        description='Lowercase hex SHA-256 over the lock files and the toolchain, computed by the runner. The same value means the same packages. Opaque to a consumer.',
+    )
+    seconds: conint(ge=0) | None = Field(
+        None, description='Whole seconds the preparation took.'
+    )
+    reason: constr(min_length=1, max_length=1000) | None = Field(
+        None,
+        description="Plain words a person can act on, with no path of the runner's computer, no login and no token. Always present on `failed`. On `none` it may say why; on `kept` and `fetched` it may name a package that could not finish its install although the run went on.",
+    )
+
+
+class LimitKind(StrEnum):
+    session = 'session'
+    weekly = 'weekly'
+    unknown = 'unknown'
+
+
+class Limit(BaseModel):
+    model_config = ConfigDict(
+        extra='forbid',
+    )
+    kind: LimitKind = Field(
+        ...,
+        description='`session`: the five-hour window. `weekly`: the seven-day window. `unknown`: a usage limit, but the CLI did not say which.',
+    )
+    resetsAt: AwareDatetime | None = Field(
+        None,
+        description='When the limit is over, as the CLI reported it. ABSENT (not null) when it gave no time; never a guess.',
+    )
+
+
 class TaskWorkspaceState(StrEnum):
     active = 'active'
     parked = 'parked'
@@ -236,6 +293,16 @@ class RunnerRunRecord(BaseModel):
     error: str | None = Field(
         None,
         description='Present when `state` is `failed` — a short description of the failure.',
+    )
+    preparation: Preparation | None = Field(
+        None,
+        description='OPTIONAL (v0.94.0, D176 point 3): how the packages of a client app\'s run were prepared before the agent\'s container started. ABSENT on every other run, on runs recorded before this field existed, and while the preparation is still going on.\n\n`kept`: an earlier run of the same app with the same `fingerprint` had prepared them. `fetched`: they were downloaded and installed for this run. `none`: nothing was prepared, because the dispatch said `packages: none` or the repository has no lock file. `failed`: they could not be prepared, so the agent never started and no AI call was made. Such a run is `state: "failed"` with `exitCode: null`; unlike other runs without an exit code it is certain that no work was done, so a caller counts no attempt of the agent.\n\n`reason` is always there on `failed`; `kept` and `fetched` always carry `toolchain` and `fingerprint`.',
+        title='RunnerRunPreparation',
+    )
+    limit: Limit | None = Field(
+        None,
+        description="OPTIONAL (v0.94.0, D176 point 1): the usage limit of the subscription that ENDED this run. Present only then; ABSENT on every other run, also on a run that met a limit and went on over the API (`fallback.continued: true`). `state` stays `failed` and `error` still says it in words: this field is how a caller tells 'wait and go on later' from a failure of the work.",
+        title='RunnerRunLimit',
     )
     taskWorkspace: TaskWorkspace | None = Field(
         None,

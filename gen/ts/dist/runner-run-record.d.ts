@@ -37,6 +37,35 @@ export type RunnerRunWorkspace = {
     observedAt: string | null;
 } | null;
 /**
+ * OPTIONAL (v0.94.0, D176 point 3): how the packages of a client app's run were prepared before the agent's container started. ABSENT on every other run, on runs recorded before this field existed, and while the preparation is still going on.
+ *
+ * `kept`: an earlier run of the same app with the same `fingerprint` had prepared them. `fetched`: they were downloaded and installed for this run. `none`: nothing was prepared, because the dispatch said `packages: none` or the repository has no lock file. `failed`: they could not be prepared, so the agent never started and no AI call was made. Such a run is `state: "failed"` with `exitCode: null`; unlike other runs without an exit code it is certain that no work was done, so a caller counts no attempt of the agent.
+ *
+ * `reason` is always there on `failed`; `kept` and `fetched` always carry `toolchain` and `fingerprint`.
+ */
+export type RunnerRunPreparation = {
+    /**
+     * How it went; see this member's description.
+     */
+    state: "kept" | "fetched" | "none" | "failed";
+    /**
+     * The toolchain image the run used or was meant to use: `run.toolchain` of `app.descriptor`, or its default `node-22`.
+     */
+    toolchain?: "node-22" | "node-26" | "go-node-26";
+    /**
+     * Lowercase hex SHA-256 over the lock files and the toolchain, computed by the runner. The same value means the same packages. Opaque to a consumer.
+     */
+    fingerprint?: string;
+    /**
+     * Whole seconds the preparation took.
+     */
+    seconds?: number;
+    /**
+     * Plain words a person can act on, with no path of the runner's computer, no login and no token. Always present on `failed`. On `none` it may say why; on `kept` and `fetched` it may name a package that could not finish its install although the run went on.
+     */
+    reason?: string;
+};
+/**
  * The run record `agent-runner` returns from `POST /dispatch` and lists/serves from `GET /runs` / `GET /runs/{id}` (agent-runner's own `RunRecord`, `src/domain/run.ts`). Fulfils demand `factory-20260911-interface-extraction` criterion 2, and (for `dispatchKey` and `workspace`) demand `agent-runner-20260927-contracts-runner-keyed-dispatch` — additive only, copied from the real, shipped TypeScript type, not invented ahead of it.
  *
  * **Receipt semantics.** This record — specifically `state`, `exitCode`, `transcriptPath` and (via `runner.transcript-snapshot.json`) the normalized transcript it is served alongside — is the ONLY authoritative receipt that a dispatch happened and how it ended. An HTTP error from `POST /dispatch` does not prove no run started (the request can fail after the runner already accepted it); absence of a matching record in `GET /runs` is likewise never proof of non-dispatch, only 'no evidence yet' (`factory.service.reconcile`'s own comment: 'Absence/ambiguity never proves no dispatch occurred').
@@ -122,6 +151,8 @@ export interface RunnerRunRecord {
      * Present when `state` is `failed` — a short description of the failure.
      */
     error?: string;
+    preparation?: RunnerRunPreparation;
+    limit?: RunnerRunLimit;
     /**
      * OPTIONAL: the task workspace this run executed in (demand `factory-20261018-contracts-runner-workspace`). Present only for a run dispatched with `workspace` (see `runner.dispatch-request.json`); ABSENT for a plain run. Not to be confused with `workspace` above, which is the runner's git observation of the repo. `path` and `appPath` are LABELS for display and correlation: a consumer must never treat them as an address it can open, and a producer should send a path relative to the runner's workspace root rather than an absolute path. (Today's agent-runner still answers its absolute temp path; the schema does not refuse that, so no real answer is rejected.)
      */
@@ -215,4 +246,17 @@ export interface RunnerUsageSegment {
      * Tokens produced by this segment only — not the run total.
      */
     tokensOut: number;
+}
+/**
+ * OPTIONAL (v0.94.0, D176 point 1): the usage limit of the subscription that ENDED this run. Present only then; ABSENT on every other run, also on a run that met a limit and went on over the API (`fallback.continued: true`). `state` stays `failed` and `error` still says it in words: this field is how a caller tells 'wait and go on later' from a failure of the work.
+ */
+export interface RunnerRunLimit {
+    /**
+     * `session`: the five-hour window. `weekly`: the seven-day window. `unknown`: a usage limit, but the CLI did not say which.
+     */
+    kind: "session" | "weekly" | "unknown";
+    /**
+     * When the limit is over, as the CLI reported it. ABSENT (not null) when it gave no time; never a guess.
+     */
+    resetsAt?: string;
 }

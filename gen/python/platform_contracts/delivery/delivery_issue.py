@@ -8,7 +8,7 @@ from enum import StrEnum
 from typing import Literal
 from uuid import UUID
 
-from pydantic import AnyUrl, AwareDatetime, BaseModel, ConfigDict, Field, constr
+from pydantic import AnyUrl, AwareDatetime, BaseModel, ConfigDict, Field, conint, constr
 
 from . import delivery_issue_ref
 
@@ -24,6 +24,32 @@ class Startable(BaseModel):
     )
     value: bool
     reason: Reason | None
+
+
+class Forge(StrEnum):
+    github = 'github'
+    gitlab = 'gitlab'
+
+
+class ClientIssue(BaseModel):
+    model_config = ConfigDict(
+        extra='forbid',
+    )
+    forge: Forge = Field(
+        ...,
+        description="Which forge software the client's tracker is; the host is in `url`.",
+    )
+    number: conint(ge=1) = Field(
+        ...,
+        description="The issue number on GitHub, or the issue's per-project `iid` on GitLab: what `Closes #<number>` names.",
+    )
+    url: constr(pattern=r'^https?://', max_length=2000) = Field(
+        ..., description="Where the client's tracker shows the issue."
+    )
+    changed: bool = Field(
+        ...,
+        description="Whether the client changed the issue's title or text after it was copied. The task's own text is never rewritten.",
+    )
 
 
 class IssueState(BaseModel):
@@ -153,6 +179,11 @@ class DeliveryIssue(BaseModel):
         None,
         description="Whether Factory may start this issue (on the workflow answer: a task of the project). `reason` is `null` when `value` is true; otherwise `setup-not-done` (the project's setup task is not done, so every task is closed) or `setup-task` (the issue is the setup task itself, never startable by an agent). Additive and optional (D043): absent means the producer does not say, and a consumer must not infer either value. Rollout order: consumers pin the release that introduces this property BEFORE any producer starts sending `startable`, because the closed shape (`additionalProperties: false`) makes an older pin reject a document that carries it.",
         title='DeliveryStartable',
+    )
+    clientIssue: ClientIssue | None = Field(
+        None,
+        description="The issue on the client's own tracker this task was copied from (v0.94.0, D176 point 4). Additive and optional (D043): absent means the task did not come from a client's issue, or the producer does not say. A change request for this task may close it with `Closes #<number>`; nothing else is ever written on the client's tracker. Never one of `scope.fields`: a change by the client is shown on the task and does not change its scope. Rollout order: consumers pin the release that introduces this property BEFORE any producer starts sending `clientIssue`, because the closed shape (`additionalProperties: false`) makes an older pin reject a document that carries it.",
+        title='DeliveryClientIssue',
     )
     tags: list[str] | None = Field(
         None,

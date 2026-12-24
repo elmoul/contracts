@@ -193,6 +193,41 @@
       "type": "string",
       "description": "Present when `state` is `failed` — a short description of the failure."
     },
+    "preparation": {
+      "title": "RunnerRunPreparation",
+      "type": "object",
+      "description": "OPTIONAL (v0.94.0, D176 point 3): how the packages of a client app's run were prepared before the agent's container started. ABSENT on every other run, on runs recorded before this field existed, and while the preparation is still going on.\n\n`kept`: an earlier run of the same app with the same `fingerprint` had prepared them. `fetched`: they were downloaded and installed for this run. `none`: nothing was prepared, because the dispatch said `packages: none` or the repository has no lock file. `failed`: they could not be prepared, so the agent never started and no AI call was made. Such a run is `state: \"failed\"` with `exitCode: null`; unlike other runs without an exit code it is certain that no work was done, so a caller counts no attempt of the agent.\n\n`reason` is always there on `failed`; `kept` and `fetched` always carry `toolchain` and `fingerprint`.",
+      "required": ["state"],
+      "additionalProperties": false,
+      "properties": {
+        "state": { "type": "string", "enum": ["kept", "fetched", "none", "failed"], "description": "How it went; see this member's description." },
+        "toolchain": { "type": "string", "enum": ["node-22", "node-26", "go-node-26"], "description": "The toolchain image the run used or was meant to use: `run.toolchain` of `app.descriptor`, or its default `node-22`." },
+        "fingerprint": { "type": "string", "pattern": "^[0-9a-f]{64}$", "description": "Lowercase hex SHA-256 over the lock files and the toolchain, computed by the runner. The same value means the same packages. Opaque to a consumer." },
+        "seconds": { "type": "integer", "minimum": 0, "description": "Whole seconds the preparation took." },
+        "reason": { "type": "string", "minLength": 1, "maxLength": 1000, "description": "Plain words a person can act on, with no path of the runner's computer, no login and no token. Always present on `failed`. On `none` it may say why; on `kept` and `fetched` it may name a package that could not finish its install although the run went on." }
+      },
+      "allOf": [
+        {
+          "if": { "properties": { "state": { "const": "failed" } }, "required": ["state"] },
+          "then": { "required": ["reason"] }
+        },
+        {
+          "if": { "properties": { "state": { "enum": ["kept", "fetched"] } }, "required": ["state"] },
+          "then": { "required": ["toolchain", "fingerprint"] }
+        }
+      ]
+    },
+    "limit": {
+      "title": "RunnerRunLimit",
+      "type": "object",
+      "description": "OPTIONAL (v0.94.0, D176 point 1): the usage limit of the subscription that ENDED this run. Present only then; ABSENT on every other run, also on a run that met a limit and went on over the API (`fallback.continued: true`). `state` stays `failed` and `error` still says it in words: this field is how a caller tells 'wait and go on later' from a failure of the work.",
+      "required": ["kind"],
+      "additionalProperties": false,
+      "properties": {
+        "kind": { "type": "string", "enum": ["session", "weekly", "unknown"], "description": "`session`: the five-hour window. `weekly`: the seven-day window. `unknown`: a usage limit, but the CLI did not say which." },
+        "resetsAt": { "type": "string", "format": "date-time", "description": "When the limit is over, as the CLI reported it. ABSENT (not null) when it gave no time; never a guess." }
+      }
+    },
     "taskWorkspace": {
       "type": "object",
       "description": "OPTIONAL: the task workspace this run executed in (demand `factory-20261018-contracts-runner-workspace`). Present only for a run dispatched with `workspace` (see `runner.dispatch-request.json`); ABSENT for a plain run. Not to be confused with `workspace` above, which is the runner's git observation of the repo. `path` and `appPath` are LABELS for display and correlation: a consumer must never treat them as an address it can open, and a producer should send a path relative to the runner's workspace root rather than an absolute path. (Today's agent-runner still answers its absolute temp path; the schema does not refuse that, so no real answer is rejected.)",

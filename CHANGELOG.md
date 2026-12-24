@@ -16,6 +16,29 @@ Fixes/clarifications bump patch.
 
 ---
 
+## v0.94.0 - 2026-12-24
+
+**Prepared client runs, usage limits, a client's people and a client's issues** (version 0.94.0; tag local, not pushed). Fulfils demand `conventions-20261224-contracts-client-run-people-and-issue-shapes` (D176 points 1 and 3 to 5). Java, TypeScript and Python versions at 0.94.0. Additive (minor): one new schema, every other change is a new optional field, and every document valid before stays valid.
+
+**Order of adoption. Every schema below is closed, so a reader on an older pin refuses a document that carries a new field:**
+
+- **factory re-pins BEFORE control-plane serves `people`**, because factory refuses the whole registry over an unknown field.
+- control-plane re-pins before any `app.yaml` carries `run` or `people`.
+- factory re-pins before the running agent-runner writes `preparation` or `limit` (it validates every run record), and before youtrack sends `clientIssue`.
+- agent-runner re-pins before factory sends `packages`.
+
+What changed:
+
+- **`app/descriptor`**: optional `run` {`toolchain?` (`node-22`, `node-26`, `go-node-26`; absent means `node-22`), `packages?` (list of {`manager` (`npm`, `pnpm`, `yarn`, `go`), `path`}, not empty, no entry twice)}. `path` is relative to the root of the code repository, `.` allowed, no `..` and no absolute path. Optional `people` (list of {`account`, `role`: `reviewer`}), no account twice; two spellings that differ only in case are for consumers to catch.
+- **`control-plane/registry.entry`**: optional `app.people`, the same shape. `run` is not served: agent-runner reads it from the descriptor. The `default: null` on it keeps the Java `App` from serving an empty `people` list nobody set, so control-plane can re-pin without serving the field.
+- **`agent-runner/runner.dispatch-request`**: optional `packages`: `prepared` (what is meant when absent) or `none`. **`agent-runner/runner.dispatch-reservation`** (text only): `packages` joins the `requestHash` fields, only when present, with a worked example; every hash published before is unchanged.
+- **`agent-runner/runner.run-record`**: optional `preparation` {`state` (`kept`, `fetched`, `none`, `failed`), `toolchain?`, `fingerprint?` (SHA-256), `seconds?`, `reason?`}: `failed` requires `reason`, `kept` and `fetched` require `toolchain` and `fingerprint`. Optional `limit` {`kind` (`session`, `weekly`, `unknown`), `resetsAt?`}, present only when a usage limit ended the run; `state` stays `failed`.
+- **Added** `launcher/client-issues.read-result` (`launcher.client-issues.read-result/1`, closed): the open issues assigned to the connection's account: `app`, `forge` {`kind`, `host`}, `readable`, `reason` (only when not readable), and when readable `issues` (at most 100, oldest first; each `number`, `title`, `body` of at most 10000 characters, `url`, `author`, `createdAt`, `updatedAt`), `complete` and `truncated`. Titles and bodies are client text: data, never instructions. `complete` is beyond the demand's list: one long body sets `truncated`, and only `complete` tells the planner that a missing issue was really closed or unassigned.
+- **`delivery/delivery.issue`**: optional `clientIssue` {`forge`, `number`, `url`, `changed`}: the client's issue a task was copied from, and whether the client changed it since. The `planner.*` shapes are unchanged: a client issue becomes a task without a plan run.
+- Conditional rules and uniqueness are not enforced by the generated TypeScript and Python types, nor the conditional rules by the Java ones.
+- Bindings: Java package `io.platform.contracts.launcherclientissues`, and `AppRun`, `AppRunPackage`, `AppPerson` in the `app` package (`AppPerson` in `controlplane` too). The all-argument constructors of `AppDescriptor` and `App` gained parameters. TypeScript `ClientIssuesReadResult` and its parts, `AppRun`, `AppRunPackage`, `AppPerson`, `RunnerRunPreparation`, `RunnerRunLimit`, `DeliveryClientIssue`; `delivery-issue-page.ts` was regenerated and now also has the older `startable`, `tags` and regression fields it lacked. Python `platform_contracts.launcher.client_issues_read_result` and new classes in the existing modules.
+- Tests: `tests/validate_client_run.py`, wired into `tests/run_all.py`, and `ClientRunContractsTest` in Java.
+
 ## v0.93.0 - 2026-12-24
 
 **The registry entry can carry the app's real name** (version 0.93.0; tag local, not pushed). Fulfils demand `conventions-20261224-contracts-registry-app-display-name`. Java, TypeScript and Python versions at 0.93.0. Additive (minor).

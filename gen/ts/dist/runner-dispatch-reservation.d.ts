@@ -37,6 +37,35 @@ export type RunnerRunWorkspace = {
     observedAt: string | null;
 } | null;
 /**
+ * OPTIONAL (v0.94.0, D176 point 3): how the packages of a client app's run were prepared before the agent's container started. ABSENT on every other run, on runs recorded before this field existed, and while the preparation is still going on.
+ *
+ * `kept`: an earlier run of the same app with the same `fingerprint` had prepared them. `fetched`: they were downloaded and installed for this run. `none`: nothing was prepared, because the dispatch said `packages: none` or the repository has no lock file. `failed`: they could not be prepared, so the agent never started and no AI call was made. Such a run is `state: "failed"` with `exitCode: null`; unlike other runs without an exit code it is certain that no work was done, so a caller counts no attempt of the agent.
+ *
+ * `reason` is always there on `failed`; `kept` and `fetched` always carry `toolchain` and `fingerprint`.
+ */
+export type RunnerRunPreparation = {
+    /**
+     * How it went; see this member's description.
+     */
+    state: "kept" | "fetched" | "none" | "failed";
+    /**
+     * The toolchain image the run used or was meant to use: `run.toolchain` of `app.descriptor`, or its default `node-22`.
+     */
+    toolchain?: "node-22" | "node-26" | "go-node-26";
+    /**
+     * Lowercase hex SHA-256 over the lock files and the toolchain, computed by the runner. The same value means the same packages. Opaque to a consumer.
+     */
+    fingerprint?: string;
+    /**
+     * Whole seconds the preparation took.
+     */
+    seconds?: number;
+    /**
+     * Plain words a person can act on, with no path of the runner's computer, no login and no token. Always present on `failed`. On `none` it may say why; on `kept` and `fetched` it may name a package that could not finish its install although the run went on.
+     */
+    reason?: string;
+};
+/**
  * The body `agent-runner` returns from `GET /dispatches/{dispatchKey}`: the durable reservation it committed for a caller-minted `dispatchKey`, plus the run that key is bound to. This is the keyed recovery path — it replaces the unkeyed prompt-first-line token scan (see `runner.run-record.json`) for any caller that mints a key. Fulfils demand `agent-runner-20260927-contracts-runner-keyed-dispatch`.
  *
  * **Reserve, then run.** The runner writes this record — key, `requestHash` and the minted `runId` — durably into its ledger BEFORE it spawns any process. The key is bound to exactly one `runId` for its lifetime. That ordering is what makes the lookup meaningful: a reservation that exists is proof the runner committed to that execution, and a 404 is proof it did not.
@@ -60,12 +89,12 @@ export type RunnerRunWorkspace = {
  *
  * **`requestHash` — the exact canonicalization.** SHA-256, lowercase hex (64 characters), over the UTF-8 bytes of the canonical JSON serialization of the request's execution-defining fields:
  *
- * 1. Take exactly these seven fields from the `POST /dispatch` request, and only those that are PRESENT: `repo`, `prompt`, `demandId`, `model`, `effort`, `runtime`, `workspace`. **`workspace` is included only when present** (added v0.58.0): a request without one hashes exactly as it always did, so every published hash and the worked example below are unchanged. `dispatchKey` is NOT included — it is the key this hash is stored under, not part of the execution's identity. No other field is included.
+ * 1. Take exactly these eight fields from the `POST /dispatch` request, and only those that are PRESENT: `repo`, `prompt`, `demandId`, `model`, `effort`, `runtime`, `workspace`, `packages`. **`workspace` is included only when present** (added v0.58.0): a request without one hashes exactly as it always did, so every published hash and the worked example below are unchanged. **`packages` is likewise included only when present** (added v0.94.0), as the string that was sent: an absent `packages` and an explicit `prepared` mean the same run but hash differently, so a caller repeats a key with the body it first sent. `dispatchKey` is NOT included — it is the key this hash is stored under, not part of the execution's identity. No other field is included.
  * 2. A field PRESENT with an empty string IS included, because `"model": ""` means 'no `--model` argument' and differs from an absent `model` ('use the configured default') — see `runner.dispatch-request.json`. An ABSENT field is omitted entirely, never written as `null`.
- * 3. Serialize those members as a JSON object with: members sorted by key in Unicode code point order; no insignificant whitespace (item separator `,`, key separator `:`); strings escaped per RFC 8259 with non-ASCII characters emitted as UTF-8 rather than `\uXXXX` escapes; and no trailing newline. The six original fields are strings, so there is no number formatting for two implementations to disagree about. When present, `workspace` is folded in as a nested object of exactly five members, serialized by the same rules with its members also sorted by key: `base`, `branch`, `kind`, `reuse` (the JSON literal `true` or `false`) and `task`, where `task` is the value of `taskId` if sent, else of `key` (the two are the same thing to the runner, so a request naming the task by `taskId` and one naming it by `key` hash identically). The canonical form is byte-identical across languages.
+ * 3. Serialize those members as a JSON object with: members sorted by key in Unicode code point order; no insignificant whitespace (item separator `,`, key separator `:`); strings escaped per RFC 8259 with non-ASCII characters emitted as UTF-8 rather than `\uXXXX` escapes; and no trailing newline. The six original fields and `packages` are strings, so there is no number formatting for two implementations to disagree about. When present, `workspace` is folded in as a nested object of exactly five members, serialized by the same rules with its members also sorted by key: `base`, `branch`, `kind`, `reuse` (the JSON literal `true` or `false`) and `task`, where `task` is the value of `taskId` if sent, else of `key` (the two are the same thing to the runner, so a request naming the task by `taskId` and one naming it by `key` hash identically). The canonical form is byte-identical across languages.
  * 4. In Python that is exactly `json.dumps(obj, sort_keys=True, separators=(",", ":"), ensure_ascii=False).encode("utf-8")`; use the same options in whatever stable-key serializer your language has. Then `requestHash` = lowercase hex SHA-256 of those bytes.
  *
- * **Worked example.** The request `{"repo": "plantpal", "prompt": "do the thing", "model": "claude-sonnet-5"}` canonicalizes to the 69-byte string `{"model":"claude-sonnet-5","prompt":"do the thing","repo":"plantpal"}`, whose SHA-256 is `ebaba25539396d2af99d3ff6e410f8f295d8e956380bf1818a18d65a8a98a671`. With a workspace, the request `{"repo": "plantpal", "prompt": "do the thing", "workspace": {"kind": "task-worktree", "key": "PLA-73", "branch": "feature/PLA-73-slug", "base": "dev", "reuse": false}}` canonicalizes to `{"prompt":"do the thing","repo":"plantpal","workspace":{"base":"dev","branch":"feature/PLA-73-slug","kind":"task-worktree","reuse":false,"task":"PLA-73"}}`, whose SHA-256 is `b7ed1475f32c5c179bd64242fa698edd715c4167de91125e02602a2ed944db9f`. A caller and the runner that disagree on this hash will see every replay as a conflict.
+ * **Worked example.** The request `{"repo": "plantpal", "prompt": "do the thing", "model": "claude-sonnet-5"}` canonicalizes to the 69-byte string `{"model":"claude-sonnet-5","prompt":"do the thing","repo":"plantpal"}`, whose SHA-256 is `ebaba25539396d2af99d3ff6e410f8f295d8e956380bf1818a18d65a8a98a671`. With a workspace, the request `{"repo": "plantpal", "prompt": "do the thing", "workspace": {"kind": "task-worktree", "key": "PLA-73", "branch": "feature/PLA-73-slug", "base": "dev", "reuse": false}}` canonicalizes to `{"prompt":"do the thing","repo":"plantpal","workspace":{"base":"dev","branch":"feature/PLA-73-slug","kind":"task-worktree","reuse":false,"task":"PLA-73"}}`, whose SHA-256 is `b7ed1475f32c5c179bd64242fa698edd715c4167de91125e02602a2ed944db9f`. With `packages`, the request `{"repo": "ezbookkeeping", "prompt": "do the thing", "packages": "none"}` canonicalizes to `{"packages":"none","prompt":"do the thing","repo":"ezbookkeeping"}`, whose SHA-256 is `21eacffbabf06ad38f25e684d604cb22728a1545b29c41abbe11e78c950850d8`. A caller and the runner that disagree on this hash will see every replay as a conflict.
  */
 export interface RunnerDispatchReservation {
     /**
@@ -161,6 +190,8 @@ export interface RunnerRunRecord {
      * Present when `state` is `failed` — a short description of the failure.
      */
     error?: string;
+    preparation?: RunnerRunPreparation;
+    limit?: RunnerRunLimit;
     /**
      * OPTIONAL: the task workspace this run executed in (demand `factory-20261018-contracts-runner-workspace`). Present only for a run dispatched with `workspace` (see `runner.dispatch-request.json`); ABSENT for a plain run. Not to be confused with `workspace` above, which is the runner's git observation of the repo. `path` and `appPath` are LABELS for display and correlation: a consumer must never treat them as an address it can open, and a producer should send a path relative to the runner's workspace root rather than an absolute path. (Today's agent-runner still answers its absolute temp path; the schema does not refuse that, so no real answer is rejected.)
      */
@@ -254,4 +285,17 @@ export interface RunnerUsageSegment {
      * Tokens produced by this segment only — not the run total.
      */
     tokensOut: number;
+}
+/**
+ * OPTIONAL (v0.94.0, D176 point 1): the usage limit of the subscription that ENDED this run. Present only then; ABSENT on every other run, also on a run that met a limit and went on over the API (`fallback.continued: true`). `state` stays `failed` and `error` still says it in words: this field is how a caller tells 'wait and go on later' from a failure of the work.
+ */
+export interface RunnerRunLimit {
+    /**
+     * `session`: the five-hour window. `weekly`: the seven-day window. `unknown`: a usage limit, but the CLI did not say which.
+     */
+    kind: "session" | "weekly" | "unknown";
+    /**
+     * When the limit is over, as the CLI reported it. ABSENT (not null) when it gave no time; never a guess.
+     */
+    resetsAt?: string;
 }

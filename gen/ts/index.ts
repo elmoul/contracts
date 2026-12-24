@@ -49,7 +49,7 @@ export type { PlannerPlanRun } from "./planner-plan-run";
 export type { PlannerConfirmRequest } from "./planner-confirm-request";
 export type { PlannerError } from "./planner-error";
 export type { DeliveryIssueRef } from "./delivery-issue-ref";
-export type { DeliveryIssue, DeliveryIssueState, DeliveryIssueScope, DeliveryIssueDependency, DeliveryIssueLink } from "./delivery-issue";
+export type { DeliveryIssue, DeliveryIssueState, DeliveryIssueScope, DeliveryIssueDependency, DeliveryIssueLink, DeliveryClientIssue } from "./delivery-issue";
 export type { DeliveryIssuePage, DeliveryIssueQuery, DeliveryUnavailableProject } from "./delivery-issue-page";
 export type { DeliveryWorkflow, DeliveryWorkflowState, DeliveryStartable } from "./delivery-workflow";
 export type { DeliverySyncRequest, DeliveryCorrelation, DeliveryLinkPayload, DeliveryCommentPayload, DeliveryTransitionPayload, DeliveryResolvePayload, DeliveryAcceptanceRef, DeliveryReleaseRef } from "./delivery-sync-request";
@@ -67,7 +67,7 @@ export type { DeliveryDefectTaskRequest } from "./delivery-defect-task-request";
 export type { DeliveryDefectTask } from "./delivery-defect-task";
 export type { AppDeploymentIdentity } from "./deployment-identity";
 export type { RunnerDispatchRequest } from "./runner-dispatch-request";
-export type { RunnerRunRecord, RunnerRunWorkspace, RunnerRunFallback, RunnerUsageSegment } from "./runner-run-record";
+export type { RunnerRunRecord, RunnerRunWorkspace, RunnerRunFallback, RunnerUsageSegment, RunnerRunPreparation, RunnerRunLimit } from "./runner-run-record";
 // Only the reservation itself is re-exported here. Its `run` property `$ref`s
 // runner.run-record.json, which json-schema-to-typescript resolves by INLINING a
 // second copy of RunnerRunRecord/RunnerRunWorkspace into this module (the same
@@ -153,13 +153,15 @@ export type {
   ChangeRequestPipelineState,
   ChangeRequestReviewComment,
 } from "./launcher-change-request-read-result";
+// Phase 6, a client's issues (demand conventions-20261224-contracts-client-run-people-and-issue-shapes).
+export type { ClientIssuesReadResult, ClientIssuesForge, ClientIssuesForgeKind, ClientIssue } from "./launcher-client-issues-read-result";
 // Phase 6 part 1b, connect a client repository (demand conventions-20261223-contracts-phase6-client-project-shapes).
 export type { LauncherOnboardClientReceipt } from "./launcher-onboard-client-receipt";
 export type { PlannerClientProjectRequest } from "./planner-client-project-request";
 export type { PlannerClientProjectResponse } from "./planner-client-project-response";
 
 // app.descriptor (app.yaml) — distinct from app.manifest.
-export type { AppDescriptor, AppReleaseServerSettings } from "./app-descriptor";
+export type { AppDescriptor, AppReleaseServerSettings, AppRun, AppRunPackage, AppPerson } from "./app-descriptor";
 export type { PlannerBriefProjectRequest } from "./planner-brief-project-request";
 export type { PlannerBriefProjectResponse } from "./planner-brief-project-response";
 export type { PlannerBriefProjectError } from "./planner-brief-project-error";

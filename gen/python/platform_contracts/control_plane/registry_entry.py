@@ -100,6 +100,21 @@ class AiPolicy(StrEnum):
     forbidden = 'forbidden'
 
 
+class Role(StrEnum):
+    reviewer = 'reviewer'
+
+
+class Person(BaseModel):
+    model_config = ConfigDict(
+        extra='forbid',
+    )
+    account: constr(pattern=r'^[A-Za-z0-9_][A-Za-z0-9._-]*$', max_length=100) = Field(
+        ...,
+        description='The forge user name, as in its profile address: no `@`, not a display name and not an e-mail address.',
+    )
+    role: Role = Field(..., description='`reviewer` is the only role.')
+
+
 class Design(BaseModel):
     model_config = ConfigDict(
         extra='forbid',
@@ -214,6 +229,10 @@ class App(BaseModel):
     aiPolicy: AiPolicy | None = Field(
         None,
         description="Descriptor policy.ai. The descriptor's code.credential is deliberately NOT mirrored: the name is read from app.yaml by the component that supplies it and is not published.",
+    )
+    people: list[Person] | None = Field(
+        None,
+        description="Descriptor `people` mirrored (v0.94.0): the client's people by forge account. Optional; absent when the descriptor declares none, and never `null`: the `default` here only makes the Java binding leave an unset `people` out instead of serving an empty list. The descriptor's `run` is deliberately NOT mirrored: agent-runner reads it from app.yaml. `uniqueItems` refuses an account listed twice; two spellings that differ only in case are the same account on both forges, which a schema cannot see, so consumers compare without case.",
     )
     design: Design | None = Field(
         None,

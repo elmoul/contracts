@@ -4,9 +4,15 @@
 
 from __future__ import annotations
 
+from enum import StrEnum
 from typing import Literal
 
 from pydantic import BaseModel, ConfigDict, Field, constr
+
+
+class Packages(StrEnum):
+    prepared = 'prepared'
+    none = 'none'
 
 
 class Workspace(BaseModel):
@@ -71,6 +77,10 @@ class RunnerDispatchRequest(BaseModel):
     runtime: str | None = Field(
         None,
         description='Which configured inference backend/runtime profile to dispatch on. Omitted resolves from `model` if a profile claims it, else the configured default. An unrecognized name is rejected before any run starts, never silently defaulted.',
+    )
+    packages: Packages | None = Field(
+        None,
+        description="OPTIONAL (v0.94.0, D176 point 3): whether a client app's run starts with its packages installed. `prepared`: they are, and the run does not start when they cannot be. `none`: the preparation is skipped and the agent starts without packages, which is the owner's decision. ABSENT means `prepared`. Any other run is never prepared, with or without this field. When present it is part of the `requestHash` (see `runner.dispatch-reservation.json`).",
     )
     workspace: Workspace | None = Field(
         None,
