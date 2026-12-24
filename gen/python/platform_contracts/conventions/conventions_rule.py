@@ -20,6 +20,10 @@ class ConventionsRuleScope(BaseModel):
     lang: list[constr(min_length=1)] | None = None
     lite: bool | None = None
     has_file: list[constr(min_length=1)] | None = None
+    repo: list[constr(min_length=1)] | None = Field(
+        None,
+        description='Repos the rule binds, by name (v0.95.0). Optional; absent when the rule is not scoped by repo, and never `null`: the `default` here only makes the Java binding leave an unset `repo` out instead of serving an empty list.',
+    )
 
 
 class Severity(StrEnum):

@@ -16,6 +16,13 @@ Fixes/clarifications bump patch.
 
 ---
 
+## v0.95.0 - 2026-12-24
+
+**A conventions rule can be scoped to named repos** (version 0.95.0; tag local, not pushed). Fulfils demand `conventions-20261224-contracts-rule-scope-repo`. Java, TypeScript and Python versions at 0.95.0. Additive (minor): every rule valid before stays valid.
+
+- `conventions.rule`: new optional `applies_to.repo`, an array of non-empty repo names. An unknown `applies_to` key is still refused. An unset `repo` stays absent from the Java binding's JSON.
+- A reader on an older pin refuses a rule that carries `repo`; control-plane re-pins to read the live catalog.
+
 ## v0.94.0 - 2026-12-24
 
 **Prepared client runs, usage limits, a client's people and a client's issues** (version 0.94.0; tag local, not pushed). Fulfils demand `conventions-20261224-contracts-client-run-people-and-issue-shapes` (D176 points 1 and 3 to 5). Java, TypeScript and Python versions at 0.94.0. Additive (minor): one new schema, every other change is a new optional field, and every document valid before stays valid.

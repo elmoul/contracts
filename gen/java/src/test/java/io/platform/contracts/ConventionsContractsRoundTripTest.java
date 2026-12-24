@@ -1,11 +1,14 @@
 package io.platform.contracts;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertFalse;
 import static org.junit.jupiter.api.Assertions.assertNull;
+import static org.junit.jupiter.api.Assertions.assertTrue;
 
 import com.fasterxml.jackson.databind.ObjectMapper;
 import com.fasterxml.jackson.datatype.jsr310.JavaTimeModule;
 import io.platform.contracts.conventions.ConventionsRule;
+import io.platform.contracts.conventions.ConventionsRuleScope;
 import io.platform.contracts.conventions.ConventionsRun;
 import io.platform.contracts.spec.SpecDriftItem;
 import io.platform.contracts.spec.SpecStatus;
@@ -37,6 +40,17 @@ class ConventionsContractsRoundTripTest {
         assertEquals("docker-compose.yml", rule.getAppliesTo().getHasFile().get(0));
         assertEquals(ConventionsRule.Severity.FAIL, rule.getSeverity());
         assertEquals("launcher/tailnet.*", rule.getExceptions().get(0).getPath());
+    }
+
+    @Test
+    void repoScopeRoundTripsAndUnsetRepoStaysAbsent() throws Exception {
+        ConventionsRuleScope scoped = mapper.readValue("{\"repo\":[\"dashboard\"]}", ConventionsRuleScope.class);
+        ConventionsRuleScope unscoped = mapper.readValue("{\"all\":true}", ConventionsRuleScope.class);
+
+        assertEquals("dashboard", scoped.getRepo().get(0));
+        assertTrue(mapper.writeValueAsString(scoped).contains("\"repo\":[\"dashboard\"]"));
+        assertNull(unscoped.getRepo());
+        assertFalse(mapper.writeValueAsString(unscoped).contains("\"repo\""));
     }
 
     @Test
