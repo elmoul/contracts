@@ -8,7 +8,7 @@ acceptance-criteria:
   - "The factory demand names contracts v0.93.0 as its pin, once the owner has pushed the v0.93.0 tag"
   - "The control-plane demand, which serves app.display, starts only after factory has re-pinned"
 needs-owner: false
-status: open
+status: archived
 after: [conventions-20261224-contracts-registry-app-display-name]
 ---
 
