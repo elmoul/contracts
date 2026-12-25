@@ -1,0 +1,37 @@
+{
+  "key": "factory-verification:0001",
+  "repository": "note-taker",
+  "commit": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+  "promise": {
+    "kind": "factory-task",
+    "id": "task-1",
+    "title": "Look at the screen",
+    "criteria": [
+      "The home screen shows"
+    ]
+  },
+  "steps": {
+    "test": false,
+    "review": false,
+    "ui": true
+  },
+  "site": {
+    "url": "http://localhost:5173",
+    "viewports": [
+      {
+        "name": "phone",
+        "width": 390,
+        "height": 844
+      }
+    ],
+    "routes": [
+      {
+        "path": "/"
+      }
+    ],
+    "signIn": {
+      "mode": "review-login"
+    }
+  },
+  "correlation": {}
+}

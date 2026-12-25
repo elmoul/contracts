@@ -78,6 +78,7 @@ from platform_contracts.launcher import (
     change_request_read_result,
     client_issues_read_result,
     onboard_client_receipt as launcher_onboard_client_receipt,
+    review_login as launcher_review_login,
 )
 from platform_contracts.observe import observe_finding, owner_notice
 from platform_contracts.youtrack import (
@@ -212,6 +213,7 @@ __all__ = [
     "change_request_read_result",
     "client_issues_read_result",
     "launcher_onboard_client_receipt",
+    "launcher_review_login",
     "planner_project",
     "planner_model",
     "planner_plan_request",

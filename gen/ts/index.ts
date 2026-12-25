@@ -157,6 +157,8 @@ export type {
 export type { ClientIssuesReadResult, ClientIssuesForge, ClientIssuesForgeKind, ClientIssue } from "./launcher-client-issues-read-result";
 // Phase 6 part 1b, connect a client repository (demand conventions-20261223-contracts-phase6-client-project-shapes).
 export type { LauncherOnboardClientReceipt } from "./launcher-onboard-client-receipt";
+// Review-site login (demand conventions-20261225-contracts-review-login).
+export type { LauncherReviewLogin } from "./launcher-review-login";
 export type { PlannerClientProjectRequest } from "./planner-client-project-request";
 export type { PlannerClientProjectResponse } from "./planner-client-project-response";
 // The planner's client-issues switch and its last pass (v0.96.0, demand conventions-20261224-contracts-planner-client-issues-switch).

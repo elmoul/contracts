@@ -14,9 +14,9 @@
  *
  * **Steps.** `steps.test` asks for the test receipt, `steps.review` for the reviewer's record, and the optional `steps.ui` for a look at a served site at the viewports named in `site` (screens at phone and PC sizes). At least one of the three is true; `ui` absent means not asked. A request without `ui` is exactly what it was before v0.89.0.
  *
- * **UI step.** When `steps.ui` is true, `site` is required and says what to look at: `site.url` (loopback `http` only: `localhost`, `127.0.0.1` or `[::1]`, optional port and path; it is the task's review environment, never a public address), `site.viewports[]` (1-6, each `name`, `width`, `height` in CSS pixels; the Factory sends `phone` 390x844 and `desktop` 1440x900; names are unique within the request, which JSON Schema cannot check), `site.routes[]` (1-20 paths to visit, each starting with a single `/`, with an optional `name`; one screen is taken per viewport and route) and the optional `site.signIn`, which is **by reference only**: `mode` is `none` (the default when `signIn` is absent) or `fixture-account`, in which case `fixture` names a fixture account that the job itself creates on that site. The request never carries a password, a token or a cookie, and the schema has no property that could hold one. When `steps.ui` is not true, `site` is absent. The answer is the `ui` block of `verification.result`.
+ * **UI step.** When `steps.ui` is true, `site` is required and says what to look at: `site.url` (loopback `http` only: `localhost`, `127.0.0.1` or `[::1]`, optional port and path; it is the task's review environment, never a public address), `site.viewports[]` (1-6, each `name`, `width`, `height` in CSS pixels; the Factory sends `phone` 390x844 and `desktop` 1440x900; names are unique within the request, which JSON Schema cannot check), `site.routes[]` (1-20 paths to visit, each starting with a single `/`, with an optional `name`; one screen is taken per viewport and route) and the optional `site.signIn`, which is **by reference only**: `mode` is `none` (the default when `signIn` is absent), `fixture-account`, in which case `fixture` names a fixture account that the job itself creates on that site, or `review-login`, in which case the job signs in with the login the launcher gives to every review site (`launcher.review-login/1`, read from the launcher's `GET /api/review-login`). The request never carries a password, a token or a cookie, and the schema has no property that could hold one: a request is kept, replayed by its `key` and read back in reports, so the job creates or reads the login itself at the moment of use. When `steps.ui` is not true, `site` is absent. The answer is the `ui` block of `verification.result`.
  *
- * **Conditional rules in this schema** (`if`/`then`; generated TypeScript and Python types do not enforce them): `steps.ui` true requires `site`; `site` is refused unless `steps.ui` is true; `signIn.mode` `fixture-account` requires `fixture` and `none` refuses it.
+ * **Conditional rules in this schema** (`if`/`then`; generated TypeScript and Python types do not enforce them): `steps.ui` true requires `site`; `site` is refused unless `steps.ui` is true; `signIn.mode` `fixture-account` requires `fixture`, and `none` and `review-login` refuse it.
  *
  * **Promise.** `promise.criteria[]` are the acceptance criteria the reviewer must give a status each; `plan` is the task's plan text when the promise is a Factory task, bounded at 20,000 characters.
  */
@@ -112,11 +112,11 @@ export interface VerificationSite {
    */
   signIn?: {
     /**
-     * `none`: visit as an anonymous visitor. `fixture-account`: the job creates the account named in `fixture` on the site and signs in with it.
+     * `none`: visit as an anonymous visitor. `fixture-account`: the job creates the account named in `fixture` on the site and signs in with it. `review-login`: the job signs in with the login the launcher gives to every review site; nothing is created and no `fixture` is named.
      */
-    mode: "none" | "fixture-account";
+    mode: "none" | "fixture-account" | "review-login";
     /**
-     * The name of the fixture account the job creates on the site. A name only, never a credential. Required when `mode` is `fixture-account`, refused when it is `none`.
+     * The name of the fixture account the job creates on the site. A name only, never a credential. Required when `mode` is `fixture-account`, refused when it is `none` or `review-login`.
      */
     fixture?: string;
   };

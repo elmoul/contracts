@@ -1,0 +1,23 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://platform/contracts/launcher/review-login",
+  "title": "LauncherReviewLogin",
+  "description": "The answer of the launcher's `GET /api/review-login` (`launcher.review-login/1`): the login the launcher gives to every review site. The shared verification job reads it when a request asks for `site.signIn.mode` `review-login` (`agent-runner/verification.request`). Fulfils demand `conventions-20261225-contracts-review-login`.\n\n**A fixed demonstration login of review sites only, which hold demo data on this PC; never a real account's, never used on a development or production site.** The schema cannot check where a login is used: the launcher and the job keep this rule.",
+  "type": "object",
+  "required": ["name", "password"],
+  "additionalProperties": false,
+  "properties": {
+    "name": {
+      "type": "string",
+      "maxLength": 254,
+      "pattern": "^[^@\\s]+@[^@\\s]+\\.[^@\\s]+$",
+      "description": "The sign-in name, shaped like an e-mail address: some apps ask for one and the others take any text."
+    },
+    "password": {
+      "type": "string",
+      "minLength": 8,
+      "maxLength": 72,
+      "description": "The demonstration password of review sites, 8 to 72 characters."
+    }
+  }
+}

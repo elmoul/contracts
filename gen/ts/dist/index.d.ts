@@ -91,6 +91,7 @@ export type { LauncherSetupReceipt } from "./launcher-setup-receipt";
 export type { ChangeRequestReadResult, ChangeRequestForge, ChangeRequestForgeKind, ChangeRequestState, ChangeRequestMerge, ChangeRequestMergeMethod, ChangeRequestPipeline, ChangeRequestPipelineState, ChangeRequestReviewComment, } from "./launcher-change-request-read-result";
 export type { ClientIssuesReadResult, ClientIssuesForge, ClientIssuesForgeKind, ClientIssue } from "./launcher-client-issues-read-result";
 export type { LauncherOnboardClientReceipt } from "./launcher-onboard-client-receipt";
+export type { LauncherReviewLogin } from "./launcher-review-login";
 export type { PlannerClientProjectRequest } from "./planner-client-project-request";
 export type { PlannerClientProjectResponse } from "./planner-client-project-response";
 export type { PlannerClientIssuesSetting } from "./planner-client-issues-setting";

@@ -16,6 +16,17 @@ Fixes/clarifications bump patch.
 
 ---
 
+## v0.97.0 - 2026-12-25
+
+**The review login** (version 0.97.0; not tagged, not pushed: the owner's side does both). Fulfils demand `conventions-20261225-contracts-review-login`: the screen check can sign in to a review site. Java, TypeScript and Python versions at 0.97.0. Additive (minor).
+
+- **Changed** `agent-runner/verification.request`: `site.signIn.mode` gains `review-login`, the login the launcher gives to every review site. `fixture` is refused with it, as with `none`. The request still carries no password. `none` and `fixture-account` are unchanged.
+- **Added** `launcher/review-login` (`launcher.review-login/1`), the answer of the launcher's `GET /api/review-login`: `name` (shaped like an e-mail address) and `password` (8 to 72 characters), closed. It is a fixed demonstration login of review sites only, which hold demo data on this PC; never a real account's, never used on a development or production site.
+- The refusal of `fixture` with `review-login` is a conditional rule: the generated TypeScript and Python types do not enforce it.
+- A reader of the request built before this version refuses `review-login`, so `agent-runner` must re-pin before a caller sends it.
+- Bindings: TypeScript `LauncherReviewLogin`; Python `platform_contracts.launcher.review_login`; Java `io.platform.contracts.launcherreviewlogin.LauncherReviewLogin`. `verification.request` has TypeScript and Python bindings only, as before.
+- Examples: `tests/fixtures/review-login/`. Tests: `tests/validate_review_login.py`, wired into `tests/run_all.py`, and `ReviewLoginContractsTest` in Java.
+
 ## v0.96.0 - 2026-12-24
 
 **The planner's client-issues switch and its last pass** (version 0.96.0; not tagged, not pushed: the owner's side does both). Fulfils demand `conventions-20261224-contracts-planner-client-issues-switch` (D176 point 4). Java, TypeScript and Python versions at 0.96.0. Additive (minor): four new schemas, no existing one changed. They describe what `backlog-planner` serves since youtrack 2ceb6e7; the planner changes nothing.

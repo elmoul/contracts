@@ -1,0 +1,5 @@
+{
+  "name": "demo@review.local",
+  "password": "demo-only-not-real",
+  "site": "http://localhost:3000"
+}
