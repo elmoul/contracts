@@ -8,27 +8,27 @@
     "contractSection": "front matter"
   },
   {
-    "id": "code-vs-contract-2171d5b3",
+    "id": "planned-now-built-319fab88",
+    "kind": "planned-now-built",
+    "summary": "Section 8 lists Java bindings for the YouTrack-planner family as planned. v0.96.0 added the Java package `io.platform.contracts.plannerclientissues` for the planner client-issues schemas. This is partial: the brain, delivery, factory and runner families are still without Java.",
+    "file": "CHANGELOG.md",
+    "line": null,
+    "contractSection": "8. Planned, not built"
+  },
+  {
+    "id": "code-vs-contract-f6860468",
     "kind": "code-vs-contract",
-    "summary": "Section 10 lists the app-studio family (app.mission, app.task-plan) as retired on 2026-10-28 (D140, D146). Bindings for it are still committed: Python app_studio/app_mission.py and app_task_plan.py, TS app-mission.ts and app-task-plan.ts, and Java events/AppMissionEvent.java and AppMissionPayload.java. The Java test AppStudioContractsTest.java is also still there. Section 8 says removal waits for the next minor release, so this may be an intended transition.",
+    "summary": "Section 10 retires the app-studio schema family (`app.mission`, `app.task-plan`). Section 8 says removal waits for the next minor release. The generated bindings are still committed: Python `app_studio/app_mission.py` and `app_task_plan.py`, TypeScript `app-mission.ts` and `app-task-plan.ts`, Java `AppMissionEvent` and `AppMissionPayload`, and the stage `companion_turn`. The two sections are inconsistent about whether the family is retired or still present.",
     "file": "gen/python/platform_contracts/app_studio/app_mission.py",
     "line": null,
     "contractSection": "10. Retired / 8. Planned, not built"
   },
   {
-    "id": "code-vs-contract-7640fa27",
+    "id": "code-vs-contract-91c37bc4",
     "kind": "code-vs-contract",
-    "summary": "The CHANGELOG.md header says versioning is per language binding. It says a release may bump only some of the three version files, and gives v0.6.1 as an example. Section 2 says all three binding version files move at every tag. The 0.95.1 files do agree.",
-    "file": "CHANGELOG.md",
-    "line": 3,
-    "contractSection": "2. Responsibilities"
-  },
-  {
-    "id": "code-vs-contract-372001c1",
-    "kind": "code-vs-contract",
-    "summary": "HEXAGON.md says each contract is versioned independently and that bindings are published as a Maven artifact, npm package and pip package. The contract says one repo-wide semver per tag, with no registry and no publish step (D031).",
+    "summary": "HEXAGON.md says each contract is versioned independently and that bindings are published as Maven, npm and pip packages. The contract says one repo-wide semver per tag with no registry or publish step (D031). The CHANGELOG header also says versioning is per language binding, while the contract says all three version files move at every tag.",
     "file": "HEXAGON.md",
     "line": null,
-    "contractSection": "2. Responsibilities / 3. Boundaries"
+    "contractSection": "2. Responsibilities"
   }
 ]
