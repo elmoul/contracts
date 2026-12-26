@@ -8,27 +8,27 @@
     "contractSection": "front matter"
   },
   {
-    "id": "planned-now-built-319fab88",
-    "kind": "planned-now-built",
-    "summary": "Section 8 lists Java bindings for the YouTrack-planner family as planned. v0.96.0 added the Java package `io.platform.contracts.plannerclientissues` for the planner client-issues schemas. This is partial: the brain, delivery, factory and runner families are still without Java.",
-    "file": "CHANGELOG.md",
-    "line": null,
-    "contractSection": "8. Planned, not built"
-  },
-  {
-    "id": "code-vs-contract-f6860468",
+    "id": "code-vs-contract-533b922d",
     "kind": "code-vs-contract",
-    "summary": "Section 10 retires the app-studio schema family (`app.mission`, `app.task-plan`). Section 8 says removal waits for the next minor release. The generated bindings are still committed: Python `app_studio/app_mission.py` and `app_task_plan.py`, TypeScript `app-mission.ts` and `app-task-plan.ts`, Java `AppMissionEvent` and `AppMissionPayload`, and the stage `companion_turn`. The two sections are inconsistent about whether the family is retired or still present.",
+    "summary": "The contract (section 10) lists the app-studio schema family (`app.mission`, `app.task-plan`) as retired on 2026-10-28 (D140, D146). Section 8 says its removal waits for the next minor release. Generated Python bindings for it are still committed, and so are the Java `AppMission*` events and `AppStudioContractsTest`. The contract is internally inconsistent about whether it is retired or still pending removal.",
     "file": "gen/python/platform_contracts/app_studio/app_mission.py",
     "line": null,
-    "contractSection": "10. Retired / 8. Planned, not built"
+    "contractSection": "8 / 10"
   },
   {
-    "id": "code-vs-contract-91c37bc4",
+    "id": "code-vs-contract-a40546b9",
     "kind": "code-vs-contract",
-    "summary": "HEXAGON.md says each contract is versioned independently and that bindings are published as Maven, npm and pip packages. The contract says one repo-wide semver per tag with no registry or publish step (D031). The CHANGELOG header also says versioning is per language binding, while the contract says all three version files move at every tag.",
+    "summary": "The stage (companion turn) schema is slated for removal (section 8, D144, D157). Its Python and Java bindings are still committed.",
+    "file": "gen/python/platform_contracts/stage/companion_turn.py",
+    "line": null,
+    "contractSection": "8"
+  },
+  {
+    "id": "code-vs-contract-11fd33a0",
+    "kind": "code-vs-contract",
+    "summary": "HEXAGON.md says to version each contract independently and to publish Maven, npm and pip packages. The contract (sections 2, 3 and 10) says one repo-wide semver per tag, no registry and no publish step (D031).",
     "file": "HEXAGON.md",
     "line": null,
-    "contractSection": "2. Responsibilities"
+    "contractSection": "2 / 3"
   }
 ]
