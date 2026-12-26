@@ -32,7 +32,7 @@ Full reference: `../DEMAND_SYSTEM.md`.
   move the file to `demands/archive/`).
 - **To raise (origin):** write `demands/YYYY-MM-DD-<target>-<slug>.md` (envelope
   in §5), then commit it to `main` as its own standalone coordination commit
-  (separate from feature work) and push — that push *is* the raise. Never
+  (separate from feature work): that commit is the raise, the owner pushes. Never
   implement any part of it in the target repo.
 - **To fulfill (worker):** do the work in this repo on normal branches, then
   write `demands/fulfilled/<demand-id>-report.md` and commit to `main`. `done`
