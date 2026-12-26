@@ -6,7 +6,7 @@
 /**
  * One entry of the fleet conventions catalog (D144; SPECS_CONVENTIONS_PROPOSAL section 5.1). Produced by `conventions` (validator `--json`), served by `control-plane` at `/conventions/*`, read by `dashboard`.
  *
- * `rule` is the sentence an agent reads (at most 300 characters); the rationale lives in the decision named by `source`, never inline. `applies_to`, `amended_by` and `enforced_by` keep the catalog's snake_case spelling. `applies_to` selects by `all`, `kind`, `side`, `lang`, `lite`, `has_file` or `repo` (repo names, v0.95.0); at least one member is present. `enforced_by` is `check:<id>`, `hook`, `external` or `none`. `exceptions` lists `{path, reason}` pairs where the rule does not bind. `as_of` is the date the entry was last confirmed.
+ * `rule` is the sentence an agent reads (at most 300 characters); the rationale lives in the decision named by `source`, never inline. `applies_to`, `amended_by` and `enforced_by` keep the catalog's snake_case spelling. `applies_to` selects by `all`, `kind`, `side`, `lang`, `lite`, `has_file`, `repo` (repo names, v0.95.0) or `uses` (technologies a repository declares, v0.102.0); at least one member is present. `enforced_by` is `check:<id>`, `hook`, `external` or `none`. `exceptions` lists `{path, reason}` pairs where the rule does not bind. `as_of` is the date the entry was last confirmed.
  */
 export interface ConventionsRule {
     id: string;
@@ -35,6 +35,10 @@ export interface ConventionsRuleScope {
      * Repos the rule binds, by name (v0.95.0). Optional; absent when the rule is not scoped by repo, and never `null`: the `default` here only makes the Java binding leave an unset `repo` out instead of serving an empty list.
      */
     repo?: string[];
+    /**
+     * Technologies the rule binds (v0.102.0). Each value is a whole name that a build file of the repository declares, in lower case (`vue`, `@angular/core`, `fastapi`, `org.springframework.boot`); how it is matched is in conventions' README, 'Rules by kind'. Optional; absent when the rule is not scoped by technology, and never `null`: the `default` here only makes the Java binding leave an unset `uses` out instead of serving an empty list.
+     */
+    uses?: string[];
 }
 export interface ConventionsRuleException {
     path: string;

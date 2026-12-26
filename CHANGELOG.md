@@ -16,6 +16,13 @@ Fixes/clarifications bump patch.
 
 ---
 
+## v0.102.0 - 2026-12-26
+
+**A conventions rule can be scoped to a technology** (version 0.102.0; not tagged, not pushed: the architect checks it and cuts the tag). Fulfils demand `conventions-20261226-contracts-rule-scope-uses`. Java, TypeScript and Python versions at 0.102.0. Additive (minor).
+
+- **Added** `conventions/conventions.rule`: optional `applies_to.uses`, an array of non-empty strings: whole names that a build file of the repository declares, in lower case. How they are matched is in conventions' README, 'Rules by kind'. Left out when unset. Unknown `applies_to` keys are still refused.
+- **Order:** a reader on an older pin refuses a rule that has `uses`, so control-plane re-pins before any rule gets it.
+
 ## v0.101.0 - 2026-12-26
 
 **Room for the shared lessons** (version 0.101.0; not tagged, not pushed: the architect checks it and cuts the tag). Fulfils demand `conventions-20261226-contracts-room-for-shared-lessons`: an app's own notes filled all eight places, so the shelf's lessons for every task almost never got in. They now have places of their own, inside the same number of characters. Java, TypeScript and Python versions at 0.101.0. Additive (minor): one upper limit is larger, no field is new or newly required.

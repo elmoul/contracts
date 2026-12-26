@@ -24,6 +24,10 @@ class ConventionsRuleScope(BaseModel):
         None,
         description='Repos the rule binds, by name (v0.95.0). Optional; absent when the rule is not scoped by repo, and never `null`: the `default` here only makes the Java binding leave an unset `repo` out instead of serving an empty list.',
     )
+    uses: list[constr(min_length=1)] | None = Field(
+        None,
+        description="Technologies the rule binds (v0.102.0). Each value is a whole name that a build file of the repository declares, in lower case (`vue`, `@angular/core`, `fastapi`, `org.springframework.boot`); how it is matched is in conventions' README, 'Rules by kind'. Optional; absent when the rule is not scoped by technology, and never `null`: the `default` here only makes the Java binding leave an unset `uses` out instead of serving an empty list.",
+    )
 
 
 class Severity(StrEnum):

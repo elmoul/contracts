@@ -54,6 +54,18 @@ class ConventionsContractsRoundTripTest {
     }
 
     @Test
+    void usesScopeRoundTripsAndUnsetUsesStaysAbsent() throws Exception {
+        ConventionsRuleScope scoped = mapper.readValue(
+                "{\"lang\":[\"java\"],\"uses\":[\"org.springframework.boot\"]}", ConventionsRuleScope.class);
+        ConventionsRuleScope unscoped = mapper.readValue("{\"all\":true}", ConventionsRuleScope.class);
+
+        assertEquals("org.springframework.boot", scoped.getUses().get(0));
+        assertTrue(mapper.writeValueAsString(scoped).contains("\"uses\":[\"org.springframework.boot\"]"));
+        assertNull(unscoped.getUses());
+        assertFalse(mapper.writeValueAsString(unscoped).contains("\"uses\""));
+    }
+
+    @Test
     void runWithSkippedRepoAndRulelessFindingDeserializes() throws Exception {
         String json = "{"
                 + "\"id\":\"run-1\",\"startedAt\":\"2026-10-28T02:00:00Z\",\"finishedAt\":null,"
