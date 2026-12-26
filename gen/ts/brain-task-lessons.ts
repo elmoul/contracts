@@ -8,7 +8,9 @@
 /**
  * What a task should know: `agent-runner`'s answer to `brain.task-lessons-request`. The app's brief, the lessons that matched, and one ready text of those lessons, so that a plan, a coding run and a review show the same words.
  *
- * **Nothing matched is a normal answer, not an error.** Then `lessons` is empty, `matched` and `leftOut` are 0, and `text` is still there: one sentence that says no earlier lesson matches this task. `text` is never empty, null or absent, so a caller always puts it into the prompt and never writes its own sentence.
+ * **The order.** First the lessons that matched an area or a word, best match first. After them the lessons that are given to every task and did not match: those of the shelf (`app-kind`) and the app's own pinned ones (`pinned`). So when the limits leave something out, a lesson that matched goes before one that did not. The schema does not check the order.
+ *
+ * **No lesson is a normal answer, not an error.** When nothing matched and nothing is given to every task, `lessons` is empty, `matched` and `leftOut` are 0, and `text` is still there: one sentence that says no earlier lesson matches this task. `text` is never empty, null or absent, so a caller always puts it into the prompt and never writes its own sentence.
  *
  * **A client's app.** When `clientApp` is true, nothing in `lessons` or `text` names another app, repository or client. The shape helps by having no field for it (see `origin`); the words of the lessons are the runner's to keep clean. The answer is for prompts only: never a file in the client's repository, never in its branch or description.
  *
@@ -28,13 +30,13 @@ export interface BrainTaskLessons {
    */
   brief: BrainTaskBrief | null;
   /**
-   * The lessons given, best match first: lessons matched by area or word come before lessons given by kind alone. Empty when nothing matched.
+   * The lessons given: first those that matched an area or a word, best match first, then those given to every task without a match (`app-kind` or `pinned` alone in `why`). Empty when there are none of either.
    *
    * @maxItems 8
    */
   lessons: BrainTaskLesson[];
   /**
-   * How many lessons matched in all, given or not.
+   * How many lessons matched in all, given or not. A lesson that is given to every task (`app-kind`, `pinned`) counts too.
    */
   matched: number;
   /**
@@ -74,7 +76,7 @@ export interface BrainTaskBrief {
   writtenAt: string | null;
 }
 /**
- * One lesson. `accepted` is required for a shelf lesson and refused for the app's own, and `app-kind` in `why` is for shelf lessons only; these are conditional rules, which the generated types do not enforce.
+ * One lesson. `accepted` is required for a shelf lesson and refused for the app's own. In `why`, `app-kind` is for shelf lessons only and `pinned` for the app's own only. These are conditional rules, which the generated types do not enforce.
  */
 export interface BrainTaskLesson {
   /**
@@ -95,7 +97,7 @@ export interface BrainTaskLesson {
    */
   updated: string;
   /**
-   * Why the lesson was chosen: every area and word of the question that matched it, and `app-kind` when it is a shelf lesson given to every task of the app's kind. At least one. A lesson that matched an area or a word names those too, beside `app-kind`.
+   * Why the lesson was chosen: every area and word of the question that matched it, `app-kind` when it is a shelf lesson given to every task of the app's kind, and `pinned` when it is a pinned note of the app. At least one. A lesson that matched an area or a word names those too, beside `app-kind` or `pinned`.
    *
    * @minItems 1
    */
@@ -110,11 +112,11 @@ export interface BrainTaskLesson {
 }
 export interface BrainTaskLessonMatch {
   /**
-   * `area` or `word`: something in the question matched the lesson. `app-kind`: a shelf lesson that is given to every task of a kind of app (for example 'stay inside the approved plan'), whether or not an area or a word matched. It is for shelf lessons only, never for the app's own.
+   * `area` or `word`: something in the question matched the lesson. `app-kind`: a shelf lesson that is given to every task of a kind of app (for example 'stay inside the approved plan'), whether or not an area or a word matched. It is for shelf lessons only, never for the app's own. `pinned`: a note of the app's own memory with `status: pinned` (`brain.note`), given to every task of that app, whether or not an area or a word matched. It is for the app's own lessons only, never for the shelf's. Without it a client's app, whose brief is not given to its runs, would never see its pinned notes.
    */
-  by: "area" | "word" | "app-kind";
+  by: "area" | "word" | "app-kind" | "pinned";
   /**
-   * The area as the question gave it, the word that matched, or for `app-kind` the kind as the shelf writes it.
+   * The area as the question gave it, the word that matched, for `app-kind` the kind as the shelf writes it (one of `apps` in `conventions/conventions.shelf-lesson`), or for `pinned` the word `pinned`.
    */
   value: string;
 }

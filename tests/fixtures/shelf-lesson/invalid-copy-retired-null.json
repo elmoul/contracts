@@ -1,0 +1,32 @@
+{
+  "name": "stay-inside-the-plan",
+  "title": "Stay inside the approved plan",
+  "kind": "procedure",
+  "body": "Change only what the approved plan names, and ask before adding more.",
+  "created": "2026-12-26",
+  "updated": "2026-12-26",
+  "apps": [
+    "every-app"
+  ],
+  "areas": [],
+  "words": [],
+  "everyTask": true,
+  "status": "accepted",
+  "accepted": {
+    "on": "2026-12-26",
+    "by": "owner"
+  },
+  "learnedIn": [
+    {
+      "repo": "meetreze",
+      "clientApp": false
+    }
+  ],
+  "copies": [
+    {
+      "repo": "plantpal",
+      "note": "a-note",
+      "retiredOn": null
+    }
+  ]
+}

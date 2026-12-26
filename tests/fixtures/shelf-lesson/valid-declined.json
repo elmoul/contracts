@@ -1,0 +1,40 @@
+{
+  "name": "no-fetch-without-a-remote",
+  "title": "Do not fetch from a remote that is not there",
+  "kind": "gotcha",
+  "body": "A task's working copy may have no remote. Run `git remote -v` first; without a remote, work from the commit you were given and do not fetch.",
+  "created": "2026-12-26",
+  "updated": "2026-12-26",
+  "apps": [
+    "every-app"
+  ],
+  "areas": [],
+  "words": [
+    "fetch",
+    "remote"
+  ],
+  "everyTask": false,
+  "status": "declined",
+  "learnedIn": [
+    {
+      "repo": "plantpal",
+      "note": "sandbox-has-no-remote",
+      "clientApp": false
+    },
+    {
+      "repo": "tutor",
+      "clientApp": false
+    }
+  ],
+  "copies": [
+    {
+      "repo": "plantpal",
+      "note": "sandbox-has-no-remote"
+    }
+  ],
+  "declined": {
+    "on": "2026-12-26",
+    "by": "owner",
+    "reason": "The Factory does this itself since December."
+  }
+}

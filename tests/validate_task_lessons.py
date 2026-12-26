@@ -1,6 +1,7 @@
 """
 Schema-level validation for what a task should know (demand
-conventions-20261226-contracts-what-a-task-should-know): agent-runner/brain.task-lessons-request
+conventions-20261226-contracts-what-a-task-should-know, and `pinned` of
+conventions-20261226-contracts-shared-shelf-of-lessons): agent-runner/brain.task-lessons-request
 (the question) and agent-runner/brain.task-lessons (the answer).
 
 Fixtures (also the examples): tests/fixtures/task-lessons/<shape>/valid-*.json must pass and
@@ -40,6 +41,7 @@ REASONS = {
     "answer/invalid-shelf-lesson-without-who.json": ("$.lessons[0].accepted", "required"),
     "answer/invalid-app-lesson-with-accepted.json": ("$.lessons[0]", "not"),
     "answer/invalid-app-lesson-by-app-kind.json": ("$.lessons[0].why[0].by", "enum"),
+    "answer/invalid-shelf-lesson-pinned.json": ("$.lessons[0].why[0].by", "enum"),
     "answer/invalid-lesson-names-its-app.json": ("$.lessons[0]", "additionalProperties"),
     "answer/invalid-lesson-without-why.json": ("$.lessons[0].why", "minItems"),
     "answer/invalid-missing-client-app.json": ("$", "required"),
@@ -61,8 +63,8 @@ def broken_rules(doc):
         "characters inside the limit": sum(len(l["body"]) for l in lessons) <= limits["characters"],
         "mark is computed from text": doc["mark"] == hashlib.sha256(doc["text"].encode("utf-8")).hexdigest()[:12],
         "every lesson is in the text": all(l["body"] in doc["text"] for l in lessons),
-        "matched lessons before lessons given by kind alone": (
-            lambda alone: alone == sorted(alone))([all(w["by"] == "app-kind" for w in l["why"]) for l in lessons]),
+        "matched lessons before lessons given to every task": (
+            lambda alone: alone == sorted(alone))([all(w["by"] in ("app-kind", "pinned") for w in l["why"]) for l in lessons]),
     }
     return [name for name, holds in rules.items() if not holds]
 

@@ -122,6 +122,7 @@ export type { ConventionsRepoResult } from "./conventions-repo-result";
 export type { ConventionsRun } from "./conventions-run";
 export type { ConventionsCandidate } from "./conventions-candidate";
 export type { ConventionsConflict } from "./conventions-conflict";
+export type { ConventionsShelfLesson, ConventionsShelfAcceptance, ConventionsShelfRefusal, ConventionsShelfRewrite, ConventionsShelfSource, ConventionsShelfCopy, } from "./conventions-shelf-lesson";
 export type { SpecStatus } from "./spec-status";
 export type { SpecDriftItem } from "./spec-drift-item";
 export type { ObserveFinding } from "./observe-finding";

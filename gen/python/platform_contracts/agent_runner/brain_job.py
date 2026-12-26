@@ -20,6 +20,7 @@ class Command(StrEnum):
     note_action = 'note-action'
     spec_sync = 'spec-sync'
     spec_seed = 'spec-seed'
+    shelf_propose = 'shelf-propose'
 
 
 class State(StrEnum):

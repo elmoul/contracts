@@ -1,0 +1,51 @@
+{
+  "repo": "client-app-one",
+  "clientApp": true,
+  "brief": null,
+  "lessons": [
+    {
+      "name": "tests-need-the-local-database",
+      "title": "The tests need the local database",
+      "kind": "gotcha",
+      "body": "Start the database before the tests, or they are skipped.",
+      "updated": "2026-12-26",
+      "why": [
+        {
+          "by": "word",
+          "value": "database"
+        },
+        {
+          "by": "pinned",
+          "value": "pinned"
+        }
+      ],
+      "origin": "app"
+    },
+    {
+      "name": "stay-inside-the-plan",
+      "title": "Stay inside the approved plan",
+      "kind": "procedure",
+      "body": "Change only what the approved plan names, and ask before adding more.",
+      "updated": "2026-12-26",
+      "why": [
+        {
+          "by": "app-kind",
+          "value": "every-app"
+        }
+      ],
+      "origin": "shelf-own",
+      "accepted": {
+        "on": "2026-12-26",
+        "by": "owner"
+      }
+    }
+  ],
+  "matched": 2,
+  "leftOut": 0,
+  "limits": {
+    "lessons": 8,
+    "characters": 6000
+  },
+  "text": "What earlier tasks learned:\n\nThe tests need the local database\nStart the database before the tests, or they are skipped.\n\nStay inside the approved plan\nChange only what the approved plan names, and ask before adding more.",
+  "mark": "5f81b2d21ae8"
+}

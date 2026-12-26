@@ -16,6 +16,25 @@ Fixes/clarifications bump patch.
 
 ---
 
+## v0.100.0 - 2026-12-26
+
+**The shared shelf of lessons** (version 0.100.0; not tagged, not pushed: the architect checks it and cuts the tag). Fulfils demand `conventions-20261226-contracts-shared-shelf-of-lessons`: a lesson every app of a kind may get, how one is proposed from the memories of several apps, and an app's own lesson that every task gets. Java, TypeScript and Python versions at 0.100.0. Additive (minor): one new schema, new values in three, nothing existing gets a new required field.
+
+- **Added** `conventions/conventions.shelf-lesson`, one lesson of the shelf, the file `conventions/shelf/<name>.md`: `name`, `title`, `kind`, `body` (at most 1500 characters), `created`, `updated`, `apps` (`every-app`, `client-app` or the name of a product template), `areas`, `words`, `everyTask`, `status` (`proposed`, `accepted`, `declined`, `retired`), `learnedIn` and `copies`. `accepted` is there exactly when the lesson is accepted or retired, `declined` exactly when it is declined. A lesson learned in a client's app needs `rewritten` before it is accepted. A copy is not retired while the lesson is proposed or declined.
+- `learnedIn` and `copies` stay in the shelf's file: never in a prompt, an answer of `brain.task-lessons` or a log.
+- **Changed** `agent-runner/brain.job`: `command` gains `shelf-propose`, also in the filter of `brain.job-page` and in the shapes that carry a job (`brain.repo-summary`, `brain.task-report-result`, `spec.status`). Its result's `details` stays open; the description says what it holds.
+- **Changed** `agent-runner/brain.task-lessons`: `why.by` gains `pinned`, a pinned note of the app itself, given to every task of that app. It is refused for a shelf lesson, as `app-kind` is for the app's own. The order: first the lessons that matched, then those given to every task without a match. The `value` of `app-kind` is now one of the shelf's `apps`; the examples say `every-app` instead of `app`.
+- The rules on `status`, `rewritten`, `copies` and `pinned` are conditional rules: the generated types do not enforce them.
+
+**Who must know what before whom:**
+
+- **`pinned`: factory re-pins BEFORE agent-runner sends it.** Factory checks the answer against its own copy. With an older copy it refuses the whole answer, so the plan or run goes on without any lesson. A shelf lesson by `app-kind` needs no re-pin of factory: its copy of v0.98.0 accepts it.
+- **`shelf-propose`: agent-runner re-pins BEFORE it queues such a job**, and brain-toolkit has the command first. Whoever checks a job against an older copy refuses it. The dashboard does not check: it keeps working and shows the command's own name until it re-pins.
+- **`conventions.shelf-lesson`** is new, so no older reader exists. conventions re-pins before it checks the shelf, brain-toolkit before it writes proposals, agent-runner before it reads the shelf.
+
+- Bindings: TypeScript `ConventionsShelfLesson` and its parts; Python `platform_contracts.conventions.conventions_shelf_lesson`; Java `io.platform.contracts.conventions.ConventionsShelfLesson`. The brain schemas have no Java binding, as before.
+- Examples: `tests/fixtures/shelf-lesson/` and `tests/fixtures/task-lessons/`. Tests: `tests/validate_shelf_lesson.py`, wired into `tests/run_all.py`, and `ShelfLessonContractsTest` in Java.
+
 ## v0.99.0 - 2026-12-26
 
 **What went wrong in a task** (version 0.99.0; not tagged, not pushed: the architect checks it and cuts the tag). Fulfils demand `conventions-20261226-contracts-what-went-wrong-in-a-task`: a finding, a failed check or work sent back can become a lesson. Java, TypeScript and Python versions at 0.99.0. Additive (minor): two new schemas, and new optional members and values in three.

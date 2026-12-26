@@ -136,6 +136,7 @@ from platform_contracts.conventions import (
     conventions_run,
     conventions_candidate,
     conventions_conflict,
+    conventions_shelf_lesson,
 )
 from platform_contracts.spec import spec_status, spec_drift_item
 
@@ -269,6 +270,7 @@ __all__ = [
     "conventions_run",
     "conventions_candidate",
     "conventions_conflict",
+    "conventions_shelf_lesson",
     "spec_status",
     "spec_drift_item",
 ]

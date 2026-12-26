@@ -37,7 +37,7 @@
         },
         {
           "by": "app-kind",
-          "value": "app"
+          "value": "every-app"
         }
       ],
       "origin": "shelf-own",
@@ -55,7 +55,7 @@
       "why": [
         {
           "by": "app-kind",
-          "value": "app"
+          "value": "every-app"
         }
       ],
       "origin": "shelf-own",

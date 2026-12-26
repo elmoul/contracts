@@ -203,6 +203,15 @@ export type { ConventionsRepoResult } from "./conventions-repo-result";
 export type { ConventionsRun } from "./conventions-run";
 export type { ConventionsCandidate } from "./conventions-candidate";
 export type { ConventionsConflict } from "./conventions-conflict";
+// The shared shelf of lessons (demand conventions-20261226-contracts-shared-shelf-of-lessons).
+export type {
+  ConventionsShelfLesson,
+  ConventionsShelfAcceptance,
+  ConventionsShelfRefusal,
+  ConventionsShelfRewrite,
+  ConventionsShelfSource,
+  ConventionsShelfCopy,
+} from "./conventions-shelf-lesson";
 export type { SpecStatus } from "./spec-status";
 export type { SpecDriftItem } from "./spec-drift-item";
 // Phase 4 observe shapes (v0.81.0). planner-from-findings-request.ts inlines a copy of ObserveFinding; export it from its own file only.

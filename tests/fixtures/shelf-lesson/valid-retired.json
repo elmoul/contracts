@@ -1,0 +1,52 @@
+{
+  "name": "guard-typed-work",
+  "title": "Do not lose what a person typed",
+  "kind": "gotcha",
+  "body": "A form with free text asks before it is left with unsaved text. Test it by leaving the page with text in the field.",
+  "created": "2026-12-20",
+  "updated": "2026-12-27",
+  "apps": [
+    "client-app",
+    "app-angular-spring"
+  ],
+  "areas": [
+    "frontend/src/**"
+  ],
+  "words": [
+    "form",
+    "dialog"
+  ],
+  "everyTask": false,
+  "status": "retired",
+  "accepted": {
+    "on": "2026-12-26",
+    "by": "owner"
+  },
+  "rewritten": {
+    "on": "2026-12-26",
+    "by": "architect"
+  },
+  "learnedIn": [
+    {
+      "repo": "client-app-one",
+      "note": "typed-text-lost-on-leave",
+      "clientApp": true
+    },
+    {
+      "repo": "meetreze",
+      "note": "typed-text-lost-on-leave",
+      "clientApp": false
+    }
+  ],
+  "copies": [
+    {
+      "repo": "client-app-one",
+      "note": "typed-text-lost-on-leave"
+    },
+    {
+      "repo": "meetreze",
+      "note": "typed-text-lost-on-leave",
+      "retiredOn": "2026-12-26"
+    }
+  ]
+}

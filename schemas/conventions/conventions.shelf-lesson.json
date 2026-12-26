@@ -1,0 +1,343 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://platform/contracts/conventions/conventions.shelf-lesson",
+  "title": "ConventionsShelfLesson",
+  "description": "One lesson of the shared shelf: a lesson that every app of a kind may get. It is the file `conventions/shelf/<name>.md`, parsed: its front matter, and the text below it as `body`. Whoever parses it reads a date as text (YYYY-MM-DD). A member that does not apply is left out, never null.\n\n**Nothing is given before a yes.** `agent-runner` gives only lessons with `status: accepted` to a task, as `brain.task-lessons`. A lesson is `proposed` first. Then it is `accepted` or `declined`. An accepted lesson that no longer holds is `retired`; a proposal nobody wants is declined, not retired. A declined lesson stays on the shelf, so that it is not proposed again.\n\n**Who may read where it was learned.** `learnedIn` and `copies` name repositories, also those of clients' apps. They stay in this file, for the owner and whoever prepares the owner's decision, for the check of `conventions`, and for the tools that work on the shelf: `brain-toolkit`, which writes proposals and retires the copies, and `agent-runner`, which takes from them only whether an entry is a client's app (`origin` in `brain.task-lessons`). They never reach a prompt, an answer of `brain.task-lessons` or a log. The same holds for the whole of a lesson that is not accepted: its text may still be in a client's words.\n\nThe rules on `status` are conditional rules, which the generated types do not enforce.",
+  "type": "object",
+  "required": [
+    "name",
+    "title",
+    "kind",
+    "body",
+    "created",
+    "updated",
+    "apps",
+    "areas",
+    "words",
+    "everyTask",
+    "status",
+    "learnedIn",
+    "copies"
+  ],
+  "additionalProperties": false,
+  "properties": {
+    "name": {
+      "type": "string",
+      "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$",
+      "description": "The lesson's identity on the shelf; the file is `shelf/<name>.md`. It names no app and no client, also while the lesson is only proposed, because names are listed and logged."
+    },
+    "title": {
+      "type": "string",
+      "minLength": 1
+    },
+    "kind": {
+      "enum": [
+        "gotcha",
+        "procedure",
+        "fact"
+      ],
+      "description": "The same kinds as `brain.note` `type`."
+    },
+    "body": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 1500,
+      "description": "The lesson's full text, at most 1500 characters (Unicode code points). A task gets at most 6000 characters of lessons and a lesson is never cut, so one lesson must leave room for others."
+    },
+    "created": {
+      "type": "string",
+      "pattern": "^\\d{4}-\\d{2}-\\d{2}$",
+      "description": "Calendar date (YYYY-MM-DD)."
+    },
+    "updated": {
+      "type": "string",
+      "pattern": "^\\d{4}-\\d{2}-\\d{2}$",
+      "description": "Calendar date (YYYY-MM-DD) of the last change to the lesson."
+    },
+    "apps": {
+      "type": "array",
+      "minItems": 1,
+      "uniqueItems": true,
+      "items": {
+        "type": "string",
+        "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$"
+      },
+      "description": "The kinds of app the lesson is for, at least one; an app of any of them gets it. `every-app`: every app. `client-app`: a client's app. Any other value is the name of a product template, such as `app-angular-spring`: an app born from it. The schema does not know the templates, so the check of `conventions` refuses a name that is none of these. `brain.task-lessons` gives the one that applied as the `value` of `app-kind`."
+    },
+    "areas": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1
+      },
+      "description": "Path patterns that make the lesson match a task's areas: relative to the root of the product repository, with forward slashes, `*` for anything inside one folder or file name and `**` for anything below a folder (`frontend/src/**`). May be empty."
+    },
+    "words": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1
+      },
+      "description": "Words that make the lesson match a task's title or description. May be empty. A lesson with no areas, no words and `everyTask: false` is given to nobody."
+    },
+    "everyTask": {
+      "type": "boolean",
+      "description": "Whether the lesson is given to every task of these apps, also when no area and no word matches."
+    },
+    "status": {
+      "enum": [
+        "proposed",
+        "accepted",
+        "declined",
+        "retired"
+      ],
+      "description": "`proposed`: waits for a yes or a no. `accepted`: may be given to tasks. `declined`: refused, and not proposed again. `retired`: was accepted, and is no longer given."
+    },
+    "accepted": {
+      "title": "ConventionsShelfAcceptance",
+      "description": "When and by whom the lesson was accepted. There exactly when the lesson is accepted, or is retired and so was accepted before.",
+      "type": "object",
+      "required": [
+        "on",
+        "by"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "on": {
+          "type": "string",
+          "pattern": "^\\d{4}-\\d{2}-\\d{2}$",
+          "description": "Calendar date (YYYY-MM-DD)."
+        },
+        "by": {
+          "type": "string",
+          "minLength": 1,
+          "description": "Who accepted it on our side, for example `owner`. Never a client. It goes into the answer of `brain.task-lessons`."
+        }
+      }
+    },
+    "declined": {
+      "title": "ConventionsShelfRefusal",
+      "description": "When, by whom and why the lesson was declined. There exactly when it is declined.",
+      "type": "object",
+      "required": [
+        "on",
+        "by",
+        "reason"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "on": {
+          "type": "string",
+          "pattern": "^\\d{4}-\\d{2}-\\d{2}$",
+          "description": "Calendar date (YYYY-MM-DD)."
+        },
+        "by": {
+          "type": "string",
+          "minLength": 1,
+          "description": "Who declined it on our side, for example `owner`."
+        },
+        "reason": {
+          "type": "string",
+          "minLength": 1,
+          "description": "Why, so that nobody proposes it again."
+        }
+      }
+    },
+    "rewritten": {
+      "title": "ConventionsShelfRewrite",
+      "description": "When and by whom the lesson was written again in general words, without a client's names, data, code or business facts. Required before a lesson that was learned in a client's app may be accepted; allowed for any other.",
+      "type": "object",
+      "required": [
+        "on",
+        "by"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "on": {
+          "type": "string",
+          "pattern": "^\\d{4}-\\d{2}-\\d{2}$",
+          "description": "Calendar date (YYYY-MM-DD)."
+        },
+        "by": {
+          "type": "string",
+          "minLength": 1,
+          "description": "Who wrote it again."
+        }
+      }
+    },
+    "learnedIn": {
+      "type": "array",
+      "minItems": 1,
+      "description": "Where the lesson was learned, at least one entry. It stays in this file: see who may read it in the description of the lesson.",
+      "items": {
+        "title": "ConventionsShelfSource",
+        "type": "object",
+        "required": [
+          "repo",
+          "clientApp"
+        ],
+        "additionalProperties": false,
+        "properties": {
+          "repo": {
+            "type": "string",
+            "pattern": "^[a-z][a-z0-9-]+$",
+            "description": "The repository whose memory or work taught it. For an app its hexagon repository, never the product repository."
+          },
+          "note": {
+            "type": "string",
+            "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$",
+            "description": "The `slug` of the note in that repository's memory. Absent when there is no note, as for a lesson from an owner's finding."
+          },
+          "clientApp": {
+            "type": "boolean",
+            "description": "Whether that repository is a client's app."
+          }
+        }
+      }
+    },
+    "copies": {
+      "type": "array",
+      "description": "The notes in apps' memories that say the same. Once the lesson is accepted they may be retired, since the shelf gives it to those apps. Empty when there are none. It stays in this file, as `learnedIn`.",
+      "items": {
+        "title": "ConventionsShelfCopy",
+        "type": "object",
+        "required": [
+          "repo",
+          "note"
+        ],
+        "additionalProperties": false,
+        "properties": {
+          "repo": {
+            "type": "string",
+            "pattern": "^[a-z][a-z0-9-]+$",
+            "description": "The repository whose memory holds the note."
+          },
+          "note": {
+            "type": "string",
+            "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$",
+            "description": "The note's `slug`."
+          },
+          "retiredOn": {
+            "type": "string",
+            "pattern": "^\\d{4}-\\d{2}-\\d{2}$",
+            "description": "The date the note was retired (YYYY-MM-DD). Absent: it is not retired yet. Refused while the lesson is proposed or declined, because then the note is the only place that says it."
+          }
+        }
+      }
+    }
+  },
+  "allOf": [
+    {
+      "if": {
+        "required": [
+          "status"
+        ],
+        "properties": {
+          "status": {
+            "enum": [
+              "accepted",
+              "retired"
+            ]
+          }
+        }
+      },
+      "then": {
+        "required": [
+          "accepted"
+        ]
+      },
+      "else": {
+        "not": {
+          "required": [
+            "accepted"
+          ]
+        }
+      }
+    },
+    {
+      "if": {
+        "required": [
+          "status"
+        ],
+        "properties": {
+          "status": {
+            "const": "declined"
+          }
+        }
+      },
+      "then": {
+        "required": [
+          "declined"
+        ]
+      },
+      "else": {
+        "not": {
+          "required": [
+            "declined"
+          ]
+        }
+      }
+    },
+    {
+      "if": {
+        "required": [
+          "status",
+          "learnedIn"
+        ],
+        "properties": {
+          "status": {
+            "enum": [
+              "accepted",
+              "retired"
+            ]
+          },
+          "learnedIn": {
+            "contains": {
+              "required": [
+                "clientApp"
+              ],
+              "properties": {
+                "clientApp": {
+                  "const": true
+                }
+              }
+            }
+          }
+        }
+      },
+      "then": {
+        "required": [
+          "rewritten"
+        ]
+      }
+    },
+    {
+      "if": {
+        "required": [
+          "status"
+        ],
+        "properties": {
+          "status": {
+            "enum": [
+              "proposed",
+              "declined"
+            ]
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "copies": {
+            "items": {
+              "not": {
+                "required": [
+                  "retiredOn"
+                ]
+              }
+            }
+          }
+        }
+      }
+    }
+  ]
+}

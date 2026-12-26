@@ -168,13 +168,21 @@ bad("status", without(STATUS, "v2"), "missing v2")
 bad("status", {**STATUS, "lastJob": {**JOB, "state": "weird"}}, "invalid nested lastJob")
 
 # --- brain job command enum: spec-sync and spec-seed (additive) -----------------------
-for cmd in ("spec-sync", "spec-seed", "triage", "harvest", "curate", "seed", "migrate", "note-action"):
+for cmd in ("spec-sync", "spec-seed", "shelf-propose", "triage", "harvest", "curate", "seed", "migrate", "note-action"):
     ok("brain-job", {**JOB, "command": cmd}, f"job command {cmd}")
 bad("brain-job", {**JOB, "command": "spec"}, "job command 'spec' (only the two modes)")
+bad("brain-job", {**JOB, "command": "shelf"}, "job command 'shelf' (only shelf-propose)")
+PROPOSED = {"ok": True, "deferred": False, "uncertain": False, "error": None, "model": None, "effort": None, "tokens": 0,
+            "writes": ["shelf/no-fetch-without-a-remote.md"],
+            "details": {"appsRead": 11, "proposed": ["no-fetch-without-a-remote"],
+                        "passedOver": [{"name": "guard-typed-work", "why": "stands already"}, {"name": "write-more-tests", "why": "declined"}]}}
+ok("brain-job", {**JOB, "repo": "conventions", "command": "shelf-propose", "state": "done", "attempts": 1, "result": PROPOSED},
+   "shelf-propose done, with what it read, proposed and passed over")
 PAGE = {"items": [JOB], "total": 1, "page": 1, "pageSize": 50,
         "filters": {"repo": None, "command": "spec-seed", "state": None, "from": None, "to": None}}
 ok("brain-job-page", PAGE, "page filtered by spec-seed")
 ok("brain-job-page", {**PAGE, "filters": {**PAGE["filters"], "command": "spec-sync"}}, "page filtered by spec-sync")
+ok("brain-job-page", {**PAGE, "filters": {**PAGE["filters"], "command": "shelf-propose"}}, "page filtered by shelf-propose")
 bad("brain-job-page", {**PAGE, "filters": {**PAGE["filters"], "command": "spec"}}, "page filter 'spec'")
 
 print("All D144 conventions/spec checks passed.")

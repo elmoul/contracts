@@ -76,11 +76,13 @@ export interface BrainLastRun {
  * One brain job in `agent-runner`'s queue (demand `brain-toolkit-20261027-agent-runner-brain-v1-jobs`; spec section 7 deferral). Read at `GET /brain/jobs`, returned by the enqueueing write routes, and referenced by `brain.repo-summary.lastJob`.
  *
  * `deferred` jobs carry `nextAttemptAt` and are retried without a limit on attempts; `failed` jobs carry `result` (never auto-retried); `result` is the command's `brain.cli-result` once it has run, else `null`. `runId` is the run the job belongs to (triage, harvest) and `null` for owner-triggered jobs. `model`/`effort` are the optional per-run override the job was enqueued with, `null` when none (never stored as policy).
+ *
+ * `shelf-propose` runs on the repository `conventions` and belongs to no run. It reads the memories of all apps and writes lessons with `status: proposed` (`conventions/conventions.shelf-lesson`) into `conventions/shelf/`; none is given to a task before it is accepted. Its result's `details` is open, as for every command, and says: how many apps were read (`appsRead`); the names of the lessons it proposed (`proposed`); and what it passed over (`passedOver`), each with its name and why: a lesson of that name was declined, or stands on the shelf already. It holds numbers and names of lessons only, never the name of an app or a client and never a lesson's text, because jobs are listed and logged.
  */
 export interface BrainJob {
   id: string;
   repo: string;
-  command: "triage" | "harvest" | "curate" | "seed" | "migrate" | "note-action" | "spec-sync" | "spec-seed";
+  command: "triage" | "harvest" | "curate" | "seed" | "migrate" | "note-action" | "spec-sync" | "spec-seed" | "shelf-propose";
   runId: string | null;
   state: "queued" | "running" | "done" | "deferred" | "failed";
   attempts: number;

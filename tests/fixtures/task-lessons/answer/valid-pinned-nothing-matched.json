@@ -1,0 +1,29 @@
+{
+  "repo": "client-app-one",
+  "clientApp": true,
+  "brief": null,
+  "lessons": [
+    {
+      "name": "tests-need-the-local-database",
+      "title": "The tests need the local database",
+      "kind": "gotcha",
+      "body": "Start the database before the tests, or they are skipped.",
+      "updated": "2026-12-26",
+      "why": [
+        {
+          "by": "pinned",
+          "value": "pinned"
+        }
+      ],
+      "origin": "app"
+    }
+  ],
+  "matched": 1,
+  "leftOut": 0,
+  "limits": {
+    "lessons": 8,
+    "characters": 6000
+  },
+  "text": "What earlier tasks learned:\n\nThe tests need the local database\nStart the database before the tests, or they are skipped.",
+  "mark": "63de19a69bbf"
+}

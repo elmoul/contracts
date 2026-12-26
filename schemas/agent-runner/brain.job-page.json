@@ -61,7 +61,8 @@
                 "migrate",
                 "note-action",
                 "spec-sync",
-                "spec-seed"
+                "spec-seed",
+                "shelf-propose"
               ]
             },
             {

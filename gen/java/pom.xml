@@ -6,7 +6,7 @@
 
     <groupId>io.platform</groupId>
     <artifactId>contracts</artifactId>
-    <version>0.99.0</version>
+    <version>0.100.0</version>
     <packaging>jar</packaging>
 
     <name>platform-contracts</name>
@@ -291,6 +291,7 @@
                                 <sourcePath>${project.basedir}/../../schemas/conventions/conventions.run.json</sourcePath>
                                 <sourcePath>${project.basedir}/../../schemas/conventions/conventions.candidate.json</sourcePath>
                                 <sourcePath>${project.basedir}/../../schemas/conventions/conventions.conflict.json</sourcePath>
+                                <sourcePath>${project.basedir}/../../schemas/conventions/conventions.shelf-lesson.json</sourcePath>
                             </sourcePaths>
                             <targetPackage>io.platform.contracts.conventions</targetPackage>
                             <outputDirectory>${project.basedir}/target/generated-sources/jsonschema2pojo</outputDirectory>
