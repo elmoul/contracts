@@ -8,13 +8,22 @@
 /**
  * What a task should know: `agent-runner`'s answer to `brain.task-lessons-request`. The app's brief, the lessons that matched, and one ready text of those lessons, so that a plan, a coding run and a review show the same words.
  *
- * **The order.** First the lessons that matched an area or a word, best match first. After them the lessons that are given to every task and did not match: those of the shelf (`app-kind`) and the app's own pinned ones (`pinned`). So when the limits leave something out, a lesson that matched goes before one that did not. The schema does not check the order.
+ * **The order.** First the lessons that matched an area or a word, best match first. After them the lessons that are given to every task and did not match: those of the shelf (`app-kind`) and the app's own pinned ones (`pinned`). The order says nothing about who gets the room. The schema does not check the order.
+ *
+ * **The places.** At most 16 lessons, in three kinds of places:
+ * - the app's own lessons that matched: as many as `limits.lessons`, at most 8;
+ * - lessons of the shelf that matched: at most 3;
+ * - lessons given to every task: at most 5, the shelf's (`app-kind`) first, then the app's pinned ones (`pinned`).
+ *
+ * A lesson takes one place. A shelf lesson for every task takes a place for every task, also when it matched. A pinned note that matched takes a place of the app's own, and one for every task only when it finds none there. A place nobody takes is not given to another kind.
+ *
+ * **Who gets the characters.** `limits.characters` holds for all of them together. First the app's own that matched, so that the shelf never takes one from an app; then those for every task; then the shelf's that matched. A lesson is given whole or not at all: one that does not fit is passed over, and a shorter one after it may still fit.
  *
  * **No lesson is a normal answer, not an error.** When nothing matched and nothing is given to every task, `lessons` is empty, `matched` and `leftOut` are 0, and `text` is still there: one sentence that says no earlier lesson matches this task. `text` is never empty, null or absent, so a caller always puts it into the prompt and never writes its own sentence.
  *
  * **A client's app.** When `clientApp` is true, nothing in `lessons` or `text` names another app, repository or client. The shape helps by having no field for it (see `origin`); the words of the lessons are the runner's to keep clean. The answer is for prompts only: never a file in the client's repository, never in its branch or description.
  *
- * **Rules between fields**, which the schema cannot check: `matched` is the number of `lessons` plus `leftOut`; `lessons` stays inside `limits`; `mark` is computed from `text`.
+ * **Rules between fields**, which the schema cannot check: `matched` is the number of `lessons` plus `leftOut`; `lessons` stays inside the places and inside `limits.characters`; `mark` is computed from `text`.
  */
 export interface BrainTaskLessons {
   /**
@@ -30,29 +39,29 @@ export interface BrainTaskLessons {
    */
   brief: BrainTaskBrief | null;
   /**
-   * The lessons given: first those that matched an area or a word, best match first, then those given to every task without a match (`app-kind` or `pinned` alone in `why`). Empty when there are none of either.
+   * The lessons given: first those that matched an area or a word, best match first, then those given to every task without a match (`app-kind` or `pinned` alone in `why`). At most 16: 8 of the app's own that matched, 3 of the shelf that matched and 5 given to every task. Empty when there are none of either.
    *
-   * @maxItems 8
+   * @maxItems 16
    */
   lessons: BrainTaskLesson[];
   /**
-   * How many lessons matched in all, given or not. A lesson that is given to every task (`app-kind`, `pinned`) counts too.
+   * How many lessons there were for this task in all, given or not: the app's own that matched, the shelf's that matched, and those for every task (`app-kind`, `pinned`), matched or not. Each counts once. It is `lessons` plus `leftOut`.
    */
   matched: number;
   /**
-   * How many of the matched lessons were left out by the limits.
+   * How many of `matched` were not given, of all three kinds: no place of their kind was left, or they did not fit `limits.characters`.
    */
   leftOut: number;
   /**
-   * The limits used: the default (8 lessons, 6000 characters), or the smaller ones the question asked for.
+   * The limits used: the default (8 of the app's own lessons, 6000 characters for all lessons together), or the smaller ones the question asked for. The 3 places of the shelf and the 5 for every task are fixed and do not stand here.
    */
   limits: {
     /**
-     * At most this many lessons. Default 8.
+     * At most this many of the app's own lessons that matched. It counts the app's own only: the lessons of the shelf and those given to every task have places of their own beside it. So `lessons` may hold more than this. Default 8.
      */
     lessons: number;
     /**
-     * At most this many characters of lessons: the sum of the lengths of their `body`, in Unicode code points. Titles and the sentences around the lessons in `text` do not count. Default 6000.
+     * At most this many characters of lessons, for all lessons of the answer together, whatever their kind: the sum of the lengths of their `body`, in Unicode code points. Titles and the sentences around the lessons in `text` do not count. Default 6000.
      */
     characters: number;
   };
@@ -101,7 +110,7 @@ export interface BrainTaskLesson {
    *
    * @minItems 1
    */
-  why: BrainTaskLessonMatch[];
+  why: [BrainTaskLessonMatch, ...BrainTaskLessonMatch[]];
   /**
    * Where the lesson comes from. `app`: this app's own memory. `shelf-own`: the shared shelf, learned in our own apps or repositories. `shelf-client`: the shared shelf, learned in a client's app, then rewritten in general words, scanned and accepted. A lesson of another app that is not on the shelf has no value here and is never served.
    *

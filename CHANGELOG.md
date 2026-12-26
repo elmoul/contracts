@@ -16,6 +16,22 @@ Fixes/clarifications bump patch.
 
 ---
 
+## v0.101.0 - 2026-12-26
+
+**Room for the shared lessons** (version 0.101.0; not tagged, not pushed: the architect checks it and cuts the tag). Fulfils demand `conventions-20261226-contracts-room-for-shared-lessons`: an app's own notes filled all eight places, so the shelf's lessons for every task almost never got in. They now have places of their own, inside the same number of characters. Java, TypeScript and Python versions at 0.101.0. Additive (minor): one upper limit is larger, no field is new or newly required.
+
+- **Changed** `agent-runner/brain.task-lessons`: `lessons` holds at most 16 (was 8), in three kinds of places: the app's own that matched, as many as `limits.lessons` (at most 8, as before); at most 3 of the shelf that matched; at most 5 given to every task, the shelf's first, then the app's pinned ones. `limits.characters` holds for all of them together, unchanged (at most 6000).
+- **Who gets the characters:** first the app's own that matched, then those for every task, then the shelf's that matched. A lesson is given whole or not at all. The order in the answer is as before.
+- **Changed meaning** of `limits.lessons`, in the answer and in `brain.task-lessons-request`: it counts the app's own only, so an answer may hold more lessons than it. `matched` is still `lessons` plus `leftOut`; both say that they count all three kinds.
+- The schema enforces the 16 only. The places of each kind, the order and who gets the characters are in words; the tests check the places on the examples.
+
+**Who must know what before whom:**
+
+- **More than eight lessons: factory re-pins and is rebuilt BEFORE agent-runner gives them.** Factory checks the answer against its own copy. With an older copy it refuses the whole answer, so the plan or run goes on without any lesson. An answer of today fits the new copy, so factory can go first at any time.
+
+- Bindings: TypeScript and Python. The brain schemas have no Java binding, as before.
+- Examples in `tests/fixtures/task-lessons/`: an answer of 16, one of 17 refused, and a plan's question with 4 lessons and 3000 characters, given 4 and 3 and 3.
+
 ## v0.100.0 - 2026-12-26
 
 **The shared shelf of lessons** (version 0.100.0; not tagged, not pushed: the architect checks it and cuts the tag). Fulfils demand `conventions-20261226-contracts-shared-shelf-of-lessons`: a lesson every app of a kind may get, how one is proposed from the memories of several apps, and an app's own lesson that every task gets. Java, TypeScript and Python versions at 0.100.0. Additive (minor): one new schema, new values in three, nothing existing gets a new required field.

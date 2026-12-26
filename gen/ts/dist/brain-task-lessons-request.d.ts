@@ -39,11 +39,11 @@ export interface BrainTaskLessonsRequest {
      */
     limits?: {
         /**
-         * At most this many lessons. Default 8.
+         * At most this many of the app's own lessons that matched. It counts the app's own only: the lessons of the shelf and those given to every task have places of their own beside it (see the answer, `brain.task-lessons`). Default 8.
          */
         lessons?: number;
         /**
-         * At most this many characters of lessons, counted as in the answer's `limits.characters`. Default 6000.
+         * At most this many characters of lessons, for all lessons of the answer together, counted as in the answer's `limits.characters`. Default 6000.
          */
         characters?: number;
     };

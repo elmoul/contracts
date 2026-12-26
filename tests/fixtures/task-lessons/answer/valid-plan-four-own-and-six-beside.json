@@ -1,0 +1,187 @@
+{
+  "repo": "meetreze",
+  "clientApp": false,
+  "brief": null,
+  "lessons": [
+    {
+      "name": "leave-guard-on-forms",
+      "title": "Typed text is lost when a form is left",
+      "kind": "gotcha",
+      "body": "Put the leave guard on every form with free text, and test it by leaving with unsaved text.",
+      "updated": "2026-12-26",
+      "why": [
+        {
+          "by": "area",
+          "value": "frontend/src/app/booking/"
+        },
+        {
+          "by": "word",
+          "value": "form"
+        }
+      ],
+      "origin": "app"
+    },
+    {
+      "name": "never-lose-typed-work",
+      "title": "Never lose typed work",
+      "kind": "procedure",
+      "body": "Ask before text is thrown away that was typed and not saved.",
+      "updated": "2026-12-26",
+      "why": [
+        {
+          "by": "word",
+          "value": "form"
+        },
+        {
+          "by": "word",
+          "value": "text"
+        }
+      ],
+      "origin": "shelf-own",
+      "accepted": {
+        "on": "2026-12-26",
+        "by": "owner"
+      }
+    },
+    {
+      "name": "booking-dates-are-local",
+      "title": "Booking dates have no time zone",
+      "kind": "fact",
+      "body": "A booking date is a calendar date. Never turn it into a time stamp.",
+      "updated": "2026-12-26",
+      "why": [
+        {
+          "by": "area",
+          "value": "frontend/src/app/booking/"
+        }
+      ],
+      "origin": "app"
+    },
+    {
+      "name": "one-spec-per-screen",
+      "title": "A new screen test must be registered",
+      "kind": "procedure",
+      "body": "Add the file to the list in the test settings, or it never runs.",
+      "updated": "2026-12-26",
+      "why": [
+        {
+          "by": "area",
+          "value": "frontend/src/app/booking/"
+        }
+      ],
+      "origin": "app"
+    },
+    {
+      "name": "form-errors-below-the-field",
+      "title": "Errors stand below their field",
+      "kind": "fact",
+      "body": "Show a field's error below it, never only at the top of the form.",
+      "updated": "2026-12-26",
+      "why": [
+        {
+          "by": "word",
+          "value": "form"
+        }
+      ],
+      "origin": "app"
+    },
+    {
+      "name": "ask-before-a-delete",
+      "title": "Ask before a delete",
+      "kind": "procedure",
+      "body": "A delete asks first and names what will be gone.",
+      "updated": "2026-12-26",
+      "why": [
+        {
+          "by": "word",
+          "value": "booking"
+        }
+      ],
+      "origin": "shelf-client",
+      "accepted": {
+        "on": "2026-12-26",
+        "by": "owner"
+      }
+    },
+    {
+      "name": "say-what-to-do-in-an-error",
+      "title": "An error says what to do",
+      "kind": "fact",
+      "body": "Say in an error what the user can do next.",
+      "updated": "2026-12-26",
+      "why": [
+        {
+          "by": "word",
+          "value": "save"
+        }
+      ],
+      "origin": "shelf-own",
+      "accepted": {
+        "on": "2026-12-26",
+        "by": "owner"
+      }
+    },
+    {
+      "name": "stay-inside-the-plan",
+      "title": "Stay inside the approved plan",
+      "kind": "procedure",
+      "body": "Change only what the approved plan names, and ask before adding more.",
+      "updated": "2026-12-26",
+      "why": [
+        {
+          "by": "app-kind",
+          "value": "every-app"
+        }
+      ],
+      "origin": "shelf-own",
+      "accepted": {
+        "on": "2026-12-26",
+        "by": "owner"
+      }
+    },
+    {
+      "name": "a-test-for-each-promise",
+      "title": "A test for each promise",
+      "kind": "procedure",
+      "body": "Each acceptance criterion has a test that fails without the change.",
+      "updated": "2026-12-26",
+      "why": [
+        {
+          "by": "app-kind",
+          "value": "every-app"
+        }
+      ],
+      "origin": "shelf-own",
+      "accepted": {
+        "on": "2026-12-26",
+        "by": "owner"
+      }
+    },
+    {
+      "name": "no-remote-in-a-task-folder",
+      "title": "A task folder has no remote",
+      "kind": "fact",
+      "body": "Commit only. Somebody else pushes the branch.",
+      "updated": "2026-12-26",
+      "why": [
+        {
+          "by": "app-kind",
+          "value": "every-app"
+        }
+      ],
+      "origin": "shelf-own",
+      "accepted": {
+        "on": "2026-12-26",
+        "by": "owner"
+      }
+    }
+  ],
+  "matched": 15,
+  "leftOut": 5,
+  "limits": {
+    "lessons": 4,
+    "characters": 3000
+  },
+  "text": "What earlier tasks learned:\n\nTyped text is lost when a form is left\nPut the leave guard on every form with free text, and test it by leaving with unsaved text.\n\nNever lose typed work\nAsk before text is thrown away that was typed and not saved.\n\nBooking dates have no time zone\nA booking date is a calendar date. Never turn it into a time stamp.\n\nA new screen test must be registered\nAdd the file to the list in the test settings, or it never runs.\n\nErrors stand below their field\nShow a field's error below it, never only at the top of the form.\n\nAsk before a delete\nA delete asks first and names what will be gone.\n\nAn error says what to do\nSay in an error what the user can do next.\n\nStay inside the approved plan\nChange only what the approved plan names, and ask before adding more.\n\nA test for each promise\nEach acceptance criterion has a test that fails without the change.\n\nA task folder has no remote\nCommit only. Somebody else pushes the branch.",
+  "mark": "8386c0dc9af7"
+}

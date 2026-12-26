@@ -1,7 +1,8 @@
 """
 Schema-level validation for what a task should know (demand
-conventions-20261226-contracts-what-a-task-should-know, and `pinned` of
-conventions-20261226-contracts-shared-shelf-of-lessons): agent-runner/brain.task-lessons-request
+conventions-20261226-contracts-what-a-task-should-know, `pinned` of
+conventions-20261226-contracts-shared-shelf-of-lessons, and the places of
+conventions-20261226-contracts-room-for-shared-lessons): agent-runner/brain.task-lessons-request
 (the question) and agent-runner/brain.task-lessons (the answer).
 
 Fixtures (also the examples): tests/fixtures/task-lessons/<shape>/valid-*.json must pass and
@@ -46,7 +47,7 @@ REASONS = {
     "answer/invalid-lesson-without-why.json": ("$.lessons[0].why", "minItems"),
     "answer/invalid-missing-client-app.json": ("$", "required"),
     "answer/invalid-nothing-matched-no-text.json": ("$.text", "minLength"),
-    "answer/invalid-nine-lessons.json": ("$.lessons", "maxItems"),
+    "answer/invalid-seventeen-lessons.json": ("$.lessons", "maxItems"),
 }
 
 
@@ -54,12 +55,22 @@ def load(path):
     return json.loads(path.read_text(encoding="utf-8"))
 
 
+def places(doc):
+    """How many lessons take each kind of place: (the app's own that matched, the shelf's that matched, given to every task)."""
+    by = [(l["origin"] == "app", {w["by"] for w in l["why"]}) for l in doc["lessons"]]
+    own = [b for app, b in by if app and b & {"area", "word"}]
+    # A pinned note that matched takes a place for every task only when it finds none of the app's own.
+    moved = min(max(0, len(own) - doc["limits"]["lessons"]), sum("pinned" in b for b in own))
+    shelf = sum(not app and "app-kind" not in b for app, b in by)
+    return len(own) - moved, shelf, len(by) - len(own) - shelf + moved
+
+
 def broken_rules(doc):
     """The rules between fields of an answer that the example breaks."""
     lessons, limits = doc["lessons"], doc["limits"]
     rules = {
         "matched = lessons + leftOut": doc["matched"] == len(lessons) + doc["leftOut"],
-        "lessons inside the limit": len(lessons) <= limits["lessons"],
+        "lessons inside their places": all(n <= most for n, most in zip(places(doc), (limits["lessons"], 3, 5))),
         "characters inside the limit": sum(len(l["body"]) for l in lessons) <= limits["characters"],
         "mark is computed from text": doc["mark"] == hashlib.sha256(doc["text"].encode("utf-8")).hexdigest()[:12],
         "every lesson is in the text": all(l["body"] in doc["text"] for l in lessons),
@@ -90,6 +101,18 @@ def main():
             elif errors != [REASONS.get(key)]:
                 failures.append(f"{key}: expected {REASONS.get(key)}, got {errors}")
     failures += [f"{key}: example is missing" for key in REASONS if key not in seen]
+
+    # The examples of the three kinds of places, and one lesson too many of each kind inside the 16.
+    for name, expected in {"valid-sixteen-lessons.json": (8, 3, 5), "valid-plan-four-own-and-six-beside.json": (4, 3, 3)}.items():
+        if places(load(FIXTURES / "answer" / name)) != expected:
+            failures.append(f"answer/{name}: expected the places {expected}")
+    full = load(FIXTURES / "answer" / "valid-sixteen-lessons.json")["lessons"]
+    own, shelf, every = full[0], full[1], full[-1]
+    for one, most in ((own, 8), (shelf, 3), (every, 5)):
+        doc = {"lessons": [one] * (most + 1), "limits": {"lessons": 8, "characters": 6000}, "matched": most + 1, "leftOut": 0,
+               "text": one["body"], "mark": hashlib.sha256(one["body"].encode("utf-8")).hexdigest()[:12]}
+        if broken_rules(doc) != ["lessons inside their places"]:
+            failures.append(f"{most + 1} of {one['name']}: expected one place too few, got {broken_rules(doc)}")
 
     limits = load(ROOT / "schemas" / "agent-runner" / "brain.task-lessons-request.json")["properties"]["limits"]["properties"]
     if (limits["lessons"]["default"], limits["characters"]["default"]) != (8, 6000):
