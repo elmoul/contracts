@@ -1,14 +1,11 @@
 # Changelog
 
-All releases are tracked here. In practice this repo is versioned **repo-wide,
-per language binding** — one version number per release, bumped together
-across `gen/java/pom.xml`, `gen/ts/package.json`, and `gen/python/pyproject.toml`
-for whichever of the three languages' generated output actually changed (see
-e.g. v0.6.1, a Java-only patch that left the TS/Python version files
-untouched). It is not independent per-contract semver as originally intended —
-no tooling here computes or enforces a separate version per schema.
+All releases are tracked here. This repo has one repo-wide semver per tag, not
+one per contract, and all three version files (`gen/java/pom.xml`,
+`gen/ts/package.json`, `gen/python/pyproject.toml`) move at every tag.
 
-Format: `## vX.Y.Z — YYYY-MM-DD`, followed by which contract(s) changed and why.
+`## [Unreleased]` comes first. Release format:
+`## vX.Y.Z — YYYY-MM-DD`, followed by which contract(s) changed and why.
 
 Breaking changes (removals, renames, new required fields) bump major.
 Additive changes (new optional fields) bump minor.
@@ -16,16 +13,18 @@ Fixes/clarifications bump patch.
 
 ---
 
+## [Unreleased]
+
 ## v0.102.0 - 2026-12-26
 
-**A conventions rule can be scoped to a technology** (version 0.102.0; not tagged, not pushed: the architect checks it and cuts the tag). Fulfils demand `conventions-20261226-contracts-rule-scope-uses`. Java, TypeScript and Python versions at 0.102.0. Additive (minor).
+**A conventions rule can be scoped to a technology** (version 0.102.0). Fulfils demand `conventions-20261226-contracts-rule-scope-uses`. Java, TypeScript and Python versions at 0.102.0. Additive (minor).
 
 - **Added** `conventions/conventions.rule`: optional `applies_to.uses`, an array of non-empty strings: whole names that a build file of the repository declares, in lower case. How they are matched is in conventions' README, 'Rules by kind'. Left out when unset. Unknown `applies_to` keys are still refused.
 - **Order:** a reader on an older pin refuses a rule that has `uses`, so control-plane re-pins before any rule gets it.
 
 ## v0.101.0 - 2026-12-26
 
-**Room for the shared lessons** (version 0.101.0; not tagged, not pushed: the architect checks it and cuts the tag). Fulfils demand `conventions-20261226-contracts-room-for-shared-lessons`: an app's own notes filled all eight places, so the shelf's lessons for every task almost never got in. They now have places of their own, inside the same number of characters. Java, TypeScript and Python versions at 0.101.0. Additive (minor): one upper limit is larger, no field is new or newly required.
+**Room for the shared lessons** (version 0.101.0). Fulfils demand `conventions-20261226-contracts-room-for-shared-lessons`: an app's own notes filled all eight places, so the shelf's lessons for every task almost never got in. They now have places of their own, inside the same number of characters. Java, TypeScript and Python versions at 0.101.0. Additive (minor): one upper limit is larger, no field is new or newly required.
 
 - **Changed** `agent-runner/brain.task-lessons`: `lessons` holds at most 16 (was 8), in three kinds of places: the app's own that matched, as many as `limits.lessons` (at most 8, as before); at most 3 of the shelf that matched; at most 5 given to every task, the shelf's first, then the app's pinned ones. `limits.characters` holds for all of them together, unchanged (at most 6000).
 - **Who gets the characters:** first the app's own that matched, then those for every task, then the shelf's that matched. A lesson is given whole or not at all. The order in the answer is as before.
@@ -41,7 +40,7 @@ Fixes/clarifications bump patch.
 
 ## v0.100.0 - 2026-12-26
 
-**The shared shelf of lessons** (version 0.100.0; not tagged, not pushed: the architect checks it and cuts the tag). Fulfils demand `conventions-20261226-contracts-shared-shelf-of-lessons`: a lesson every app of a kind may get, how one is proposed from the memories of several apps, and an app's own lesson that every task gets. Java, TypeScript and Python versions at 0.100.0. Additive (minor): one new schema, new values in three, nothing existing gets a new required field.
+**The shared shelf of lessons** (version 0.100.0). Fulfils demand `conventions-20261226-contracts-shared-shelf-of-lessons`: a lesson every app of a kind may get, how one is proposed from the memories of several apps, and an app's own lesson that every task gets. Java, TypeScript and Python versions at 0.100.0. Additive (minor): one new schema, new values in three, nothing existing gets a new required field.
 
 - **Added** `conventions/conventions.shelf-lesson`, one lesson of the shelf, the file `conventions/shelf/<name>.md`: `name`, `title`, `kind`, `body` (at most 1500 characters), `created`, `updated`, `apps` (`every-app`, `client-app` or the name of a product template), `areas`, `words`, `everyTask`, `status` (`proposed`, `accepted`, `declined`, `retired`), `learnedIn` and `copies`. `accepted` is there exactly when the lesson is accepted or retired, `declined` exactly when it is declined. A lesson learned in a client's app needs `rewritten` before it is accepted. A copy is not retired while the lesson is proposed or declined.
 - `learnedIn` and `copies` stay in the shelf's file: never in a prompt, an answer of `brain.task-lessons` or a log.
@@ -60,7 +59,7 @@ Fixes/clarifications bump patch.
 
 ## v0.99.0 - 2026-12-26
 
-**What went wrong in a task** (version 0.99.0; not tagged, not pushed: the architect checks it and cuts the tag). Fulfils demand `conventions-20261226-contracts-what-went-wrong-in-a-task`: a finding, a failed check or work sent back can become a lesson. Java, TypeScript and Python versions at 0.99.0. Additive (minor): two new schemas, and new optional members and values in three.
+**What went wrong in a task** (version 0.99.0). Fulfils demand `conventions-20261226-contracts-what-went-wrong-in-a-task`: a finding, a failed check or work sent back can become a lesson. Java, TypeScript and Python versions at 0.99.0. Additive (minor): two new schemas, and new optional members and values in three.
 
 - **Added** `agent-runner/brain.task-report`, what the Factory sends about one task of an app: `id` (made by the sender; the same id twice is one report), `repo`, `task`, `at`, `source`, optional `revision`, `runId` and `lessons` (the names the task had been given), `areas` and `findings`. No findings means 'looked at, nothing found'. At most 100 findings, 1000 characters of `text` and 4000 of `detail`, as the screen review's own. A sender can not say whether the app is a client's. `incident` and `client-feedback` have no sender yet.
 - **Added** `agent-runner/brain.task-report-result`, the answer: `id`, `known`, and the `job` it started (a `harvest`) or null. No new job command.
@@ -74,7 +73,7 @@ Fixes/clarifications bump patch.
 
 ## v0.98.0 - 2026-12-26
 
-**What a task should know** (version 0.98.0; not tagged, not pushed: the architect checks it and cuts the tag). Fulfils demands `conventions-20261226-contracts-what-a-task-should-know` and `conventions-20261226-contracts-a-lesson-for-a-kind-of-app`: one shape for the lessons a task gets, for planning, coding and both reviews. Java, TypeScript and Python versions at 0.98.0. Additive (minor): two new schemas, no existing one changed.
+**What a task should know** (version 0.98.0). Fulfils demands `conventions-20261226-contracts-what-a-task-should-know` and `conventions-20261226-contracts-a-lesson-for-a-kind-of-app`: one shape for the lessons a task gets, for planning, coding and both reviews. Java, TypeScript and Python versions at 0.98.0. Additive (minor): two new schemas, no existing one changed.
 
 - **Added** `agent-runner/brain.task-lessons-request`, the question: `repo` (the app's hexagon repository), `role` (`plan`, `code`, `review`, `screens`), `areas` (may be empty), `words` (the task's title and description) and optional smaller `limits`. The defaults, 8 lessons and 6000 characters, are also the maximum. A caller can not say whether the app is a client's.
 - **Added** `agent-runner/brain.task-lessons`, the answer: `clientApp`, `brief` (or null), `lessons` (best match first), `matched`, `leftOut`, the `limits` used, the ready `text` and its `mark` (the first 12 hex characters of its SHA-256).
@@ -88,7 +87,7 @@ Fixes/clarifications bump patch.
 
 ## v0.97.0 - 2026-12-25
 
-**The review login** (version 0.97.0; not tagged, not pushed: the owner's side does both). Fulfils demand `conventions-20261225-contracts-review-login`: the screen check can sign in to a review site. Java, TypeScript and Python versions at 0.97.0. Additive (minor).
+**The review login** (version 0.97.0). Fulfils demand `conventions-20261225-contracts-review-login`: the screen check can sign in to a review site. Java, TypeScript and Python versions at 0.97.0. Additive (minor).
 
 - **Changed** `agent-runner/verification.request`: `site.signIn.mode` gains `review-login`, the login the launcher gives to every review site. `fixture` is refused with it, as with `none`. The request still carries no password. `none` and `fixture-account` are unchanged.
 - **Added** `launcher/review-login` (`launcher.review-login/1`), the answer of the launcher's `GET /api/review-login`: `name` (shaped like an e-mail address) and `password` (8 to 72 characters), closed. It is a fixed demonstration login of review sites only, which hold demo data on this PC; never a real account's, never used on a development or production site.
@@ -99,7 +98,7 @@ Fixes/clarifications bump patch.
 
 ## v0.96.0 - 2026-12-24
 
-**The planner's client-issues switch and its last pass** (version 0.96.0; not tagged, not pushed: the owner's side does both). Fulfils demand `conventions-20261224-contracts-planner-client-issues-switch` (D176 point 4). Java, TypeScript and Python versions at 0.96.0. Additive (minor): four new schemas, no existing one changed. They describe what `backlog-planner` serves since youtrack 2ceb6e7; the planner changes nothing.
+**The planner's client-issues switch and its last pass** (version 0.96.0). Fulfils demand `conventions-20261224-contracts-planner-client-issues-switch` (D176 point 4). Java, TypeScript and Python versions at 0.96.0. Additive (minor): four new schemas, no existing one changed. They describe what `backlog-planner` serves since youtrack 2ceb6e7; the planner changes nothing.
 
 - **Added** `youtrack/planner.client-issues-setting`: `app`, `project`, `enabled`, `lastPass` (a pass, or null). One item of `GET /client-issues` and the answer of `GET` and `PUT /client-issues/{project}/settings`.
 - **Added** `youtrack/planner.client-issues-setting-request`: the `PUT` body, `enabled` only.
@@ -112,21 +111,21 @@ Fixes/clarifications bump patch.
 
 ## v0.95.1 - 2026-12-24
 
-**The parked resume binding accepts `dispatch.packages`** (version 0.95.1; tag local, not pushed). Fulfils demand `factory-20261224-contracts-parked-resume-binding-lacks-packages`. Java, TypeScript and Python versions at 0.95.1. Fix (patch): no schema changed.
+**The parked resume binding accepts `dispatch.packages`** (version 0.95.1). Fulfils demand `factory-20261224-contracts-parked-resume-binding-lacks-packages`. Java, TypeScript and Python versions at 0.95.1. Fix (patch): no schema changed.
 
 - Python `parked_resume_request.Dispatch` and the TypeScript `ParkedResumeRequest` `dispatch` have the optional member `packages` (`prepared` or `none`). Both copies missed it in v0.94.0 and v0.95.0. The Java binding is generated from the schema at build time and was not changed.
 - `tests/validate_parked.py` now compares the Python `Dispatch` with `RunnerDispatchRequest`, member by member. The TypeScript copy has no such check.
 
 ## v0.95.0 - 2026-12-24
 
-**A conventions rule can be scoped to named repos** (version 0.95.0; tag local, not pushed). Fulfils demand `conventions-20261224-contracts-rule-scope-repo`. Java, TypeScript and Python versions at 0.95.0. Additive (minor): every rule valid before stays valid.
+**A conventions rule can be scoped to named repos** (version 0.95.0). Fulfils demand `conventions-20261224-contracts-rule-scope-repo`. Java, TypeScript and Python versions at 0.95.0. Additive (minor): every rule valid before stays valid.
 
 - `conventions.rule`: new optional `applies_to.repo`, an array of non-empty repo names. An unknown `applies_to` key is still refused. An unset `repo` stays absent from the Java binding's JSON.
 - A reader on an older pin refuses a rule that carries `repo`; control-plane re-pins to read the live catalog.
 
 ## v0.94.0 - 2026-12-24
 
-**Prepared client runs, usage limits, a client's people and a client's issues** (version 0.94.0; tag local, not pushed). Fulfils demand `conventions-20261224-contracts-client-run-people-and-issue-shapes` (D176 points 1 and 3 to 5). Java, TypeScript and Python versions at 0.94.0. Additive (minor): one new schema, every other change is a new optional field, and every document valid before stays valid.
+**Prepared client runs, usage limits, a client's people and a client's issues** (version 0.94.0). Fulfils demand `conventions-20261224-contracts-client-run-people-and-issue-shapes` (D176 points 1 and 3 to 5). Java, TypeScript and Python versions at 0.94.0. Additive (minor): one new schema, every other change is a new optional field, and every document valid before stays valid.
 
 **Order of adoption. Every schema below is closed, so a reader on an older pin refuses a document that carries a new field:**
 
@@ -149,14 +148,14 @@ What changed:
 
 ## v0.93.0 - 2026-12-24
 
-**The registry entry can carry the app's real name** (version 0.93.0; tag local, not pushed). Fulfils demand `conventions-20261224-contracts-registry-app-display-name`. Java, TypeScript and Python versions at 0.93.0. Additive (minor).
+**The registry entry can carry the app's real name** (version 0.93.0). Fulfils demand `conventions-20261224-contracts-registry-app-display-name`. Java, TypeScript and Python versions at 0.93.0. Additive (minor).
 
 - **Added** `control-plane/registry.entry`: optional `app.display` (string, 1 to 80 characters), the descriptor's `display`. Not required: every entry served today still validates.
 - **Order of adoption:** `app` is closed, so consumers which validate the entry strictly (factory) re-pin to v0.93.0 BEFORE control-plane serves the field.
 
 ## v0.92.0 - 2026-12-23
 
-**Phase 6 part 1b: connect a client repository** (version 0.92.0, not tagged, not pushed). Fulfils demand `conventions-20261223-contracts-phase6-client-project-shapes` (D175, D123). Java, TypeScript and Python versions at 0.92.0. Additive (minor): three new schemas, nothing existing changes.
+**Phase 6 part 1b: connect a client repository** (version 0.92.0). Fulfils demand `conventions-20261223-contracts-phase6-client-project-shapes` (D175, D123). Java, TypeScript and Python versions at 0.92.0. Additive (minor): three new schemas, nothing existing changes.
 
 - **Added** `youtrack/planner.client-project-request` (`youtrack.planner.client-project-request/1`, closed, all required): `projectKey` (the from-brief call's pattern), `projectName`, `mode` (`plan` writes nothing, `apply`).
 - **Added** `youtrack/planner.client-project-response` (`youtrack.planner.client-project-response/1`, closed, all required): `mode`, `project` {`id?`, `shortName`, `name`, `isNew`, `url?`}, `stage` {`present`, `values`, `missing`}, `stateField` (the field this project's delivery reads; null when it has none), `deliveryEnabled`, `steps[]` {`action`, `target`, `result`}, `ownerSteps` (normally empty). `id` and `url` are absent exactly in a plan for a project that does not exist yet. `stage` and `ownerSteps` are the from-brief answer's shapes (the test fails if they drift). Errors reuse `planner.error`, unchanged.
@@ -167,7 +166,7 @@ What changed:
 
 ## v0.91.0 - 2026-12-23
 
-**Phase 6: connection SSH port, pull-request token and change-request read** (version 0.91.0, not tagged, not pushed). Fulfils demand `conventions-20261223-contracts-phase6-connection-port-token-and-forge-read`. Java, TypeScript and Python versions at 0.91.0. Additive (minor): every record valid before stays valid.
+**Phase 6: connection SSH port, pull-request token and change-request read** (version 0.91.0). Fulfils demand `conventions-20261223-contracts-phase6-connection-port-token-and-forge-read`. Java, TypeScript and Python versions at 0.91.0. Additive (minor): every record valid before stays valid.
 
 **Consumer-first: consumers re-pin before any producer writes the new fields.** `launcher.connection` is closed, so a reader on v0.90.0 or older refuses a record that carries `forge.port` or `openToken`.
 
@@ -180,7 +179,7 @@ What changed:
 
 ## v0.90.0 - 2026-12-22
 
-**Phase 7: provider accounts and setup receipts** (version 0.90.0, not tagged, not pushed). Fulfils demand `conventions-20261222-contracts-phase7-provider-accounts-and-setup-receipts`. Java, TypeScript and Python versions at 0.90.0. Additive (minor): two new schemas, nothing existing changes.
+**Phase 7: provider accounts and setup receipts** (version 0.90.0). Fulfils demand `conventions-20261222-contracts-phase7-provider-accounts-and-setup-receipts`. Java, TypeScript and Python versions at 0.90.0. Additive (minor): two new schemas, nothing existing changes.
 
 - **Added** `launcher/provider-account` (`launcher.provider-account/1`, closed): `name`, `kind` (`vercel`, `porkbun`, `vps`), exactly the block named after the kind (`vercel` {`tokenFile`, `team?`}; `porkbun` {`apiKeyFile`, `secretKeyFile`, `allowedDomains`}; `vps` {`host`, `user`, `sshKey`, `registryTokenFile`, `proxy` {`sitesDir`, `network`}}), `createdAt`, `updatedAt`, `testedAt?`, `lastTest?` {`ok`, `at`, `line`}. Secrets are file paths only; no field takes a value.
 - **Added** `launcher/setup-receipt` (`launcher.setup-receipt/1`, closed): one envelope for the plan and the receipt of `dns-records`, `vercel-project`, `github-secrets` and `vps-app-setup`: `app`, `command`, `mode`, `steps[]` {`action`, `target`, `secret`, `current?`, `wanted?`, `result?`, `ownerStep?` {`instruction`, `link`}}, `ok`, `code`, `reason`, `writes[]` {`what`, `target`, `at`}. A secret step carries a name and `set` or `kept`, never a value; a plan has no writes; `dns-records` targets are host names.
@@ -3338,7 +3337,7 @@ ripple through running consumer code, not a schema nobody has built against yet.
 ### ai.request (patch)
 - Added `BlockedResponse` schema with required `reason` field; wired to 402 response per D023.
 
-## Unreleased
+## v0.1.0 — 2026-07-02
 
 ### usage.event
 - Initial schema: appId, userId, provider, model, tokensIn, tokensOut, computedCost, timestamp.

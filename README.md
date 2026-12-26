@@ -12,7 +12,7 @@ Schemas are the source of truth. Language bindings (Java, TypeScript, Python) ar
 | `gen/java/` | Generated Maven artifact (do not edit) |
 | `gen/ts/` | Generated npm package (do not edit) |
 | `gen/python/` | Generated pip package (do not edit) |
-| `CHANGELOG.md` | Repo-wide, per-language-binding release history |
+| `CHANGELOG.md` | Repo-wide release history |
 
 ## Consuming this repo
 
@@ -34,7 +34,6 @@ See `DEPLOYMENT.md`.
 
 ## Versioning
 
-Versioned repo-wide, per language binding (semver) — see CHANGELOG.md's header
-for the current reality vs. the original per-contract intent. Additive changes
-(new optional field) are minor bumps; removals, renames, or new required
-fields are major bumps.
+One repo-wide semver per tag, not one per contract. All three binding version
+files move at every tag. Additive changes (new optional field) are minor bumps;
+removals, renames, or new required fields are major bumps.

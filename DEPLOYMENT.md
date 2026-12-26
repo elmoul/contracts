@@ -2,7 +2,7 @@
 
 `contracts` is not a deployed service. It ships as three generated language
 bindings, distributed per **D031**: GitHub-tag pinning, no package registry.
-Each consumer clones/references this repo at a specific tag and installs the
+Each consumer takes this repo at a specific tag and installs the
 binding locally — there is no `npm publish`/`mvn deploy`/`twine upload` step.
 
 ## Outputs
@@ -22,52 +22,44 @@ installed through it):
 
 ### Java — local `mvn install` into `.m2`
 
+Export the tag with `git archive` into a new, empty directory and install from
+there. From the consumer repo, beside `contracts`:
+
 ```bash
-git clone https://github.com/elmoul/contracts.git
-cd contracts
-git checkout v0.7.0
-mvn install -f gen/java/pom.xml
+out=$(mktemp -d)
+git -C ../contracts archive vX.Y.Z | tar -x -C "$out"
+mvn install -f "$out/gen/java/pom.xml"
 ```
 
-This puts `io.platform:contracts:0.7.0` in the local `.m2` cache. The consumer
+This puts `io.platform:contracts:X.Y.Z` in the local `.m2` cache. The consumer
 repo then depends on it as an ordinary Maven dependency:
 
 ```xml
 <dependency>
   <groupId>io.platform</groupId>
   <artifactId>contracts</artifactId>
-  <version>0.7.0</version>
+  <version>X.Y.Z</version>
 </dependency>
 ```
 
 Manual step today — not yet automated in consumer builds.
 
-### TypeScript — `file:` dependency against a pinned checkout
+### TypeScript — `file:` dependency into a per-tag worktree
 
-Stock npm's `github:owner/repo#tag` git-dependency mechanism does not work
-here: it requires `package.json` at the repo root, and this repo correctly
-keeps it at `gen/ts/package.json` (D031 amendment, v0.2.1 review — confirmed by
-an actual `npm install` failure, not assumed). Consumers instead check out the
-tag and depend on it locally:
-
-```bash
-git clone https://github.com/elmoul/contracts.git ../contracts
-cd ../contracts
-git checkout v0.7.0
-```
+Each tag has its own worktree, `../contracts-worktrees/vX.Y.Z` (see Releasing).
+The consumer depends on that worktree's package:
 
 ```json
 {
   "dependencies": {
-    "@platform/contracts": "file:../contracts/gen/ts"
+    "@platform/contracts": "file:../contracts-worktrees/vX.Y.Z/gen/ts"
   }
 }
 ```
 
-`gen/ts/dist/` is committed at release time (not gitignored) specifically so
-this works without the consumer needing to run a build step or rely on npm's
-`prepare` lifecycle hook firing on a `file:` install (it doesn't reliably —
-same D031 amendment).
+`gen/ts/dist/` is committed at release time (not gitignored) so this works
+without the consumer running a build step or relying on npm's `prepare`
+lifecycle hook firing on a `file:` install (it doesn't reliably).
 
 ### Python — pip git URL with `#subdirectory=`
 
@@ -255,12 +247,9 @@ Verify: `pip install ./gen/python` in a scratch venv, then
 
 ## Releasing (tag + version bump)
 
-1. Bump the affected package's version file(s): `gen/java/pom.xml`
-   (`<version>`), `gen/ts/package.json` (`"version"`),
-   `gen/python/pyproject.toml` (`[project] version`). Only bump the version
-   files for languages whose generated output actually changed in this
-   release (see CHANGELOG.md v0.6.1 for an example of a Java-only patch that
-   left TS/Python versions untouched).
+1. Bump all three version files to the tag's version, at every tag:
+   `gen/java/pom.xml` (`<version>`), `gen/ts/package.json` (`"version"`),
+   `gen/python/pyproject.toml` (`[project] version`).
 2. Regenerate + verify all three bindings per the commands above.
 3. Add a CHANGELOG.md entry (see its own header for the format).
 4. Run the real D031 acceptance test for every language whose packaging
@@ -269,7 +258,8 @@ Verify: `pip install ./gen/python` in a scratch venv, then
    venv + git-URL pip install) — not just a local build. Two past releases
    (v0.2.1 npm, v0.6.2 Python) shipped on an untested packaging assumption;
    don't repeat that.
-5. `git tag vX.Y.Z && git push origin main --tags`.
+5. Tag, annotated: `git tag -a vX.Y.Z -m "contracts vX.Y.Z"`. The owner pushes:
+   `git push origin main vX.Y.Z`.
    Then add the pinned worktree sibling repos build against:
    `git worktree add --detach ../contracts-worktrees/vX.Y.Z vX.Y.Z` — every
    tag gets one; a release is not done without it.
@@ -278,7 +268,7 @@ Verify: `pip install ./gen/python` in a scratch venv, then
    ("re-pin and adopt"); on a breaking release, also a demand to every
    consumer of the changed schema(s) ("adopt or explain by when"), enumerated
    via control-plane's `GET /registry` consumer graph (D014). The tag is not
-   done until these are raised and pushed as their own standalone coordination
+   done until these are raised as their own standalone coordination
    commit(s), per `DEMAND_SYSTEM.md` §3.
 
 ## No runtime dependencies

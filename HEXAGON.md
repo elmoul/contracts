@@ -24,17 +24,17 @@ The dependency root of the platform. Defines every cross-hexagon port as a versi
 ## Responsibilities
 
 - Define all cross-hexagon contracts as versioned schemas (OpenAPI 3.1 for sync HTTP; JSON Schema for async events and repo self-description)
-- Version each contract independently (semver) and maintain the changelog
-- Generate and publish language bindings (Maven artifact, npm package, pip package)
+- Version the repo as a whole (one semver per tag, not one per contract) and maintain the changelog
+- Generate language bindings (Maven artifact, npm package, pip package), distributed by Git tag: no package registry, no publish step (D031)
 - Serve as the leaf of the dependency graph — nothing imported here, everything pins this
 
 ## Boundaries — must NOT
 
 - No business logic, no runtime implementation
-- No theme references (D002) — theme-neutral by definition
+- Functional names only (D002)
 - No secrets, config, or environment values
 - No outbound dependencies — contracts depends on nothing
-- Not a deployed service — ships as packages only
+- Not a deployed service — ships as tagged source pinned by Git tag
 
 ## Ports
 
@@ -58,8 +58,8 @@ All cross-hexagon contract schemas (versioned source of truth in `schemas/`).
 - [[D010]] — app risk classes (low-stakes/health-class/kids-class); `class` field on `app.manifest`/`hexagon.descriptor`/`registry.entry`
 - [[D015]] — dependency root; built first, pinned by all
 - [[D022]] — AI gateway contracts (ai.request/response, ai.preflight.*)
-- [[D029]] — state-feed contracts (state.event; the `state.projection.guest` stub was removed in v0.68.0)
+- [[D029]] — state-feed contracts (state.event)
 
 ## Open Questions
 
-See spec-contracts.md §8.
+See spec-contracts.md §9.
