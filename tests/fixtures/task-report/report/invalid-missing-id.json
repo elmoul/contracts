@@ -1,0 +1,14 @@
+{
+  "repo": "meetreze",
+  "task": {
+    "key": "MEET-42",
+    "title": "Edit a booking without losing what was typed"
+  },
+  "at": "2026-12-26T10:15:00Z",
+  "source": "review",
+  "areas": [
+    "frontend/src/app/bookings/"
+  ],
+  "lessons": [],
+  "findings": []
+}

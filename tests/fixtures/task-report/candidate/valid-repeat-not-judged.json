@@ -1,0 +1,19 @@
+{
+  "id": "3f0c1d52-booking-edit-needs-guard",
+  "slug": "booking-edit-needs-guard",
+  "title": "The booking form needs a leave guard",
+  "type": "gotcha",
+  "created": "2026-12-26",
+  "updated": "2026-12-26",
+  "provenance": {
+    "runs": [
+      "3f0c1d52-7a44-4f0e-9d0b-5b8f1f6f2a10"
+    ],
+    "files": [
+      "frontend/src/app/bookings/booking-edit.component.ts"
+    ]
+  },
+  "body": "Ask before a page with typed work is left.",
+  "source": "harvest",
+  "repeat_of": "guard-typed-work"
+}

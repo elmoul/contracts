@@ -1,0 +1,151 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://platform/contracts/agent-runner/brain.task-report",
+  "title": "BrainTaskReport",
+  "description": "What went wrong in one task of an app, or that nothing did: sent by the Factory to `agent-runner`, which keeps it and lets the app's memory learn from it.\n\n**Who reads it.** `agent-runner` receives it and puts it unchanged into a `brain.run-bundle` of kind `task-report`; `brain-toolkit` reads it there, in a `harvest`. The dashboard does not read it. On the day this shape is published nobody sends or reads it yet.\n\n**The same report twice is one report.** The sender makes `id`, and sends the same `id` again when it does not know whether the first sending arrived. The answer is `brain.task-report-result`.\n\n**An empty `findings` is a normal report.** It means 'looked at, nothing found': the task is counted (`brain.stats`) and nothing is learned.\n\n**The report does not say whether the app is a client's.** The runner knows that itself, and the shape is closed, so a sender that tries to say it is refused. What a client's app teaches stays in the memory of that app.\n\nNo secrets: the sender takes tokens, passwords and keys out of the texts before it sends them.",
+  "type": "object",
+  "required": [
+    "id",
+    "repo",
+    "task",
+    "at",
+    "source",
+    "areas",
+    "findings"
+  ],
+  "additionalProperties": false,
+  "properties": {
+    "id": {
+      "type": "string",
+      "pattern": "^[A-Za-z0-9][A-Za-z0-9._-]*$",
+      "maxLength": 48,
+      "description": "Made by the sender, one per report, for example a UUID; kept the same when the report is sent again. It is used as a file name and as the `runId` of the bundle. At most 48 characters, because the toolkit names a candidate's file after the first 48 characters of that id: two longer ids that begin alike would write over each other."
+    },
+    "repo": {
+      "type": "string",
+      "pattern": "^[a-z][a-z0-9-]+$",
+      "description": "The app's hexagon repository, which holds the app's memory. Never the product repository."
+    },
+    "task": {
+      "title": "BrainTaskReportTask",
+      "type": "object",
+      "required": [
+        "key",
+        "title"
+      ],
+      "additionalProperties": false,
+      "description": "The task the report is about.",
+      "properties": {
+        "key": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 64,
+          "description": "The task's key, for example `MEET-42`. Several reports about one task carry the same key: that is how tasks are counted."
+        },
+        "title": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 300,
+          "description": "The task's title. A longer one is cut by the sender."
+        }
+      }
+    },
+    "at": {
+      "type": "string",
+      "format": "date-time",
+      "description": "When it happened: the review ended, the check failed, the work was sent back. Not when the report was sent."
+    },
+    "source": {
+      "enum": [
+        "review",
+        "screen-review",
+        "failed-check",
+        "sent-back",
+        "failed-landing",
+        "failed-release",
+        "rollback",
+        "incident",
+        "client-feedback"
+      ],
+      "description": "Where it was seen. `review`: the code review. `screen-review`: the review of the screens. `failed-check`: a required check that failed. `sent-back`: the owner sent the work back. `failed-landing`: the merge did not go through. `failed-release`: a release that failed. `rollback`: a release that was taken back. `incident`: something broke in the running app. `client-feedback`: what a client said about the app.\n\n`incident` and `client-feedback` have no sender yet. They are the door for what running an app teaches."
+    },
+    "revision": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{40}$",
+      "description": "The commit of the product repository it is about. Absent when not known."
+    },
+    "runId": {
+      "type": "string",
+      "minLength": 1,
+      "description": "The `agent-runner` run whose work it is about: the coding run, not the run of the reviewer. Absent when not known."
+    },
+    "areas": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1
+      },
+      "description": "The areas of the task: files or directories, relative to the root of the product repository, with forward slashes, as in `brain.task-lessons-request`. Empty when there are none."
+    },
+    "lessons": {
+      "type": "array",
+      "maxItems": 32,
+      "uniqueItems": true,
+      "items": {
+        "type": "string",
+        "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$"
+      },
+      "description": "The names of the lessons the task had been given (`name` in `brain.task-lessons`), each once, so that a mistake made in spite of its lesson can be told apart. Empty: the task was given none. Absent: not known. At most 32: 8 lessons for each of the 4 roles."
+    },
+    "findings": {
+      "type": "array",
+      "maxItems": 100,
+      "description": "What was found, the most important first. Empty: looked at, nothing found. At most 100, and the lengths of `text` and `detail` below, are the limits of the screen review's own findings (`verification.result`), so that such a review fits without being cut. Of anything longer the sender keeps the most important part. They also keep the report small enough to be read in one step; the toolkit may still shorten a very long one for its prompt.",
+      "items": {
+        "title": "BrainTaskReportFinding",
+        "type": "object",
+        "required": [
+          "text"
+        ],
+        "additionalProperties": false,
+        "properties": {
+          "text": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 1000,
+            "description": "What is wrong, in one or a few sentences. For work sent back, the words it was sent back with."
+          },
+          "detail": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 4000,
+            "description": "What shows it: the evidence of the reviewer, the lines of the failed check."
+          },
+          "file": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 500,
+            "description": "The file, relative to the root of the product repository, with forward slashes."
+          },
+          "line": {
+            "type": "integer",
+            "minimum": 1,
+            "description": "The line in `file`."
+          },
+          "rule": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 200,
+            "description": "The rule that was broken, as the source names it: a reviewer's rule, the key of a check's rule."
+          },
+          "severity": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 40,
+            "description": "How bad it is, in the source's own word (`blocking`, `advisory`, `CRITICAL`). A free word, because each source has its own scale."
+          }
+        }
+      }
+    }
+  }
+}

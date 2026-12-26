@@ -2,24 +2,20 @@
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "$id": "https://platform/contracts/agent-runner/brain.run-bundle",
   "title": "BrainRunBundle",
-  "description": "The triage input bundle (spec-agent-memory-system.md v1.0 section 4.1): written by `agent-runner` at run exit (or by an interactive close) and handed to `brain triage|harvest <bundle.json>` by path. The toolkit builds its ~3k-token triage prompt from `finalAnswer`, `errorLines` and `diffStat`, and condenses the transcript at `transcriptPath` for harvest.\n\n`transcriptPath` is `null` when no transcript exists (an interactive close); `model`, `effort` and `runtime` are ABSENT when the run did not report them, never guessed.",
+  "description": "The triage input bundle (spec-agent-memory-system.md v1.0 section 4.1): written by `agent-runner` at run exit (or by an interactive close) and handed to `brain triage|harvest <bundle.json>` by path. The toolkit builds its ~3k-token triage prompt from `finalAnswer`, `errorLines` and `diffStat`, and condenses the transcript at `transcriptPath` for harvest.\n\n`transcriptPath` is `null` when no transcript exists (an interactive close); `model`, `effort` and `runtime` are ABSENT when the run did not report them, never guessed.\n\n**A task report.** With kind `task-report` the bundle holds a `brain.task-report` in `report` instead of a run, and is handed to `brain harvest` only. Then `runId` is the report's `id`, `repo` is the report's `repo`, and `task` is the task's key and title, cut to 200 characters. What a run has and a report has not (`outcome`, `finalAnswer`, `errorLines`, `diffStat`, `transcriptPath`) is not asked for. For the two other kinds these stay required and `report` is refused. These are conditional rules, which the generated types do not enforce.\n\n**Who reads it.** Written by `agent-runner`, read by `brain-toolkit`, which keeps its own copy of this shape and refuses a kind it does not know. So the toolkit learns `task-report` first, and the runner writes it only for a repository whose toolkit knows it. The dashboard does not read it.",
   "type": "object",
   "required": [
     "runId",
     "repo",
     "kind",
-    "task",
-    "outcome",
-    "finalAnswer",
-    "errorLines",
-    "diffStat",
-    "transcriptPath"
+    "task"
   ],
   "additionalProperties": false,
   "properties": {
     "runId": {
       "type": "string",
-      "minLength": 1
+      "minLength": 1,
+      "description": "The run's id; for kind `task-report` the report's `id`."
     },
     "repo": {
       "type": "string",
@@ -29,8 +25,10 @@
     "kind": {
       "enum": [
         "dispatched",
-        "interactive"
-      ]
+        "interactive",
+        "task-report"
+      ],
+      "description": "`dispatched` and `interactive`: a run. `task-report`: no run, but what went wrong in a task."
     },
     "task": {
       "type": "string",
@@ -54,22 +52,23 @@
         "partial",
         "failed",
         "stopped"
-      ]
+      ],
+      "description": "How the run ended. Required for a run."
     },
     "finalAnswer": {
       "type": "string",
-      "description": "The run's final answer (may be empty)."
+      "description": "The run's final answer (may be empty). Required for a run."
     },
     "errorLines": {
       "type": "array",
       "items": {
         "type": "string"
       },
-      "description": "Error lines from the run (may be empty)."
+      "description": "Error lines from the run (may be empty). Required for a run."
     },
     "diffStat": {
       "type": "string",
-      "description": "`git diff --stat` of what the run changed (empty string when nothing)."
+      "description": "`git diff --stat` of what the run changed (empty string when nothing). Required for a run."
     },
     "transcriptPath": {
       "type": [
@@ -77,7 +76,39 @@
         "null"
       ],
       "minLength": 1,
-      "description": "Path of the run transcript, or null when there is none."
+      "description": "Path of the run transcript, or null when there is none. Required for a run."
+    },
+    "report": {
+      "$ref": "brain.task-report.json"
+    }
+  },
+  "if": {
+    "required": [
+      "kind"
+    ],
+    "properties": {
+      "kind": {
+        "const": "task-report"
+      }
+    }
+  },
+  "then": {
+    "required": [
+      "report"
+    ]
+  },
+  "else": {
+    "required": [
+      "outcome",
+      "finalAnswer",
+      "errorLines",
+      "diffStat",
+      "transcriptPath"
+    ],
+    "not": {
+      "required": [
+        "report"
+      ]
     }
   }
 }

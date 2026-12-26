@@ -1,0 +1,59 @@
+{
+  "generatedAt": "2026-12-26T12:00:00Z",
+  "windowDays": 7,
+  "totals": {
+    "repos": 1,
+    "migrated": 1,
+    "notes": 0,
+    "pinned": 0,
+    "inbox": 0,
+    "runsTriaged": 0,
+    "lessonsFound": 0,
+    "repeatIncidents": 0,
+    "curations": 0,
+    "briefsOverBudget": 0,
+    "briefsStale": 0
+  },
+  "jobs": {
+    "byState": {
+      "queued": 0,
+      "running": 0,
+      "done": 0,
+      "deferred": 0,
+      "failed": 0
+    }
+  },
+  "tokens": {
+    "ceiling": null,
+    "days": []
+  },
+  "repos": [
+    {
+      "repo": "meetreze",
+      "migrated": true,
+      "notes": 0,
+      "pinned": 0,
+      "inbox": 0,
+      "runsTriaged": 0,
+      "lessonsFound": 0,
+      "repeatIncidents": 0,
+      "curations": 0,
+      "briefTokens": 2100,
+      "briefUpdatedAt": "2026-12-26T08:00:00Z",
+      "briefOverBudget": false,
+      "briefStale": false,
+      "deferredJobs": 0,
+      "failedJobs": 0,
+      "weeks": [
+        {
+          "weekStart": "2026-12-14",
+          "lessons": 1,
+          "mistakesAgain": 0,
+          "factsAgain": 0,
+          "tasksReported": 0,
+          "repeatedFindingsPer10Tasks": 0
+        }
+      ]
+    }
+  ]
+}

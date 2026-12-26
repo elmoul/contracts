@@ -9,6 +9,10 @@
  * Fleet-wide state of the brains (D143 addendum 2026-10-27; spec-agent-memory-system.md sections 9, 11 and A.1). Served at `GET /brain/stats`.
  *
  * `totals` sums the per-repo `repos` rows (every repo carrying `.brain/`). Counts of runs triaged, lessons found, repeat incidents (harvest candidates with `repeat_of` set) and curations cover the last `windowDays` days ending at `generatedAt`. `briefsOverBudget` is the number of briefs above the ~3,000-token budget and `briefsStale` the number past the freshness line; the producer applies the thresholds and flags each repo row. `jobs.byState` counts the queue by `brain.job` state, so the deferred and failed counts are `byState.deferred` and `byState.failed`. `tokens` is the `brain.usage` shape: tokens per day against the ceiling. An unmigrated repo's row has `briefTokens` and `briefUpdatedAt` `null`, zero counts and both brief flags `false`.
+ *
+ * `repeatIncidents` keeps its meaning: every candidate with `repeat_of` set, whatever its `repeat_kind`. The optional `weeks` of a repo row tells mistakes from facts.
+ *
+ * **Who reads it.** `agent-runner` writes it, the dashboard shows it. `weeks` is optional: today's dashboard does not check the answer against this shape and passes over it, so it keeps working. A reader that checks against an older copy of this closed shape refuses an answer with `weeks`.
  */
 export interface BrainStats {
   generatedAt: string;
@@ -79,4 +83,34 @@ export interface BrainStatsRepo {
   curations: number;
   deferredJobs: number;
   failedJobs: number;
+  /**
+   * What this repository learned week by week, the oldest first, each week once. Absent when the runner does not count it. The weeks do not follow `windowDays`.
+   */
+  weeks?: BrainStatsWeek[];
+}
+export interface BrainStatsWeek {
+  /**
+   * The Monday the week starts on (YYYY-MM-DD, UTC).
+   */
+  weekStart: string;
+  /**
+   * Lessons found in the week: every candidate written, repeats included. Not the same as `lessonsFound`, which counts runs.
+   */
+  lessons: number;
+  /**
+   * Of these, those with `repeat_kind` `mistake-again`, from runs and from task reports.
+   */
+  mistakesAgain: number;
+  /**
+   * Of these, those with `repeat_kind` `fact-again`.
+   */
+  factsAgain: number;
+  /**
+   * Tasks with at least one `brain.task-report` in the week, also one without findings. A task with several reports counts once.
+   */
+  tasksReported: number;
+  /**
+   * The main number: the `mistake-again` lessons of the week that came from a task report, for every 10 tasks of `tasksReported`. Lessons from runs are not in it, so it can be lower than `mistakesAgain` suggests. Null exactly when `tasksReported` is 0: no task was looked at, which is not the same as no mistake.
+   */
+  repeatedFindingsPer10Tasks: number | null;
 }

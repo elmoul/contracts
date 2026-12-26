@@ -1,0 +1,36 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://platform/contracts/agent-runner/brain.task-report-result",
+  "title": "BrainTaskReportResult",
+  "description": "`agent-runner`'s answer to a `brain.task-report`: whether the report is new, and the job it started. Read by the Factory. On the day this shape is published nobody sends or reads it yet.\n\nThere is no job command of its own for a report: the job is a `harvest` whose `brain.run-bundle` has kind `task-report`, and the job's `runId` is the report's `id`.",
+  "type": "object",
+  "required": [
+    "id",
+    "known",
+    "job"
+  ],
+  "additionalProperties": false,
+  "properties": {
+    "id": {
+      "type": "string",
+      "pattern": "^[A-Za-z0-9][A-Za-z0-9._-]*$",
+      "maxLength": 48,
+      "description": "The `id` of the report, as sent."
+    },
+    "known": {
+      "type": "boolean",
+      "description": "False: the report is new and was kept. True: a report with this `id` was here already; nothing is counted twice. Both are a success for the sender."
+    },
+    "job": {
+      "oneOf": [
+        {
+          "$ref": "brain.job.json"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "description": "The brain job this sending started, or null when it started none: the report has no findings, or it was known already and its job was started before."
+    }
+  }
+}

@@ -1,0 +1,16 @@
+{
+  "id": "sent-back-0001",
+  "repo": "meetreze",
+  "task": {
+    "key": "MEET-42",
+    "title": "Edit a booking without losing what was typed"
+  },
+  "at": "2026-12-26T14:00:00+01:00",
+  "source": "sent-back",
+  "areas": [],
+  "findings": [
+    {
+      "severity": "blocking"
+    }
+  ]
+}

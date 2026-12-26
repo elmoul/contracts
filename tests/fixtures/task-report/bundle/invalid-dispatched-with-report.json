@@ -1,0 +1,43 @@
+{
+  "runId": "run-1",
+  "repo": "meetreze",
+  "kind": "dispatched",
+  "task": "t",
+  "outcome": "done",
+  "finalAnswer": "",
+  "errorLines": [],
+  "diffStat": "",
+  "transcriptPath": null,
+  "report": {
+    "id": "3f0c1d52-7a44-4f0e-9d0b-5b8f1f6f2a10",
+    "repo": "meetreze",
+    "task": {
+      "key": "MEET-42",
+      "title": "Edit a booking without losing what was typed"
+    },
+    "at": "2026-12-26T10:15:00Z",
+    "source": "review",
+    "revision": "0123456789abcdef0123456789abcdef01234567",
+    "runId": "9f0e2b1a-1111-4222-8333-444455556666",
+    "areas": [
+      "frontend/src/app/bookings/"
+    ],
+    "lessons": [
+      "guard-typed-work",
+      "test-each-criterion"
+    ],
+    "findings": [
+      {
+        "text": "Leaving the page with unsaved changes loses the typed text without a question.",
+        "detail": "The route has no guard, and the dialog closes on a click outside it.",
+        "file": "frontend/src/app/bookings/booking-edit.component.ts",
+        "line": 88,
+        "rule": "typed-work-guard",
+        "severity": "blocking"
+      },
+      {
+        "text": "The third criterion has no test."
+      }
+    ]
+  }
+}

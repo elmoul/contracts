@@ -1,0 +1,11 @@
+{
+  "runId": "run-1",
+  "repo": "meetreze",
+  "kind": "dispatched",
+  "task": "t",
+  "outcome": "done",
+  "finalAnswer": "",
+  "errorLines": [],
+  "diffStat": "",
+  "transcriptPath": null
+}

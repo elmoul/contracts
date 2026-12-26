@@ -9,6 +9,8 @@
  * A candidate note waiting for curation (spec-agent-memory-system.md v1.0 section 2.3): `.brain/inbox/<id>.md`, the same front matter as a note plus `source` and `repeat_of`. Served at `GET /brain/{repo}/inbox`. Deleted by curate once handled.
  *
  * `id` is the file stem of `inbox/<id>.md` (the spec names the file, not a field). `repeat_of` keeps the spec's snake_case spelling: it is the harvester's judgment that this lesson matches an existing note, the primary evaluation signal. `status` is optional (a candidate is not yet a note).
+ *
+ * **Who reads it.** `brain-toolkit` writes and curates the files, `agent-runner` reads them and serves them, the dashboard shows them. `report_source`, `repeat_kind` and `contradicts` are optional: today's toolkit and runner read the fields they know and pass over these, so they keep working. The value `task-report` of `source` is different: a toolkit or a runner that does not know it passes over the whole candidate, so both must know it before one is written. A reader that checks files against an older copy of this closed shape refuses the new fields as well.
  */
 export interface BrainCandidate {
   /**
@@ -51,9 +53,33 @@ export interface BrainCandidate {
    * The note text: one self-contained fact, gotcha or procedure.
    */
   body: string;
-  source: "harvest" | "session-close" | "seed";
   /**
-   * Slug of the existing note this lesson repeats, or null.
+   * What the lesson comes from. `harvest`: a run. `session-close`: a lesson given at the end of an interactive session or by `note add`. `seed`: the first notes of a repository. `task-report`: a `brain.task-report`; then `provenance.runs` holds the report's `id`.
+   */
+  source: "harvest" | "session-close" | "seed" | "task-report";
+  /**
+   * Slug of what this lesson repeats, or null: an existing note, or a lesson that still waits in the inbox (a candidate's `slug`).
    */
   repeat_of: string | null;
+  /**
+   * The `source` of the `brain.task-report` the lesson came from. Only for a candidate whose `source` is `task-report`.
+   */
+  report_source?:
+    | "review"
+    | "screen-review"
+    | "failed-check"
+    | "sent-back"
+    | "failed-landing"
+    | "failed-release"
+    | "rollback"
+    | "incident"
+    | "client-feedback";
+  /**
+   * What kind of repeat it is; only beside a `repeat_of` that is not null. `mistake-again`: the same fault was made again. `fact-again`: the same fact was met again, and nobody did anything wrong. Absent: not judged, as for every candidate written before this field.
+   */
+  repeat_kind?: "mistake-again" | "fact-again";
+  /**
+   * Slug of a note that this lesson shows to be false. Absent when there is none. It is a hint for the curator, who decides; it changes nothing by itself.
+   */
+  contradicts?: string;
 }

@@ -98,7 +98,7 @@ export type { BrainUsage, BrainUsageDay } from "./brain-usage";
 export type { BrainSettings, BrainSettingsFunction, BrainShippedDefault } from "./brain-settings";
 export type { BrainSettingsUpdate, BrainSettingsFunctionUpdate } from "./brain-settings-update";
 export type { BrainSettingsAuditEntry } from "./brain-settings-audit-entry";
-export type { BrainStats, BrainStatsTotals, BrainStatsJobs, BrainStatsRepo } from "./brain-stats";
+export type { BrainStats, BrainStatsTotals, BrainStatsJobs, BrainStatsRepo, BrainStatsWeek } from "./brain-stats";
 // Owner-questions inbox (demand agent-runner-20261029-contracts-owner-questions-schema).
 export type { OwnerQuestion } from "./questions-question";
 export type { OwnerQuestionDraft } from "./questions-draft";
@@ -113,6 +113,10 @@ export type {
   BrainTaskLessonAcceptance,
   BrainTaskBrief,
 } from "./brain-task-lessons";
+// What went wrong in a task (demand conventions-20261226-contracts-what-went-wrong-in-a-task). brain-run-bundle.ts inlines a
+// copy of BrainTaskReport, and brain-task-report-result.ts one of BrainJob; the canonical copies are these and brain-job.ts.
+export type { BrainTaskReport, BrainTaskReportTask, BrainTaskReportFinding } from "./brain-task-report";
+export type { BrainTaskReportResult } from "./brain-task-report-result";
 
 // D115 parked work. parked-run-result.ts and parked-resume-request.ts each INLINE a copy of the
 // types they $ref (json-schema-to-typescript), so only each schema's own top-level type is

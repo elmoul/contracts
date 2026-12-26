@@ -1,0 +1,18 @@
+{
+  "id": "3f0c1d52-7a44-4f0e-9d0b-5b8f1f6f2a10",
+  "known": false,
+  "job": {
+    "id": "job-7",
+    "repo": "meetreze",
+    "command": "harvest",
+    "runId": "3f0c1d52-7a44-4f0e-9d0b-5b8f1f6f2a10",
+    "state": "queued",
+    "attempts": 0,
+    "nextAttemptAt": null,
+    "model": null,
+    "effort": null,
+    "result": null,
+    "createdAt": "2026-12-26T10:15:02Z",
+    "updatedAt": "2026-12-26T10:15:02Z"
+  }
+}

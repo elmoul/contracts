@@ -18,6 +18,7 @@ NAMES = [
     "run-record", "run-bundle", "change", "note", "candidate", "functions",
     "cli-result", "repo-summary", "usage", "job", "job-request",
     "settings", "settings-update", "settings-audit-entry", "stats", "job-page",
+    "task-report", "task-report-result",
 ]
 
 
@@ -163,7 +164,7 @@ def main() -> int:
         for b in branches:
             if b.get("additionalProperties") is not False:
                 raise AssertionError(f"brain.{n}: top-level object is not closed")
-    print("PASS  all 16 brain.* schemas are valid and closed")
+    print("PASS  all 18 brain.* schemas are valid and closed")
 
     # brain.cli-result
     ok("cli-result", CLI_OK, "ok result (known-good)")

@@ -7,33 +7,144 @@
  * The triage input bundle (spec-agent-memory-system.md v1.0 section 4.1): written by `agent-runner` at run exit (or by an interactive close) and handed to `brain triage|harvest <bundle.json>` by path. The toolkit builds its ~3k-token triage prompt from `finalAnswer`, `errorLines` and `diffStat`, and condenses the transcript at `transcriptPath` for harvest.
  *
  * `transcriptPath` is `null` when no transcript exists (an interactive close); `model`, `effort` and `runtime` are ABSENT when the run did not report them, never guessed.
+ *
+ * **A task report.** With kind `task-report` the bundle holds a `brain.task-report` in `report` instead of a run, and is handed to `brain harvest` only. Then `runId` is the report's `id`, `repo` is the report's `repo`, and `task` is the task's key and title, cut to 200 characters. What a run has and a report has not (`outcome`, `finalAnswer`, `errorLines`, `diffStat`, `transcriptPath`) is not asked for. For the two other kinds these stay required and `report` is refused. These are conditional rules, which the generated types do not enforce.
+ *
+ * **Who reads it.** Written by `agent-runner`, read by `brain-toolkit`, which keeps its own copy of this shape and refuses a kind it does not know. So the toolkit learns `task-report` first, and the runner writes it only for a repository whose toolkit knows it. The dashboard does not read it.
  */
 export interface BrainRunBundle {
+    /**
+     * The run's id; for kind `task-report` the report's `id`.
+     */
     runId: string;
     /**
      * Functional repo name.
      */
     repo: string;
-    kind: "dispatched" | "interactive";
+    /**
+     * `dispatched` and `interactive`: a run. `task-report`: no run, but what went wrong in a task.
+     */
+    kind: "dispatched" | "interactive" | "task-report";
     task: string;
     model?: string;
     effort?: string;
     runtime?: string;
-    outcome: "done" | "partial" | "failed" | "stopped";
     /**
-     * The run's final answer (may be empty).
+     * How the run ended. Required for a run.
      */
-    finalAnswer: string;
+    outcome?: "done" | "partial" | "failed" | "stopped";
     /**
-     * Error lines from the run (may be empty).
+     * The run's final answer (may be empty). Required for a run.
      */
-    errorLines: string[];
+    finalAnswer?: string;
     /**
-     * `git diff --stat` of what the run changed (empty string when nothing).
+     * Error lines from the run (may be empty). Required for a run.
      */
-    diffStat: string;
+    errorLines?: string[];
     /**
-     * Path of the run transcript, or null when there is none.
+     * `git diff --stat` of what the run changed (empty string when nothing). Required for a run.
      */
-    transcriptPath: string | null;
+    diffStat?: string;
+    /**
+     * Path of the run transcript, or null when there is none. Required for a run.
+     */
+    transcriptPath?: string | null;
+    report?: BrainTaskReport;
+}
+/**
+ * What went wrong in one task of an app, or that nothing did: sent by the Factory to `agent-runner`, which keeps it and lets the app's memory learn from it.
+ *
+ * **Who reads it.** `agent-runner` receives it and puts it unchanged into a `brain.run-bundle` of kind `task-report`; `brain-toolkit` reads it there, in a `harvest`. The dashboard does not read it. On the day this shape is published nobody sends or reads it yet.
+ *
+ * **The same report twice is one report.** The sender makes `id`, and sends the same `id` again when it does not know whether the first sending arrived. The answer is `brain.task-report-result`.
+ *
+ * **An empty `findings` is a normal report.** It means 'looked at, nothing found': the task is counted (`brain.stats`) and nothing is learned.
+ *
+ * **The report does not say whether the app is a client's.** The runner knows that itself, and the shape is closed, so a sender that tries to say it is refused. What a client's app teaches stays in the memory of that app.
+ *
+ * No secrets: the sender takes tokens, passwords and keys out of the texts before it sends them.
+ */
+export interface BrainTaskReport {
+    /**
+     * Made by the sender, one per report, for example a UUID; kept the same when the report is sent again. It is used as a file name and as the `runId` of the bundle. At most 48 characters, because the toolkit names a candidate's file after the first 48 characters of that id: two longer ids that begin alike would write over each other.
+     */
+    id: string;
+    /**
+     * The app's hexagon repository, which holds the app's memory. Never the product repository.
+     */
+    repo: string;
+    task: BrainTaskReportTask;
+    /**
+     * When it happened: the review ended, the check failed, the work was sent back. Not when the report was sent.
+     */
+    at: string;
+    /**
+     * Where it was seen. `review`: the code review. `screen-review`: the review of the screens. `failed-check`: a required check that failed. `sent-back`: the owner sent the work back. `failed-landing`: the merge did not go through. `failed-release`: a release that failed. `rollback`: a release that was taken back. `incident`: something broke in the running app. `client-feedback`: what a client said about the app.
+     *
+     * `incident` and `client-feedback` have no sender yet. They are the door for what running an app teaches.
+     */
+    source: "review" | "screen-review" | "failed-check" | "sent-back" | "failed-landing" | "failed-release" | "rollback" | "incident" | "client-feedback";
+    /**
+     * The commit of the product repository it is about. Absent when not known.
+     */
+    revision?: string;
+    /**
+     * The `agent-runner` run whose work it is about: the coding run, not the run of the reviewer. Absent when not known.
+     */
+    runId?: string;
+    /**
+     * The areas of the task: files or directories, relative to the root of the product repository, with forward slashes, as in `brain.task-lessons-request`. Empty when there are none.
+     */
+    areas: string[];
+    /**
+     * The names of the lessons the task had been given (`name` in `brain.task-lessons`), each once, so that a mistake made in spite of its lesson can be told apart. Empty: the task was given none. Absent: not known. At most 32: 8 lessons for each of the 4 roles.
+     *
+     * @maxItems 32
+     */
+    lessons?: string[];
+    /**
+     * What was found, the most important first. Empty: looked at, nothing found. At most 100, and the lengths of `text` and `detail` below, are the limits of the screen review's own findings (`verification.result`), so that such a review fits without being cut. Of anything longer the sender keeps the most important part. They also keep the report small enough to be read in one step; the toolkit may still shorten a very long one for its prompt.
+     *
+     * @maxItems 100
+     */
+    findings: BrainTaskReportFinding[];
+}
+/**
+ * The task the report is about.
+ */
+export interface BrainTaskReportTask {
+    /**
+     * The task's key, for example `MEET-42`. Several reports about one task carry the same key: that is how tasks are counted.
+     */
+    key: string;
+    /**
+     * The task's title. A longer one is cut by the sender.
+     */
+    title: string;
+}
+export interface BrainTaskReportFinding {
+    /**
+     * What is wrong, in one or a few sentences. For work sent back, the words it was sent back with.
+     */
+    text: string;
+    /**
+     * What shows it: the evidence of the reviewer, the lines of the failed check.
+     */
+    detail?: string;
+    /**
+     * The file, relative to the root of the product repository, with forward slashes.
+     */
+    file?: string;
+    /**
+     * The line in `file`.
+     */
+    line?: number;
+    /**
+     * The rule that was broken, as the source names it: a reviewer's rule, the key of a check's rule.
+     */
+    rule?: string;
+    /**
+     * How bad it is, in the source's own word (`blocking`, `advisory`, `CRITICAL`). A free word, because each source has its own scale.
+     */
+    severity?: string;
 }

@@ -16,6 +16,20 @@ Fixes/clarifications bump patch.
 
 ---
 
+## v0.99.0 - 2026-12-26
+
+**What went wrong in a task** (version 0.99.0; not tagged, not pushed: the architect checks it and cuts the tag). Fulfils demand `conventions-20261226-contracts-what-went-wrong-in-a-task`: a finding, a failed check or work sent back can become a lesson. Java, TypeScript and Python versions at 0.99.0. Additive (minor): two new schemas, and new optional members and values in three.
+
+- **Added** `agent-runner/brain.task-report`, what the Factory sends about one task of an app: `id` (made by the sender; the same id twice is one report), `repo`, `task`, `at`, `source`, optional `revision`, `runId` and `lessons` (the names the task had been given), `areas` and `findings`. No findings means 'looked at, nothing found'. At most 100 findings, 1000 characters of `text` and 4000 of `detail`, as the screen review's own. A sender can not say whether the app is a client's. `incident` and `client-feedback` have no sender yet.
+- **Added** `agent-runner/brain.task-report-result`, the answer: `id`, `known`, and the `job` it started (a `harvest`) or null. No new job command.
+- **Changed** `agent-runner/brain.run-bundle`: `kind` gains `task-report`, with the report in `report`. It is required for that kind and refused for the two others. `outcome`, `finalAnswer`, `errorLines`, `diffStat` and `transcriptPath` are still required for a run, and not for a report.
+- **Changed** `agent-runner/brain.candidate`: `source` gains `task-report`; optional `report_source`, `repeat_kind` (`mistake-again` or `fact-again`, only beside a `repeat_of`) and `contradicts`. `repeat_of` may also name a lesson that waits in the inbox.
+- **Changed** `agent-runner/brain.stats`: a repo row gains the optional `weeks`: `lessons`, `mistakesAgain`, `factsAgain`, `tasksReported` and `repeatedFindingsPer10Tasks` (null when no task was reported). `repeatIncidents` keeps its name and its meaning.
+- A toolkit or runner built before this version does not know the bundle kind (the toolkit refuses it) nor the candidate source (both pass over the candidate): both must know them before a report is sent. The other new members are passed over by today's readers.
+- The rules by `kind`, on `repeat_kind` and on the null are conditional rules: the generated TypeScript and Python types do not enforce them. In those types the five members of a run in `brain.run-bundle` are now optional.
+- Bindings: TypeScript `BrainTaskReport`, `BrainTaskReportTask`, `BrainTaskReportFinding`, `BrainTaskReportResult`, `BrainStatsWeek`; Python `platform_contracts.agent_runner.brain_task_report` and `brain_task_report_result`. No Java binding, as for the other brain schemas.
+- Examples: `tests/fixtures/task-report/`. Tests: `tests/validate_task_report.py`, wired into `tests/run_all.py`.
+
 ## v0.98.0 - 2026-12-26
 
 **What a task should know** (version 0.98.0; not tagged, not pushed: the architect checks it and cuts the tag). Fulfils demands `conventions-20261226-contracts-what-a-task-should-know` and `conventions-20261226-contracts-a-lesson-for-a-kind-of-app`: one shape for the lessons a task gets, for planning, coding and both reviews. Java, TypeScript and Python versions at 0.98.0. Additive (minor): two new schemas, no existing one changed.
