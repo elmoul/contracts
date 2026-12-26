@@ -18,14 +18,15 @@ Fixes/clarifications bump patch.
 
 ## v0.98.0 - 2026-12-26
 
-**What a task should know** (version 0.98.0; not tagged, not pushed: the architect checks it and cuts the tag). Fulfils demand `conventions-20261226-contracts-what-a-task-should-know`: one shape for the lessons a task gets, for planning, coding and both reviews. Java, TypeScript and Python versions at 0.98.0. Additive (minor): two new schemas, no existing one changed.
+**What a task should know** (version 0.98.0; not tagged, not pushed: the architect checks it and cuts the tag). Fulfils demands `conventions-20261226-contracts-what-a-task-should-know` and `conventions-20261226-contracts-a-lesson-for-a-kind-of-app`: one shape for the lessons a task gets, for planning, coding and both reviews. Java, TypeScript and Python versions at 0.98.0. Additive (minor): two new schemas, no existing one changed.
 
 - **Added** `agent-runner/brain.task-lessons-request`, the question: `repo` (the app's hexagon repository), `role` (`plan`, `code`, `review`, `screens`), `areas` (may be empty), `words` (the task's title and description) and optional smaller `limits`. The defaults, 8 lessons and 6000 characters, are also the maximum. A caller can not say whether the app is a client's.
 - **Added** `agent-runner/brain.task-lessons`, the answer: `clientApp`, `brief` (or null), `lessons` (best match first), `matched`, `leftOut`, the `limits` used, the ready `text` and its `mark` (the first 12 hex characters of its SHA-256).
 - Every lesson says where it comes from: `origin` is `app`, `shelf-own` or `shelf-client`. A shelf lesson carries `accepted` (`on`, `by`); the app's own lesson may not. There is no field for the app a shelf lesson was learned in, on purpose.
+- A lesson's `why` says `area`, `word` or `app-kind`. `app-kind` is for a shelf lesson given to every task of a kind of app (for example 'stay inside the approved plan'), with the kind as the shelf writes it in `value`; an app's own lesson with it is refused. A lesson that matched an area or a word names those too, and lessons matched by area or word come before lessons given by kind alone (the order is not checked by the schema).
 - Nothing matched is a normal answer: an empty list, and a `text` of one sentence that says so. `text` is never empty.
 - `text` holds the lessons only, not the brief, since some runs already load the brief.
-- The rule on `accepted` is a conditional rule: the generated TypeScript and Python types do not enforce it.
+- The rules on `accepted` and on `app-kind` are conditional rules: the generated TypeScript and Python types do not enforce them.
 - Bindings: TypeScript `BrainTaskLessonsRequest`, `BrainTaskLessons` and its parts; Python `platform_contracts.agent_runner.brain_task_lessons_request` and `brain_task_lessons`. No Java binding, as for the other brain schemas.
 - Examples: `tests/fixtures/task-lessons/`. Tests: `tests/validate_task_lessons.py`, wired into `tests/run_all.py`.
 

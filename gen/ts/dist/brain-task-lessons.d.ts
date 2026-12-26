@@ -26,7 +26,7 @@ export interface BrainTaskLessons {
      */
     brief: BrainTaskBrief | null;
     /**
-     * The lessons given, best match first. Empty when nothing matched.
+     * The lessons given, best match first: lessons matched by area or word come before lessons given by kind alone. Empty when nothing matched.
      *
      * @maxItems 8
      */
@@ -72,7 +72,7 @@ export interface BrainTaskBrief {
     writtenAt: string | null;
 }
 /**
- * One lesson. `accepted` is required for a shelf lesson and refused for the app's own; this is a conditional rule, which the generated types do not enforce.
+ * One lesson. `accepted` is required for a shelf lesson and refused for the app's own, and `app-kind` in `why` is for shelf lessons only; these are conditional rules, which the generated types do not enforce.
  */
 export interface BrainTaskLesson {
     /**
@@ -93,7 +93,7 @@ export interface BrainTaskLesson {
      */
     updated: string;
     /**
-     * Why the lesson was chosen: every area and word of the question that matched it. At least one.
+     * Why the lesson was chosen: every area and word of the question that matched it, and `app-kind` when it is a shelf lesson given to every task of the app's kind. At least one. A lesson that matched an area or a word names those too, beside `app-kind`.
      *
      * @minItems 1
      */
@@ -107,9 +107,12 @@ export interface BrainTaskLesson {
     accepted?: BrainTaskLessonAcceptance;
 }
 export interface BrainTaskLessonMatch {
-    by: "area" | "word";
     /**
-     * The area as the question gave it, or the word that matched.
+     * `area` or `word`: something in the question matched the lesson. `app-kind`: a shelf lesson that is given to every task of a kind of app (for example 'stay inside the approved plan'), whether or not an area or a word matched. It is for shelf lessons only, never for the app's own.
+     */
+    by: "area" | "word" | "app-kind";
+    /**
+     * The area as the question gave it, the word that matched, or for `app-kind` the kind as the shelf writes it.
      */
     value: string;
 }

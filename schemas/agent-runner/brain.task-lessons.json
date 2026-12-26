@@ -61,7 +61,7 @@
     "lessons": {
       "type": "array",
       "maxItems": 8,
-      "description": "The lessons given, best match first. Empty when nothing matched.",
+      "description": "The lessons given, best match first: lessons matched by area or word come before lessons given by kind alone. Empty when nothing matched.",
       "items": {
         "title": "BrainTaskLesson",
         "type": "object",
@@ -75,7 +75,7 @@
           "origin"
         ],
         "additionalProperties": false,
-        "description": "One lesson. `accepted` is required for a shelf lesson and refused for the app's own; this is a conditional rule, which the generated types do not enforce.",
+        "description": "One lesson. `accepted` is required for a shelf lesson and refused for the app's own, and `app-kind` in `why` is for shelf lessons only; these are conditional rules, which the generated types do not enforce.",
         "properties": {
           "name": {
             "type": "string",
@@ -108,7 +108,7 @@
           "why": {
             "type": "array",
             "minItems": 1,
-            "description": "Why the lesson was chosen: every area and word of the question that matched it. At least one.",
+            "description": "Why the lesson was chosen: every area and word of the question that matched it, and `app-kind` when it is a shelf lesson given to every task of the app's kind. At least one. A lesson that matched an area or a word names those too, beside `app-kind`.",
             "items": {
               "title": "BrainTaskLessonMatch",
               "type": "object",
@@ -121,13 +121,15 @@
                 "by": {
                   "enum": [
                     "area",
-                    "word"
-                  ]
+                    "word",
+                    "app-kind"
+                  ],
+                  "description": "`area` or `word`: something in the question matched the lesson. `app-kind`: a shelf lesson that is given to every task of a kind of app (for example 'stay inside the approved plan'), whether or not an area or a word matched. It is for shelf lessons only, never for the app's own."
                 },
                 "value": {
                   "type": "string",
                   "minLength": 1,
-                  "description": "The area as the question gave it, or the word that matched."
+                  "description": "The area as the question gave it, the word that matched, or for `app-kind` the kind as the shelf writes it."
                 }
               }
             }
@@ -182,6 +184,20 @@
           ]
         },
         "else": {
+          "properties": {
+            "why": {
+              "items": {
+                "properties": {
+                  "by": {
+                    "enum": [
+                      "area",
+                      "word"
+                    ]
+                  }
+                }
+              }
+            }
+          },
           "not": {
             "required": [
               "accepted"
