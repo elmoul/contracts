@@ -1,0 +1,12 @@
+{
+  "repo": "meetreze",
+  "role": "plan",
+  "areas": [],
+  "words": {
+    "title": "Keep what the user typed in the booking form",
+    "description": "Leaving the form by accident must not lose the text."
+  },
+  "limits": {
+    "lessons": 9
+  }
+}

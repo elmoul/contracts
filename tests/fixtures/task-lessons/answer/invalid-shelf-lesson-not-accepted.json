@@ -1,0 +1,32 @@
+{
+  "repo": "meetreze",
+  "clientApp": false,
+  "brief": {
+    "text": "# meetreze - agent brief\n\nBooking app. Product code is the clone in app/.",
+    "writtenAt": "2026-12-25T04:20:06Z"
+  },
+  "lessons": [
+    {
+      "name": "test-per-criterion",
+      "title": "One test for each acceptance criterion",
+      "kind": "procedure",
+      "body": "Write a test for each criterion as it is worded, before the review asks for it.",
+      "updated": "2026-12-26",
+      "why": [
+        {
+          "by": "area",
+          "value": "backend/src/main/java/booking/BookingService.java"
+        }
+      ],
+      "origin": "shelf-own"
+    }
+  ],
+  "matched": 1,
+  "leftOut": 0,
+  "limits": {
+    "lessons": 2,
+    "characters": 3000
+  },
+  "text": "What earlier tasks learned:\n\nTyped text is lost when a form is left\nPut the leave guard on every form with free text, and test it by leaving with unsaved text.\n\nOne test for each acceptance criterion\nWrite a test for each criterion as it is worded, before the review asks for it.",
+  "mark": "d7dc7bc0ba7a"
+}

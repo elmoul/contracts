@@ -1,0 +1,16 @@
+{
+  "repo": "meetreze",
+  "role": "review",
+  "areas": [
+    "frontend/src/app/booking/",
+    "backend/src/main/java/booking/BookingService.java"
+  ],
+  "words": {
+    "title": "Booking form",
+    "description": ""
+  },
+  "limits": {
+    "lessons": 4,
+    "characters": 3000
+  }
+}

@@ -1,0 +1,35 @@
+{
+  "repo": "meetreze",
+  "clientApp": false,
+  "brief": {
+    "text": "# meetreze - agent brief\n\nBooking app. Product code is the clone in app/.",
+    "writtenAt": "2026-12-25T04:20:06Z"
+  },
+  "lessons": [
+    {
+      "name": "typed-text-lost-on-leave",
+      "title": "Typed text is lost when a form is left",
+      "kind": "gotcha",
+      "body": "Put the leave guard on every form with free text, and test it by leaving with unsaved text.",
+      "updated": "2026-12-25",
+      "why": [
+        {
+          "by": "word",
+          "value": "form"
+        },
+        {
+          "by": "word",
+          "value": "typed"
+        }
+      ]
+    }
+  ],
+  "matched": 1,
+  "leftOut": 0,
+  "limits": {
+    "lessons": 2,
+    "characters": 3000
+  },
+  "text": "What earlier tasks learned:\n\nTyped text is lost when a form is left\nPut the leave guard on every form with free text, and test it by leaving with unsaved text.\n\nOne test for each acceptance criterion\nWrite a test for each criterion as it is worded, before the review asks for it.",
+  "mark": "d7dc7bc0ba7a"
+}

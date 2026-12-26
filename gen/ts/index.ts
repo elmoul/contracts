@@ -104,6 +104,15 @@ export type { OwnerQuestion } from "./questions-question";
 export type { OwnerQuestionDraft } from "./questions-draft";
 export type { OwnerQuestionsSendResult } from "./questions-send-result";
 export type { BrainJobPage, BrainJobFilters } from "./brain-job-page";
+// What a task should know (demand conventions-20261226-contracts-what-a-task-should-know).
+export type { BrainTaskLessonsRequest } from "./brain-task-lessons-request";
+export type {
+  BrainTaskLessons,
+  BrainTaskLesson,
+  BrainTaskLessonMatch,
+  BrainTaskLessonAcceptance,
+  BrainTaskBrief,
+} from "./brain-task-lessons";
 
 // D115 parked work. parked-run-result.ts and parked-resume-request.ts each INLINE a copy of the
 // types they $ref (json-schema-to-typescript), so only each schema's own top-level type is

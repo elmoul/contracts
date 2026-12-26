@@ -69,6 +69,8 @@ export type { OwnerQuestion } from "./questions-question";
 export type { OwnerQuestionDraft } from "./questions-draft";
 export type { OwnerQuestionsSendResult } from "./questions-send-result";
 export type { BrainJobPage, BrainJobFilters } from "./brain-job-page";
+export type { BrainTaskLessonsRequest } from "./brain-task-lessons-request";
+export type { BrainTaskLessons, BrainTaskLesson, BrainTaskLessonMatch, BrainTaskLessonAcceptance, BrainTaskBrief, } from "./brain-task-lessons";
 export type { ParkedWaitCondition, CiRunCondition, PullRequestCondition, RepositoryCreatedCondition, OwnerDecisionCondition, DemandsCondition, } from "./parked-wait-condition";
 export type { ParkedRunResult } from "./parked-run-result";
 export type { ParkedConditionEvent, CiRunOutcome, PullRequestOutcome, RepositoryCreatedOutcome, OwnerDecisionOutcome, DemandsOutcome, } from "./parked-condition-event";

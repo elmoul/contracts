@@ -38,6 +38,7 @@ VALIDATORS = [
     "validate_plan_run_dependency_check.py",
     "validate_setup_gate.py",
     "validate_brain.py",
+    "validate_task_lessons.py",
     "validate_questions.py",
     "validate_conventions.py",
     "validate_verification.py",
