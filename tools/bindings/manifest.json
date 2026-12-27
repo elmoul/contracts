@@ -1,6 +1,9 @@
 {
   "about": "How each binding is made from its schema; read by bindings.py. The options are explained in DEPLOYMENT.md, 'Generating bindings'.",
   "typescript": {
+    "treasury-kill-switch-status.ts": {
+      "schema": "schemas/treasury/kill-switch.status.json"
+    },
     "ai-gateway-job.ts": {
       "schema": "schemas/ai-gateway/job.yaml"
     },
@@ -937,6 +940,9 @@
     "youtrack/planner_project_delete_response.py": {
       "schema": "schemas/youtrack/planner.project-delete-response.json"
     },
+    "treasury/kill_switch_status.py": {
+      "schema": "schemas/treasury/kill-switch.status.json"
+    },
     "youtrack/planner_setup_error.py": {
       "schema": "schemas/youtrack/planner.setup-error.json"
     },
@@ -966,6 +972,7 @@
     "gen/python/platform_contracts/launcher/__init__.py": "The package's exports.",
     "gen/python/platform_contracts/observe/__init__.py": "The package's exports.",
     "gen/python/platform_contracts/spec/__init__.py": "The package's exports.",
+    "gen/python/platform_contracts/treasury/__init__.py": "The package's exports.",
     "gen/python/platform_contracts/stage/__init__.py": "The package's exports.",
     "gen/python/platform_contracts/state_feed/__init__.py": "The package's exports.",
     "gen/python/platform_contracts/youtrack/__init__.py": "The package's exports.",

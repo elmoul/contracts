@@ -129,3 +129,4 @@ export type { ObserveFinding } from "./observe-finding";
 export type { OwnerNotice } from "./owner-notice";
 export type { PlannerFromFindingsRequest } from "./planner-from-findings-request";
 export type { AppObserve, AppObserveErrors, AppObserveProbe } from "./app-descriptor";
+export type { TreasuryKillSwitchStatus, TreasuryKillSwitchState } from "./treasury-kill-switch-status";

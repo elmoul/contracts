@@ -1,0 +1,29 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://platform/contracts/treasury/kill-switch.status",
+  "title": "TreasuryKillSwitchStatus",
+  "description": "The whole answer of GET /treasury/admin/kill-switch, in treasury's response envelope. A reader takes data.active; an answer without it says nothing about the switch and must not be read as off. Members that this schema does not name are allowed, so a later addition does not stop a reader. The answer says nothing about whether treasury has finished loading its state: while it starts, it can say off.",
+  "type": "object",
+  "required": ["data"],
+  "properties": {
+    "data": {
+      "title": "TreasuryKillSwitchState",
+      "type": "object",
+      "required": ["active"],
+      "properties": {
+        "active": {
+          "type": "boolean",
+          "description": "Whether the kill switch is on."
+        },
+        "reason": {
+          "type": ["string", "null"],
+          "description": "The text given when the switch was turned on, or null."
+        }
+      }
+    },
+    "error": {
+      "type": ["string", "null"],
+      "description": "The envelope's error member; null in this answer."
+    }
+  }
+}

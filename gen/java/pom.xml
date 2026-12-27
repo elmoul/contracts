@@ -6,7 +6,7 @@
 
     <groupId>io.platform</groupId>
     <artifactId>contracts</artifactId>
-    <version>0.102.0</version>
+    <version>0.103.0</version>
     <packaging>jar</packaging>
 
     <name>platform-contracts</name>
@@ -532,6 +532,26 @@
                             <generateBuilders>false</generateBuilders>
                             <useTitleAsClassname>true</useTitleAsClassname>
                             <dateTimeType>java.time.OffsetDateTime</dateTimeType>
+                            <useJakartaValidation>true</useJakartaValidation>
+                        </configuration>
+                    </execution>
+                    <execution>
+                        <id>treasury-kill-switch</id>
+                        <goals>
+                            <goal>generate</goal>
+                        </goals>
+                        <configuration>
+                            <sourcePaths>
+                                <sourcePath>${project.basedir}/../../schemas/treasury/kill-switch.status.json</sourcePath>
+                            </sourcePaths>
+                            <targetPackage>io.platform.contracts.treasury</targetPackage>
+                            <outputDirectory>${project.basedir}/target/generated-sources/jsonschema2pojo</outputDirectory>
+                            <annotationStyle>jackson2</annotationStyle>
+                            <!-- An open answer: a member treasury adds later is kept, not refused. -->
+                            <includeAdditionalProperties>true</includeAdditionalProperties>
+                            <includeConstructors>true</includeConstructors>
+                            <generateBuilders>false</generateBuilders>
+                            <useTitleAsClassname>true</useTitleAsClassname>
                             <useJakartaValidation>true</useJakartaValidation>
                         </configuration>
                     </execution>

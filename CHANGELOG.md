@@ -15,6 +15,14 @@ Fixes/clarifications bump patch.
 
 ## [Unreleased]
 
+## v0.103.0 — 2026-12-27
+
+**The answer of treasury's kill-switch status has a schema** (version 0.103.0). Fulfils demand `ai-gateway-20261227-contracts-kill-switch-status`. Java, TypeScript and Python versions at 0.103.0. Additive (minor).
+
+- **Added** `treasury/kill-switch.status`: the whole answer of `GET /treasury/admin/kill-switch` as it is today. `data` with `active` (boolean, required) and `reason` (string or null), and the envelope's `error` (null). Members it does not name are allowed. Java `io.platform.contracts.treasury.TreasuryKillSwitchStatus`, TypeScript `TreasuryKillSwitchStatus`, Python `platform_contracts.treasury.kill_switch_status`.
+
+The change below is in this release too.
+
 **A binding that differs from its schema fails the verify run.** Demand `conventions-20261227-contracts-bindings-are-compared`. No version bump: no published name, type or optional field changed.
 
 - **Added** `tools/bindings/bindings.py`: `generate` writes the TypeScript and Python bindings and `dist/`, `check` compares them and names the files that differ. Generator versions are pinned there; the steps that were done by hand after the generator are options in `tools/bindings/manifest.json`. `verify.yml` runs `check`.

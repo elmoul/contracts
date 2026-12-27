@@ -139,6 +139,7 @@ from platform_contracts.conventions import (
     conventions_shelf_lesson,
 )
 from platform_contracts.spec import spec_status, spec_drift_item
+from platform_contracts.treasury import kill_switch_status
 
 __all__ = [
     "manifest",
@@ -273,4 +274,5 @@ __all__ = [
     "conventions_shelf_lesson",
     "spec_status",
     "spec_drift_item",
+    "kill_switch_status",
 ]
