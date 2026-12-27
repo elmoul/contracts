@@ -1,26 +1,26 @@
 [
   {
-    "id": "planned-now-built-2c758309",
+    "id": "planned-now-built-25082464",
     "kind": "planned-now-built",
-    "summary": "Section 8 lists CI regeneration of the bindings with a diff check against gen/ as planned. tools/bindings/bindings.py check now does this for TypeScript and Python (including dist/) and verify.yml runs it; Java is not covered by it. Section 3 still says nothing compares gen/ with a fresh regeneration.",
+    "summary": "Section 8 lists CI regeneration of the bindings with a diff check against gen/ (D179) as planned. CHANGELOG v0.103.0 records tools/bindings/bindings.py check, run by verify.yml, for TypeScript and Python (not Java, with 9 excepted files). Section 3 still says review only and that nothing compares gen/ with a fresh regeneration.",
     "file": "CHANGELOG.md",
-    "line": 20,
+    "line": null,
     "contractSection": "8"
   },
   {
-    "id": "code-vs-contract-560700fc",
-    "kind": "code-vs-contract",
-    "summary": "The schema is the authority for its shape, but the plan issue inside the TypeScript binding planner-plan-run.ts lacks the optional `requirements` field that the schema has. The changelog records it as a known gap on the exception list.",
-    "file": "CHANGELOG.md",
-    "line": 22,
-    "contractSection": "2"
+    "id": "fact-mismatch-b80aa36b",
+    "kind": "fact-mismatch",
+    "summary": "Section 6 says generator versions are locked in gen/java/pom.xml, openapitools.json and gen/ts/package.json. The TypeScript generators are pinned in tools/bindings/package.json and the Python generator in tools/bindings/requirements.txt; gen/ts/package.json lists only typescript.",
+    "file": "tools/bindings/package.json",
+    "line": null,
+    "contractSection": "6"
   },
   {
-    "id": "code-vs-contract-50743932",
+    "id": "code-vs-contract-bbcd7f85",
     "kind": "code-vs-contract",
-    "summary": "Section 6 says build tool versions are locked in gen/java/pom.xml, openapitools.json and gen/ts/package.json. The TypeScript generators are pinned in tools/bindings/package.json (the Python generator in tools/bindings/requirements.txt), and gen/ts/package.json lists only typescript.",
-    "file": "tools/bindings/package.json",
-    "line": 5,
-    "contractSection": "6"
+    "summary": "v0.103.0 added the schema treasury/kill-switch.status with bindings in all three languages, but the interface table of section 4 has no family or contract id for it.",
+    "file": "gen/python/platform_contracts/treasury/kill_switch_status.py",
+    "line": null,
+    "contractSection": "4"
   }
 ]
