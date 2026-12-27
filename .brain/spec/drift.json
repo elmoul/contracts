@@ -1,42 +1,26 @@
 [
   {
-    "id": "fact-mismatch-c0b9a9e6",
-    "kind": "fact-mismatch",
-    "summary": "spec decisions ['D002', 'D007', 'D009', 'D010', 'D014', 'D015', 'D022', 'D023', 'D029', 'D031', 'D042', 'D043', 'D054', 'D115', 'D140', 'D143', 'D144', 'D145', 'D146', 'D157', 'D167'] differ from HEXAGON.md's ['D002', 'D007', 'D009', 'D010', 'D015', 'D022', 'D029']",
-    "file": "HEXAGON.md",
-    "line": null,
-    "contractSection": "front matter"
-  },
-  {
-    "id": "code-vs-contract-4f4ad387",
-    "kind": "code-vs-contract",
-    "summary": "Section 10 lists the app-studio schema family (app.mission, app.task-plan) as retired on 2026-10-28, and section 8 plans its removal for the next minor release. Its bindings are still tracked at v0.102.0, including gen/python/platform_contracts/app_studio/app_task_plan.py, and DEPLOYMENT.md still names an app-studio Java generation package.",
-    "file": "gen/python/platform_contracts/app_studio/app_mission.py",
-    "line": null,
-    "contractSection": "10"
-  },
-  {
-    "id": "code-vs-contract-808fea77",
-    "kind": "code-vs-contract",
-    "summary": "Section 8 plans removal of the stage (companion turn) schema in the next minor release (D157). Its Python and Java bindings are still tracked at v0.102.0.",
-    "file": "gen/python/platform_contracts/stage/companion_turn.py",
-    "line": null,
+    "id": "planned-now-built-2c758309",
+    "kind": "planned-now-built",
+    "summary": "Section 8 lists CI regeneration of the bindings with a diff check against gen/ as planned. tools/bindings/bindings.py check now does this for TypeScript and Python (including dist/) and verify.yml runs it; Java is not covered by it. Section 3 still says nothing compares gen/ with a fresh regeneration.",
+    "file": "CHANGELOG.md",
+    "line": 20,
     "contractSection": "8"
   },
   {
-    "id": "code-vs-contract-11435d79",
+    "id": "code-vs-contract-560700fc",
     "kind": "code-vs-contract",
-    "summary": "The repo carries an observe family (observe_finding, owner_notice) that the section 4 interface table does not list.",
-    "file": "gen/python/platform_contracts/observe/observe_finding.py",
-    "line": null,
-    "contractSection": "4"
+    "summary": "The schema is the authority for its shape, but the plan issue inside the TypeScript binding planner-plan-run.ts lacks the optional `requirements` field that the schema has. The changelog records it as a known gap on the exception list.",
+    "file": "CHANGELOG.md",
+    "line": 22,
+    "contractSection": "2"
   },
   {
-    "id": "code-vs-contract-af45a2cd",
+    "id": "code-vs-contract-50743932",
     "kind": "code-vs-contract",
-    "summary": "v0.100.0 added conventions/conventions.shelf-lesson, which is missing from the conventions contract ids listed in section 4.",
-    "file": "gen/python/platform_contracts/conventions/conventions_shelf_lesson.py",
-    "line": null,
-    "contractSection": "4"
+    "summary": "Section 6 says build tool versions are locked in gen/java/pom.xml, openapitools.json and gen/ts/package.json. The TypeScript generators are pinned in tools/bindings/package.json (the Python generator in tools/bindings/requirements.txt), and gen/ts/package.json lists only typescript.",
+    "file": "tools/bindings/package.json",
+    "line": 5,
+    "contractSection": "6"
   }
 ]
