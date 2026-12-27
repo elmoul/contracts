@@ -4,16 +4,15 @@ title: "New schema file list"
 type: procedure
 status: active
 created: 2026-12-13
-updated: 2026-12-23
+updated: 2026-12-27
 provenance:
   runs: []
 ---
-A new schema needs schema, 3 bindings, tests, changelog, worktree
+New schema: all the parts
 Example: hexagon.commands in control-plane.
 - schemas/<dir>/<name>.json
 - Java: add a source path in gen/java/pom.xml
-- TS: source, gen/ts/dist and gen/ts/index.ts export
-- Python: module under gen/python/platform_contracts/<dir>/ plus its __init__.py
+- TS and Python: python tools/bindings/bindings.py generate, then check (manifest.json holds per-file options); confirm the gen/ts/index.ts export and the package __init__.py import
 - Version bump in all three files (one-repo-wide-version)
 - tests/validate_<name>.py wired into tests/run_all.py, fixtures under tests/fixtures/<name>/
 - CHANGELOG entry
