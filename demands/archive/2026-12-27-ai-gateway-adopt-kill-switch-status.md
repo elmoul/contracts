@@ -8,7 +8,7 @@ acceptance-criteria:
   - "ai-gateway pins contracts v0.103.0 and TreasuryKillSwitch reads the answer with io.platform.contracts.treasury.TreasuryKillSwitchStatus"
   - "An answer without data or without data.active still refuses the call, shown by a test"
 needs-owner: false
-status: open
+status: archived
 ---
 
 # Demand - adopt the kill-switch status type
