@@ -8,67 +8,35 @@
     "contractSection": "front matter"
   },
   {
-    "id": "code-vs-contract-63e332c7",
+    "id": "code-vs-contract-4f4ad387",
     "kind": "code-vs-contract",
-    "summary": "HEXAGON.md says to version each contract independently (semver). The contract zone says there is one repo-wide semver per tag, not one per contract.",
-    "file": "HEXAGON.md",
-    "line": 27,
-    "contractSection": "2"
-  },
-  {
-    "id": "code-vs-contract-e0358298",
-    "kind": "code-vs-contract",
-    "summary": "HEXAGON.md says the hexagon generates and publishes language bindings. The contract zone says there is no package registry and no publish step (D031).",
-    "file": "HEXAGON.md",
-    "line": 28,
-    "contractSection": "3"
-  },
-  {
-    "id": "code-vs-contract-ed14a084",
-    "kind": "code-vs-contract",
-    "summary": "HEXAGON.md still states the D002 boundary as 'No theme references'. The contract zone lists the theme framing of D002 as retired, replaced by functional names only.",
-    "file": "HEXAGON.md",
-    "line": 34,
-    "contractSection": "10"
-  },
-  {
-    "id": "code-vs-contract-187c8a6b",
-    "kind": "code-vs-contract",
-    "summary": "The CHANGELOG.md header says version files are bumped for the languages whose generated output changed, and cites a release that left TS and Python untouched as the example. The contract zone says all three version files move at every tag.",
-    "file": "CHANGELOG.md",
-    "line": 4,
-    "contractSection": "2"
-  },
-  {
-    "id": "code-vs-contract-fc8459f4",
-    "kind": "code-vs-contract",
-    "summary": "The contract zone says CHANGELOG.md is in Keep a Changelog form with an `## [Unreleased]` section. The file uses `## vX.Y.Z — date` headings and has no Unreleased section above v0.102.0.",
-    "file": "CHANGELOG.md",
-    "line": 11,
-    "contractSection": "2"
-  },
-  {
-    "id": "code-vs-contract-ec68bdb3",
-    "kind": "code-vs-contract",
-    "summary": "DEPLOYMENT.md tells TypeScript consumers to clone ../contracts, check out a tag there and depend on `file:../contracts/gen/ts`. The contract zone retired the shared sibling checkout in favour of a per-tag worktree. The Java steps likewise use a checkout rather than a `git archive` export.",
-    "file": "DEPLOYMENT.md",
-    "line": 54,
-    "contractSection": "10"
-  },
-  {
-    "id": "code-vs-contract-f8380dd2",
-    "kind": "code-vs-contract",
-    "summary": "App-studio bindings (app_mission, app_task_plan) and stage bindings are still tracked. Section 10 lists the app-studio family as retired, while section 8 still has removing it and the stage schema as planned for the next minor release.",
+    "summary": "Section 10 lists the app-studio schema family (app.mission, app.task-plan) as retired on 2026-10-28, and section 8 plans its removal for the next minor release. Its bindings are still tracked at v0.102.0, including gen/python/platform_contracts/app_studio/app_task_plan.py, and DEPLOYMENT.md still names an app-studio Java generation package.",
     "file": "gen/python/platform_contracts/app_studio/app_mission.py",
+    "line": null,
+    "contractSection": "10"
+  },
+  {
+    "id": "code-vs-contract-808fea77",
+    "kind": "code-vs-contract",
+    "summary": "Section 8 plans removal of the stage (companion turn) schema in the next minor release (D157). Its Python and Java bindings are still tracked at v0.102.0.",
+    "file": "gen/python/platform_contracts/stage/companion_turn.py",
     "line": null,
     "contractSection": "8"
   },
   {
-    "id": "fact-mismatch-0940fbeb",
-    "kind": "fact-mismatch",
-    "summary": "The CHANGELOG.md entry for v0.101.0 says it is not tagged and not pushed, but the latest tag in the repository is v0.101.0 (commit a74436973950).",
-    "file": "CHANGELOG.md",
-    "line": 29,
-    "contractSection": null
+    "id": "code-vs-contract-11435d79",
+    "kind": "code-vs-contract",
+    "summary": "The repo carries an observe family (observe_finding, owner_notice) that the section 4 interface table does not list.",
+    "file": "gen/python/platform_contracts/observe/observe_finding.py",
+    "line": null,
+    "contractSection": "4"
+  },
+  {
+    "id": "code-vs-contract-af45a2cd",
+    "kind": "code-vs-contract",
+    "summary": "v0.100.0 added conventions/conventions.shelf-lesson, which is missing from the conventions contract ids listed in section 4.",
+    "file": "gen/python/platform_contracts/conventions/conventions_shelf_lesson.py",
+    "line": null,
+    "contractSection": "4"
   }
 ]
