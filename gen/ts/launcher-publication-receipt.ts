@@ -25,6 +25,7 @@
  * **Conditional rules in this schema** (`if`/`then`; generated TypeScript and Python types do not enforce them): exit 23 requires `state: refused` and `reasonCode: identity-mismatch`; `state: running` requires `exitCode: null`; on a release receipt, exits 24 to 27 require `state: refused`.
  */
 export type LauncherPublicationReceipt = PublishDiscardReceipt | MergeReceipt | ReleaseMergeReceipt | ReleaseTagReceipt;
+
 /**
  * The receipt of one `publish-branch` or `discard-branch` execution.
  */

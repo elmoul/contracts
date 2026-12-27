@@ -6,7 +6,7 @@
  */
 
 /**
- * The `data` payload of the answer to a planner project delete (`{\"data\": <this>}`), for both a performed delete and a refusal. A refusal is an answer, not a transport error, so Factory can show the reason; transport and validation failures stay `{\"error\": <planner.error>}`. Request: `planner.project-delete-request`.
+ * The `data` payload of the answer to a planner project delete (`{"data": <this>}`), for both a performed delete and a refusal. A refusal is an answer, not a transport error, so Factory can show the reason; transport and validation failures stay `{"error": <planner.error>}`. Request: `planner.project-delete-request`.
  */
 export interface PlannerProjectDeleteResponse {
   /**

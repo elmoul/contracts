@@ -15,6 +15,12 @@ Fixes/clarifications bump patch.
 
 ## [Unreleased]
 
+**A binding that differs from its schema fails the verify run.** Demand `conventions-20261227-contracts-bindings-are-compared`. No version bump: no published name, type or optional field changed.
+
+- **Added** `tools/bindings/bindings.py`: `generate` writes the TypeScript and Python bindings and `dist/`, `check` compares them and names the files that differ. Generator versions are pinned there; the steps that were done by hand after the generator are options in `tools/bindings/manifest.json`. `verify.yml` runs `check`.
+- **Changed, text only:** 40 generated files (21 Python, 19 TypeScript) and 16 files of `dist/` now are what the generator gives: descriptions the schemas had already changed, quotes, line breaks, order, and `constr(...)` where a file said the same with `Field(...)`. `demand.ts` loses the comment on `dispatch`, which the generator does not give. The names `Criterion`, `Outcome` and `Ui` inside `verification-record.ts` and `verification-result.ts` are gone; the package never exported them, and `VerificationCriterion`, `VerificationOutcome` and `VerificationUi` are the same types.
+- **Exception list:** 9 files cannot be made equal without changing what a consumer imports. They are named with their reasons in the manifest, and the list may only shrink. One is a gap: the plan issue inside `planner-plan-run.ts` lacks the optional `requirements` that its schema has.
+
 ## v0.102.0 - 2026-12-26
 
 **A conventions rule can be scoped to a technology** (version 0.102.0). Fulfils demand `conventions-20261226-contracts-rule-scope-uses`. Java, TypeScript and Python versions at 0.102.0. Additive (minor).

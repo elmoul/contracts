@@ -37,35 +37,6 @@ export type RunnerRunWorkspace = {
     observedAt: string | null;
 } | null;
 /**
- * OPTIONAL (v0.94.0, D176 point 3): how the packages of a client app's run were prepared before the agent's container started. ABSENT on every other run, on runs recorded before this field existed, and while the preparation is still going on.
- *
- * `kept`: an earlier run of the same app with the same `fingerprint` had prepared them. `fetched`: they were downloaded and installed for this run. `none`: nothing was prepared, because the dispatch said `packages: none` or the repository has no lock file. `failed`: they could not be prepared, so the agent never started and no AI call was made. Such a run is `state: "failed"` with `exitCode: null`; unlike other runs without an exit code it is certain that no work was done, so a caller counts no attempt of the agent.
- *
- * `reason` is always there on `failed`; `kept` and `fetched` always carry `toolchain` and `fingerprint`.
- */
-export type RunnerRunPreparation = {
-    /**
-     * How it went; see this member's description.
-     */
-    state: "kept" | "fetched" | "none" | "failed";
-    /**
-     * The toolchain image the run used or was meant to use: `run.toolchain` of `app.descriptor`, or its default `node-22`.
-     */
-    toolchain?: "node-22" | "node-26" | "go-node-26";
-    /**
-     * Lowercase hex SHA-256 over the lock files and the toolchain, computed by the runner. The same value means the same packages. Opaque to a consumer.
-     */
-    fingerprint?: string;
-    /**
-     * Whole seconds the preparation took.
-     */
-    seconds?: number;
-    /**
-     * Plain words a person can act on, with no path of the runner's computer, no login and no token. Always present on `failed`. On `none` it may say why; on `kept` and `fetched` it may name a package that could not finish its install although the run went on.
-     */
-    reason?: string;
-};
-/**
  * The body `agent-runner` returns from `GET /dispatches/{dispatchKey}`: the durable reservation it committed for a caller-minted `dispatchKey`, plus the run that key is bound to. This is the keyed recovery path — it replaces the unkeyed prompt-first-line token scan (see `runner.run-record.json`) for any caller that mints a key. Fulfils demand `agent-runner-20260927-contracts-runner-keyed-dispatch`.
  *
  * **Reserve, then run.** The runner writes this record — key, `requestHash` and the minted `runId` — durably into its ledger BEFORE it spawns any process. The key is bound to exactly one `runId` for its lifetime. That ordering is what makes the lookup meaningful: a reservation that exists is proof the runner committed to that execution, and a 404 is proof it did not.
@@ -286,6 +257,35 @@ export interface RunnerUsageSegment {
      */
     tokensOut: number;
 }
+/**
+ * OPTIONAL (v0.94.0, D176 point 3): how the packages of a client app's run were prepared before the agent's container started. ABSENT on every other run, on runs recorded before this field existed, and while the preparation is still going on.
+ *
+ * `kept`: an earlier run of the same app with the same `fingerprint` had prepared them. `fetched`: they were downloaded and installed for this run. `none`: nothing was prepared, because the dispatch said `packages: none` or the repository has no lock file. `failed`: they could not be prepared, so the agent never started and no AI call was made. Such a run is `state: "failed"` with `exitCode: null`; unlike other runs without an exit code it is certain that no work was done, so a caller counts no attempt of the agent.
+ *
+ * `reason` is always there on `failed`; `kept` and `fetched` always carry `toolchain` and `fingerprint`.
+ */
+export type RunnerRunPreparation = {
+    /**
+     * How it went; see this member's description.
+     */
+    state: "kept" | "fetched" | "none" | "failed";
+    /**
+     * The toolchain image the run used or was meant to use: `run.toolchain` of `app.descriptor`, or its default `node-22`.
+     */
+    toolchain?: "node-22" | "node-26" | "go-node-26";
+    /**
+     * Lowercase hex SHA-256 over the lock files and the toolchain, computed by the runner. The same value means the same packages. Opaque to a consumer.
+     */
+    fingerprint?: string;
+    /**
+     * Whole seconds the preparation took.
+     */
+    seconds?: number;
+    /**
+     * Plain words a person can act on, with no path of the runner's computer, no login and no token. Always present on `failed`. On `none` it may say why; on `kept` and `fetched` it may name a package that could not finish its install although the run went on.
+     */
+    reason?: string;
+};
 /**
  * OPTIONAL (v0.94.0, D176 point 1): the usage limit of the subscription that ENDED this run. Present only then; ABSENT on every other run, also on a run that met a limit and went on over the API (`fallback.continued: true`). `state` stays `failed` and `error` still says it in words: this field is how a caller tells 'wait and go on later' from a failure of the work.
  */

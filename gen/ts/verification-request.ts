@@ -84,7 +84,6 @@ export interface VerificationRequest {
     taskId?: string;
   };
 }
-
 /**
  * The served site the UI step looks at. Required when `steps.ui` is true, refused otherwise.
  */

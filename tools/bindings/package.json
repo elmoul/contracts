@@ -1,0 +1,10 @@
+{
+  "name": "contracts-bindings-generators",
+  "description": "The TypeScript generators tools/bindings/bindings.py runs, at pinned versions. Not published.",
+  "private": true,
+  "devDependencies": {
+    "json-schema-to-typescript": "15.0.4",
+    "openapi-typescript": "7.13.0",
+    "prettier": "3.9.9"
+  }
+}

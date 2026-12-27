@@ -5,7 +5,7 @@ from __future__ import annotations
 
 from enum import StrEnum
 
-from pydantic import AwareDatetime, BaseModel, ConfigDict, Field
+from pydantic import AwareDatetime, BaseModel, ConfigDict, Field, constr
 
 
 class Source(StrEnum):
@@ -18,17 +18,14 @@ class OwnerQuestion(BaseModel):
         extra='forbid',
     )
     source: Source
-    ref: str = Field(
-        ...,
-        description='The hexagon name (spec) or the conflict id (conflict).',
-        min_length=1,
+    ref: constr(min_length=1) = Field(
+        ..., description='The hexagon name (spec) or the conflict id (conflict).'
     )
-    qid: str = Field(
+    qid: constr(min_length=1) = Field(
         ...,
         description='`Q<n>` for a spec question; the word `conflict` for a conflict.',
-        min_length=1,
     )
-    question: str = Field(..., min_length=1)
+    question: constr(min_length=1)
     context: str | None = Field(
         ...,
         description="The context the question was asked in: a conflict's note; null for spec questions.",

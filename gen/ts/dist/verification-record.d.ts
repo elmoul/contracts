@@ -76,8 +76,7 @@ export type VerificationRecord = {
         effort: string;
     };
 };
-export type VerificationCriterion = Criterion;
-export interface Criterion {
+export interface VerificationCriterion {
     /**
      * The acceptance criterion, as given in the request.
      */

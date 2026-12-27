@@ -1,0 +1,5 @@
+# The Python generator tools/bindings/bindings.py runs, and the packages that decide its output.
+datamodel-code-generator==0.68.1
+black==26.5.1
+isort==8.0.1
+inflect==7.5.0

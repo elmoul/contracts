@@ -83,8 +83,7 @@ Regeneration is manual, run from the repo root after editing files under
 `schemas/`. These are the actual locked invocations used for the v0.5.1–v0.7.0
 releases (see CHANGELOG.md for the full per-release rationale); toolchain
 versions are pinned via `gen/java/pom.xml` (plugin versions),
-`openapitools.json` (openapi-generator-cli 7.23.0), and `gen/ts/package.json`
-(devDependency versions).
+`openapitools.json` (openapi-generator-cli 7.23.0) and `tools/bindings/`.
 
 ### Java
 
@@ -131,103 +130,55 @@ Two generator paths, both wired into `gen/java/pom.xml`:
 
 Verify: `mvn -B -f gen/java/pom.xml test`.
 
-### TypeScript
+### TypeScript and Python
+
+One command writes the bindings and one compares them. Both take under a minute.
 
 ```bash
-cd gen/ts
-npx json-schema-to-typescript ../../schemas/state-feed/state.event.json -o state-event.ts
-npx json-schema-to-typescript ../../schemas/app/dimension.event.json -o dimension-event.ts
-npx json-schema-to-typescript ../../schemas/connector/connector.vocabulary.json -o connector-vocabulary.ts
-npx json-schema-to-typescript ../../schemas/connector/connector.invoke.request.json -o connector-invoke-request.ts
-npx json-schema-to-typescript ../../schemas/connector/connector.invoke.response.json -o connector-invoke-response.ts
-npx json-schema-to-typescript ../../schemas/app-studio/app.mission.json -o app-mission.ts
-npx json-schema-to-typescript ../../schemas/app-studio/app.task-plan.json -o app-task-plan.ts
-npx json-schema-to-typescript ../../schemas/demand-coordinator/demand.json -o demand.ts
-npx json-schema-to-typescript ../../schemas/demand-coordinator/demand.fulfillment.json -o demand-fulfillment.ts
-npx json-schema-to-typescript ../../schemas/demand-coordinator/demand.queue-entry.json -o demand-queue-entry.ts
-npx openapi-typescript ../../schemas/ai-gateway/request.yaml -o ai-gateway-request.ts
+# once, and after a change of the pins
+pip install -r tools/bindings/requirements.txt
+npm ci --prefix tools/bindings
+npm ci --prefix gen/ts
+
+python tools/bindings/bindings.py generate               # write every file that differs, dist/ included
+python tools/bindings/bindings.py generate --only brain  # only the paths that contain this text
+python tools/bindings/bindings.py check                  # compare; exit 1 with the names of the files that differ
 ```
 
-Re-export any new generated file from `index.ts`, then rebuild `dist/` (D031 —
-committed, not gitignored):
+`verify.yml` runs `check` on every push, tag and pull request. Never edit a generated file: change the schema, or how
+the file is made, and run `generate`.
 
-```bash
-npm run build   # npx tsc
-```
+**Versions.** `tools/bindings/package-lock.json` pins json-schema-to-typescript, openapi-typescript and prettier;
+`tools/bindings/requirements.txt` pins datamodel-code-generator, black, isort and inflect; `gen/ts/package-lock.json`
+pins the TypeScript compiler that makes `dist/`. The command stops when another version of a generator is installed.
 
-Verify: `npx tsc --noEmit` (or `--noEmit --strict`, matching the repo's
-`tsconfig.json`, which already sets `"strict": true`).
+**`tools/bindings/manifest.json`** says how each file is made: its schema, and options where the plain call does not
+give the published names and types.
 
-### Python
+| Option | For | What it does |
+|---|---|---|
+| `stripRules` | both | drops `if/then/else` and the `allOf`/`anyOf`/`oneOf` members that only say which fields go together, before the generator reads the schema |
+| `arrays` | TypeScript | `atLeastOne`: no list of every allowed length; `anyLength`: `minItems` is ignored too |
+| `typeAliases` | TypeScript | these interfaces are written as `type X = {...}` |
+| `mode` | Python | what one call reads: `file` (default), `folder` (its schemas refer to each other) or `tree` (they refer to another folder) |
+| `rootModels` | Python | keeps the small classes for list items; without it they are folded into `constr(...)` |
+| `annotated`, `docstrings` | Python | `--use-annotated`, `--use-schema-description` |
+| `rename` | Python | generated name (a pattern) to published name; stops when it does not mean exactly one name |
+| `plainEnums`, `keepNoneMembers` | Python | enums published as `Enum`; enums published with a `NoneType_None` member |
 
-```bash
-cd gen/python
-datamodel-codegen \
-  --input ../../schemas/state-feed/state.event.json \
-  --input-file-type jsonschema \
-  --output platform_contracts/state_feed/state_event.py \
-  --output-model-type pydantic_v2.BaseModel
-```
+Always done: the empty `{[k: string]: unknown} &` that json-schema-to-typescript puts before a type with an `if/then`
+is removed, and Python enums are `StrEnum`. The generator's header lines (file name, time) and line endings are not
+compared.
 
-```bash
-cd gen/python
-datamodel-codegen \
-  --input ../../schemas/app-studio/app.mission.json \
-  --input-file-type jsonschema \
-  --output platform_contracts/app_studio/app_mission.py \
-  --output-model-type pydantic_v2.BaseModel \
-  --target-python-version 3.11 --use-specialized-enum
-```
+**A new schema:** add a line per language to the manifest, or name the schema under `schemasWithoutBinding`; `check`
+fails until one of the two is there. Then run `generate`, export the types from `gen/ts/index.ts` and the module from
+`gen/python/platform_contracts/__init__.py` (these are written by hand), and run `generate` again for `dist/`. Look at
+the diff: a new inline enum can move the numbers in generated class names.
 
-Same pattern (`--input-file-type jsonschema`, `--output-model-type
-pydantic_v2.BaseModel`, no `--field-constraints` flag — matches this repo's
-existing `conint`/`confloat`/`constr`-style output) for the other JSON Schema
-files under `schemas/`. For OpenAPI documents (`ai.request`), add
-`--input-file-type openapi`. Wire any new module into
-`platform_contracts/__init__.py`.
-
-**Cross-file `$ref`s (v0.25.0):** when a schema `$ref`s a sibling file in the
-same directory (`factory.outcome.json` → `factory.continuation.json`/
-`factory.recovery-checkpoint.json`, same convention `demand.approval-
-receipt.json`, v0.24.0, established), point `--input` at the whole directory
-and `--output` at a directory, not a single file:
-
-```bash
-cd gen/python
-datamodel-codegen \
-  --input ../../schemas/factory \
-  --input-file-type jsonschema \
-  --output /tmp/factory_gen \
-  --output-model-type pydantic_v2.BaseModel \
-  --target-python-version 3.11 --use-specialized-enum
-```
-
-then copy the generated `factory_*.py` files into
-`platform_contracts/factory/`. This batch mode emits one module per input
-schema and a real `from . import factory_continuation, ...` for the `$ref`s —
-verified this session. A single-file `--output <file>.py` invocation on
-`factory.outcome.json` alone either fails ("Modular references require an
-output directory, not a file") or, given a directory `--output` but only that
-one file as `--input`, silently INLINES the referenced schemas as duplicate
-classes instead of importing them — batch mode over the whole directory is
-what actually reuses, not duplicates, the sibling classes.
-
-For any schema with an `enum`, add `--target-python-version 3.11
---use-specialized-enum`: every generated `Status`/`Level`/`Env`-style enum in
-this repo is `StrEnum`, matching `requires-python = ">=3.11"` in
-`pyproject.toml`, but a plain `datamodel-codegen` invocation on at least one
-locally-installed version (0.68.1, confirmed in the `v0.11.0` session) emits
-a bare `Enum` instead — a silent convention drift that no existing test
-catches, since schema-level validation doesn't care about the Python enum
-base class. Diff the regenerated file against the previous one before
-committing if you're unsure which behavior your installed version defaults
-to.
-
-**Array-of-pattern-string fields (v0.32.0):** datamodel-codegen 0.68.1
-rewrites a field like `demand.to` (`items: {type: string, pattern: ...}`) to
-`list[ToItem]` (a `RootModel` wrapper), which breaks `demand.to[0] == "x"`
-for consumers. Add `--collapse-root-models` to keep `list[constr(...)]`. This
-is how `demand_coordinator/demand.py` was regenerated in v0.32.0.
+**The exception list** (`exceptions` in the manifest, 9 files) holds the files whose generated form has another name,
+type or optional field than the published one, each with its reason. The names are also in `ALLOWED_EXCEPTIONS` in
+`bindings.py`, and a file that is not there is refused: the list only shrinks. When the schema of such a file changes,
+`check` fails until the file is brought up to date by hand and `accept-exceptions` has recorded it.
 
 **`if/then` is not generated (v0.35.0, and true of every release before it):**
 neither `datamodel-codegen` nor `json-schema-to-typescript` implements JSON Schema's

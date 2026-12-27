@@ -38,7 +38,7 @@ export interface BrainJob {
     attempts: number;
     nextAttemptAt: string | null;
     model: string | null;
-    effort: "low" | "medium" | "high" | "xhigh" | null;
+    effort: ("low" | "medium" | "high" | "xhigh") | null;
     result: BrainCliResult | null;
     createdAt: string;
     updatedAt: string;
@@ -64,7 +64,7 @@ export interface BrainCliResult {
      */
     error: string | null;
     model: string | null;
-    effort: "low" | "medium" | "high" | "xhigh" | null;
+    effort: ("low" | "medium" | "high" | "xhigh") | null;
     /**
      * Tokens the command's AI calls spent.
      */

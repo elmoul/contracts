@@ -4,6 +4,10 @@
  * and run json-schema-to-typescript to regenerate this file.
  */
 /**
+ * `passed`: exit code 0 within the time limit, nothing else. `failed`: ran, exited non-zero. `timed-out`: ended by the time limit. `not-declared`: the app declares no test command. `could-not-run`: the command could not be started.
+ */
+export type TestReceiptResult = "passed" | "failed" | "timed-out" | "not-declared" | "could-not-run";
+/**
  * What `agent-runner` serves, by `key`, for a verification job started with a `verification.request`: the job's state, the test receipt, the reviewer's record and the mechanical outcome. Part of the shared verification job (Factory roadmap Phase 2, D166 point 4). Fulfils demand `conventions-20261212-contracts-verification-shapes`.
  *
  * **States.** `queued`: accepted, not started. `running`: the test or the review is in progress (`receipt` may already be present). `finished`: both asked-for steps ended; `outcome` is present and says whether the job passed. `failed`: the job itself broke (the runner could not complete it); `outcome` is `null` and `reason` says why. A `failed` job is a gap, never a pass.
@@ -133,10 +137,6 @@ export type TestReceipt = {
     producer: "agent-runner";
 };
 /**
- * `passed`: exit code 0 within the time limit, nothing else. `failed`: ran, exited non-zero. `timed-out`: ended by the time limit. `not-declared`: the app declares no test command. `could-not-run`: the command could not be started.
- */
-export type TestReceiptResult = "passed" | "failed" | "timed-out" | "not-declared" | "could-not-run";
-/**
  * What a reviewer concluded about one commit against one promise (a Factory task's plan or a demand's acceptance criteria): one line per criterion with evidence, plus findings against a rubric. This is the D129 verification record widened into a schema; until now it existed only as prompt text and a parser inside `demand-coordinator`. Part of the shared verification job (Factory roadmap Phase 2, D166 point 4). Fulfils demand `conventions-20261212-contracts-verification-shapes`.
  *
  * **The record carries no test commands and no exit codes.** The earlier `commands[]` list is gone: the test result is the `verification.test-receipt` that `agent-runner` produced, and the record only names it in `receipt` (the receipt the reviewer was given). A reviewer's own report of an exit code is never evidence.
@@ -220,21 +220,6 @@ export type VerificationCriterion = {
      */
     evidence?: string;
 };
-export type VerificationOutcome = Outcome;
-/**
- * The answer to the request's UI step (`steps.ui`): what the job saw when it looked at the served site at each viewport and route. Absent when the UI step was not asked (an old producer never sends it); present, possibly with state `skipped`, when it was.
- *
- * **`state`.** `passed`: every viewport and route was looked at, and nothing blocks (no `blocking` finding). `failed`: the site was looked at and something blocks, or a route could not be shown properly; `reason` says what. `could-not-run`: the look did not happen (the site did not answer, the browser did not start, sign-in with the fixture account failed); `reason` says why, and this is a gap, never a pass. `skipped`: the UI step was not asked or was not applicable; `screens` and `findings` are empty. `reason` is required unless `state` is `passed`.
- *
- * **`screens[]`** has one entry per viewport and route looked at (at most 120: 6 viewports by 20 routes). A screenshot is carried **by reference** (a path or an id the runner serves, plus its sha256), never as bytes. `overflowPx` is the horizontal overflow, `scrollWidth` minus `clientWidth` of the document, so 0 means nothing sticks out sideways; the measurement is the runner's, the reviewer cannot change it. Console errors and HTTP 4xx/5xx responses are counted, with a short sample each (at most 5 strings of 500 characters). `loadMs` is the time to the load event, in milliseconds; a route that never loaded reports the limit that expired.
- *
- * **`findings[]`** are the reviewer's UI findings, in the shape of the code review's findings (`id`, `severity`, `summary`, `evidence`) with `route` and `viewport` instead of `file`, `line` and `rule`. `id` is stable: the lowercase hex SHA-256 of `route`, `viewport` and `summary` joined by single line feeds (UTF-8, no other normalization). `viewport` is a viewport `name` of the request; `route` is a route `path`. At most 100.
- *
- * **Not part of `outcome.pass`.** The mechanical `pass` rule above is unchanged: the `ui` block never enters it, and `outcome.blocking` and `outcome.advisory` count only the code review's findings. A caller that asked for the UI step reads `ui.state` and the `ui.findings` itself; what a failed or blocking UI result refuses stays with each caller.
- *
- * **Conditional rules in this block** (`if`/`then`; generated TypeScript and Python types do not enforce them): `reason` is required unless `state` is `passed`; `passed` allows no `blocking` finding; `skipped` allows no screens and no findings.
- */
-export type VerificationUi = Ui;
 export interface VerificationFinding {
     /**
      * Stable id: lowercase hex SHA-256 of `file`, `rule` and `summary` joined by single line feeds (UTF-8). The same file, rule and summary always give the same id; the line is not part of it.
@@ -272,7 +257,7 @@ export interface VerificationReceiptRef {
      */
     result: "passed" | "failed" | "timed-out" | "not-declared" | "could-not-run";
 }
-export interface Outcome {
+export interface VerificationOutcome {
     /**
      * The receipt's `result`, or `skipped` when tests were not asked.
      */
@@ -302,7 +287,20 @@ export interface Outcome {
      */
     pass: boolean;
 }
-export interface Ui {
+/**
+ * The answer to the request's UI step (`steps.ui`): what the job saw when it looked at the served site at each viewport and route. Absent when the UI step was not asked (an old producer never sends it); present, possibly with state `skipped`, when it was.
+ *
+ * **`state`.** `passed`: every viewport and route was looked at, and nothing blocks (no `blocking` finding). `failed`: the site was looked at and something blocks, or a route could not be shown properly; `reason` says what. `could-not-run`: the look did not happen (the site did not answer, the browser did not start, sign-in with the fixture account failed); `reason` says why, and this is a gap, never a pass. `skipped`: the UI step was not asked or was not applicable; `screens` and `findings` are empty. `reason` is required unless `state` is `passed`.
+ *
+ * **`screens[]`** has one entry per viewport and route looked at (at most 120: 6 viewports by 20 routes). A screenshot is carried **by reference** (a path or an id the runner serves, plus its sha256), never as bytes. `overflowPx` is the horizontal overflow, `scrollWidth` minus `clientWidth` of the document, so 0 means nothing sticks out sideways; the measurement is the runner's, the reviewer cannot change it. Console errors and HTTP 4xx/5xx responses are counted, with a short sample each (at most 5 strings of 500 characters). `loadMs` is the time to the load event, in milliseconds; a route that never loaded reports the limit that expired.
+ *
+ * **`findings[]`** are the reviewer's UI findings, in the shape of the code review's findings (`id`, `severity`, `summary`, `evidence`) with `route` and `viewport` instead of `file`, `line` and `rule`. `id` is stable: the lowercase hex SHA-256 of `route`, `viewport` and `summary` joined by single line feeds (UTF-8, no other normalization). `viewport` is a viewport `name` of the request; `route` is a route `path`. At most 100.
+ *
+ * **Not part of `outcome.pass`.** The mechanical `pass` rule above is unchanged: the `ui` block never enters it, and `outcome.blocking` and `outcome.advisory` count only the code review's findings. A caller that asked for the UI step reads `ui.state` and the `ui.findings` itself; what a failed or blocking UI result refuses stays with each caller.
+ *
+ * **Conditional rules in this block** (`if`/`then`; generated TypeScript and Python types do not enforce them): `reason` is required unless `state` is `passed`; `passed` allows no `blocking` finding; `skipped` allows no screens and no findings.
+ */
+export interface VerificationUi {
     state: "passed" | "failed" | "could-not-run" | "skipped";
     /**
      * One or two sentences on why. Required unless `state` is `passed`.

@@ -3,17 +3,17 @@
 
 from __future__ import annotations
 
-from pydantic import BaseModel, ConfigDict, Field
+from pydantic import BaseModel, ConfigDict, Field, conint, constr
 
 
 class OwnerQuestionsSendResult(BaseModel):
     model_config = ConfigDict(
         extra='forbid',
     )
-    id: str = Field(..., description='The demand id.', min_length=1)
-    path: str = Field(
-        ..., description='The demand file path, relative to its repo.', min_length=1
+    id: constr(min_length=1) = Field(..., description='The demand id.')
+    path: constr(min_length=1) = Field(
+        ..., description='The demand file path, relative to its repo.'
     )
-    commit: str = Field(..., min_length=1)
-    count: int = Field(..., ge=1)
-    skippedStale: int = Field(..., ge=0)
+    commit: constr(min_length=1)
+    count: conint(ge=1)
+    skippedStale: conint(ge=0)

@@ -94,7 +94,7 @@ export interface DeliveryResolvePayload {
    */
   targetState: string;
   /**
-   * The basis of the resolve: exactly one of the owner's explicit acceptance of this task (`kind: owner-acceptance`, `basis: owner`) or, since v0.78.0, the owner's release that shipped it (`kind: owner-release`, `basis: derived-from-owner-release`). Told apart by `kind`.
+   * The basis of the resolve: exactly one of the owner's explicit acceptance of this task (`kind: owner-acceptance`, `basis: owner`) or, since v0.78.0, the owner's release that shipped it (`kind: owner-release`, `basis: derived-from-owner-release`, the `release.record/1` `issuesDone` basis). The two are told apart by `kind`. No other basis (policy, agent, coordinator, worker exit, ready-for-test) can be encoded. Absent is refused: a resolve with neither reference is invalid.
    */
   acceptance: DeliveryAcceptanceRef | DeliveryReleaseRef;
 }
@@ -117,7 +117,7 @@ export interface DeliveryAcceptanceRef {
   decidedAt: string;
 }
 /**
- * Reference to the owner's release (a `release.record/1`) that shipped the task, used to resolve the issue of a task that carries no `owner-acceptance` decision. Added in v0.78.0. Basis is always `derived-from-owner-release`. The service must still enforce `docs/task-delivery.md` §Resolve enforcement.
+ * Reference to the owner's release (a `release.record/1`) that shipped the task, used to resolve the issue of a task that carries no `owner-acceptance` decision (e.g. one merged by Factory's automatic merge under a policy). Added in v0.78.0. The owner's act is the release, so the basis is `derived-from-owner-release`, never `policy` or an agent. As with the acceptance reference, a schema cannot authenticate an owner: the service must enforce the checks in `docs/task-delivery.md` §Resolve enforcement (authenticated Factory caller, `expectedScope` equal to the live fingerprint, target state resolved) and record the resolve with this basis.
  */
 export interface DeliveryReleaseRef {
   kind: "owner-release";
@@ -131,7 +131,7 @@ export interface DeliveryReleaseRef {
    */
   tag: string;
   /**
-   * Full sha the release shipped (`release.record/1` `toRevision`). Not required to equal `correlation.candidateRevision`.
+   * Full sha the release shipped (`release.record/1` `toRevision`). Not required to equal `correlation.candidateRevision`: the task's candidate is contained in the release, not equal to its head.
    */
   toRevision: string;
   /**

@@ -1,0 +1,1045 @@
+{
+  "about": "How each binding is made from its schema; read by bindings.py. The options are explained in DEPLOYMENT.md, 'Generating bindings'.",
+  "typescript": {
+    "ai-gateway-job.ts": {
+      "schema": "schemas/ai-gateway/job.yaml"
+    },
+    "ai-gateway-preflight.ts": {
+      "schema": "schemas/ai-gateway/preflight.yaml"
+    },
+    "ai-gateway-request.ts": {
+      "schema": "schemas/ai-gateway/request.yaml"
+    },
+    "ai-gateway-research.ts": {
+      "schema": "schemas/ai-gateway/research.yaml"
+    },
+    "app-descriptor.ts": {
+      "schema": "schemas/app/descriptor.json"
+    },
+    "app-health.ts": {
+      "schema": "schemas/app/health.yaml"
+    },
+    "app-manifest.ts": {
+      "schema": "schemas/app/manifest.yaml"
+    },
+    "app-mission.ts": {
+      "schema": "schemas/app-studio/app.mission.json"
+    },
+    "app-task-plan.ts": {
+      "schema": "schemas/app-studio/app.task-plan.json"
+    },
+    "brain-candidate.ts": {
+      "schema": "schemas/agent-runner/brain.candidate.json"
+    },
+    "brain-change.ts": {
+      "schema": "schemas/agent-runner/brain.change.json"
+    },
+    "brain-cli-result.ts": {
+      "schema": "schemas/agent-runner/brain.cli-result.json"
+    },
+    "brain-functions.ts": {
+      "schema": "schemas/agent-runner/brain.functions.json"
+    },
+    "brain-job-page.ts": {
+      "schema": "schemas/agent-runner/brain.job-page.json"
+    },
+    "brain-job-request.ts": {
+      "schema": "schemas/agent-runner/brain.job-request.json"
+    },
+    "brain-job.ts": {
+      "schema": "schemas/agent-runner/brain.job.json"
+    },
+    "brain-note.ts": {
+      "schema": "schemas/agent-runner/brain.note.json"
+    },
+    "brain-repo-summary.ts": {
+      "schema": "schemas/agent-runner/brain.repo-summary.json"
+    },
+    "brain-run-bundle.ts": {
+      "schema": "schemas/agent-runner/brain.run-bundle.json"
+    },
+    "brain-run-record.ts": {
+      "schema": "schemas/agent-runner/brain.run-record.json"
+    },
+    "brain-settings-audit-entry.ts": {
+      "schema": "schemas/agent-runner/brain.settings-audit-entry.json"
+    },
+    "brain-settings-update.ts": {
+      "schema": "schemas/agent-runner/brain.settings-update.json"
+    },
+    "brain-settings.ts": {
+      "schema": "schemas/agent-runner/brain.settings.json"
+    },
+    "brain-stats.ts": {
+      "schema": "schemas/agent-runner/brain.stats.json"
+    },
+    "brain-task-lessons-request.ts": {
+      "schema": "schemas/agent-runner/brain.task-lessons-request.json"
+    },
+    "brain-task-lessons.ts": {
+      "schema": "schemas/agent-runner/brain.task-lessons.json",
+      "arrays": "atLeastOne"
+    },
+    "brain-task-report-result.ts": {
+      "schema": "schemas/agent-runner/brain.task-report-result.json",
+      "stripRules": true
+    },
+    "brain-task-report.ts": {
+      "schema": "schemas/agent-runner/brain.task-report.json"
+    },
+    "brain-usage.ts": {
+      "schema": "schemas/agent-runner/brain.usage.json"
+    },
+    "build-command.ts": {
+      "schema": "schemas/ci-runner/build-command.yaml"
+    },
+    "build-result.ts": {
+      "schema": "schemas/ci-runner/build-result.yaml"
+    },
+    "checks-read-result.ts": {
+      "schema": "schemas/launcher/checks.read-result.json"
+    },
+    "command-error.ts": {
+      "schema": "schemas/launcher/command.error.json"
+    },
+    "command-request.ts": {
+      "schema": "schemas/launcher/command.request.json"
+    },
+    "command-result.ts": {
+      "schema": "schemas/launcher/command.result.json"
+    },
+    "connector-invoke-request.ts": {
+      "schema": "schemas/connector/connector.invoke.request.json"
+    },
+    "connector-invoke-response.ts": {
+      "schema": "schemas/connector/connector.invoke.response.json"
+    },
+    "connector-vocabulary.ts": {
+      "schema": "schemas/connector/connector.vocabulary.json"
+    },
+    "conventions-candidate.ts": {
+      "schema": "schemas/conventions/conventions.candidate.json"
+    },
+    "conventions-conflict.ts": {
+      "schema": "schemas/conventions/conventions.conflict.json"
+    },
+    "conventions-finding.ts": {
+      "schema": "schemas/conventions/conventions.finding.json"
+    },
+    "conventions-repo-result.ts": {
+      "schema": "schemas/conventions/conventions.repo-result.json"
+    },
+    "conventions-rule.ts": {
+      "schema": "schemas/conventions/conventions.rule.json"
+    },
+    "conventions-run.ts": {
+      "schema": "schemas/conventions/conventions.run.json"
+    },
+    "conventions-shelf-lesson.ts": {
+      "schema": "schemas/conventions/conventions.shelf-lesson.json",
+      "stripRules": true
+    },
+    "delivery-decision.ts": {
+      "schema": "schemas/delivery/delivery.decision.json"
+    },
+    "delivery-defect-task-request.ts": {
+      "schema": "schemas/delivery/delivery.defect-task-request.json"
+    },
+    "delivery-defect-task.ts": {
+      "schema": "schemas/delivery/delivery.defect-task.json"
+    },
+    "delivery-deployment-receipt.ts": {
+      "schema": "schemas/delivery/delivery.deployment-receipt.json"
+    },
+    "delivery-error.ts": {
+      "schema": "schemas/delivery/delivery.error.json"
+    },
+    "delivery-evidence.ts": {
+      "schema": "schemas/delivery/delivery.evidence.json"
+    },
+    "delivery-issue-page.ts": {
+      "schema": "schemas/delivery/delivery.issue-page.json"
+    },
+    "delivery-issue-ref.ts": {
+      "schema": "schemas/delivery/delivery.issue-ref.json"
+    },
+    "delivery-issue.ts": {
+      "schema": "schemas/delivery/delivery.issue.json"
+    },
+    "delivery-operation-coverage.ts": {
+      "schema": "schemas/delivery/delivery.operation-coverage.json"
+    },
+    "delivery-producer-result.ts": {
+      "schema": "schemas/delivery/delivery.producer-result.json"
+    },
+    "delivery-sync-operation.ts": {
+      "schema": "schemas/delivery/delivery.sync-operation.json"
+    },
+    "delivery-sync-request.ts": {
+      "schema": "schemas/delivery/delivery.sync-request.json"
+    },
+    "delivery-workflow.ts": {
+      "schema": "schemas/delivery/delivery.workflow.json"
+    },
+    "demand-fulfillment.ts": {
+      "schema": "schemas/demand-coordinator/demand.fulfillment.json",
+      "stripRules": true,
+      "typeAliases": [
+        "DemandFulfillment"
+      ]
+    },
+    "demand-queue-entry.ts": {
+      "schema": "schemas/demand-coordinator/demand.queue-entry.json"
+    },
+    "demand.ts": {
+      "schema": "schemas/demand-coordinator/demand.json"
+    },
+    "deployment-identity.ts": {
+      "schema": "schemas/app/deployment-identity.json"
+    },
+    "dimension-event.ts": {
+      "schema": "schemas/app/dimension.event.json"
+    },
+    "factory-app-conception-approval.ts": {
+      "schema": "schemas/factory/factory.app-conception-approval.json"
+    },
+    "factory-app-conception.ts": {
+      "schema": "schemas/factory/factory.app-conception.json"
+    },
+    "factory-handover-setup.ts": {
+      "schema": "schemas/factory/factory.handover-setup.json"
+    },
+    "hexagon-commands.ts": {
+      "schema": "schemas/control-plane/hexagon.commands.json"
+    },
+    "hexagon-descriptor.ts": {
+      "schema": "schemas/control-plane/hexagon.descriptor.json"
+    },
+    "launcher-branch-status.ts": {
+      "schema": "schemas/launcher/branch-status.json"
+    },
+    "launcher-change-request-read-result.ts": {
+      "schema": "schemas/launcher/change-request.read-result.json"
+    },
+    "launcher-client-issues-read-result.ts": {
+      "schema": "schemas/launcher/client-issues.read-result.json"
+    },
+    "launcher-connection-run.ts": {
+      "schema": "schemas/launcher/connection-run.json"
+    },
+    "launcher-connection-test.ts": {
+      "schema": "schemas/launcher/connection-test.json"
+    },
+    "launcher-connection.ts": {
+      "schema": "schemas/launcher/connection.json",
+      "stripRules": true
+    },
+    "launcher-onboard-client-receipt.ts": {
+      "schema": "schemas/launcher/onboard-client-receipt.json"
+    },
+    "launcher-provider-account.ts": {
+      "schema": "schemas/launcher/provider-account.json"
+    },
+    "launcher-publication-receipt.ts": {
+      "schema": "schemas/launcher/publication-receipt.json",
+      "stripRules": true,
+      "typeAliases": [
+        "PublishDiscardReceipt",
+        "MergeReceipt",
+        "ReleaseMergeReceipt",
+        "ReleaseTagReceipt"
+      ]
+    },
+    "launcher-review-login.ts": {
+      "schema": "schemas/launcher/review-login.json"
+    },
+    "launcher-setup-receipt.ts": {
+      "schema": "schemas/launcher/setup-receipt.json"
+    },
+    "model-manifest.ts": {
+      "schema": "schemas/ai-gateway/model-manifest.json"
+    },
+    "observe-finding.ts": {
+      "schema": "schemas/observe/observe.finding.json"
+    },
+    "owner-notice.ts": {
+      "schema": "schemas/observe/owner.notice.json"
+    },
+    "parked-condition-event.ts": {
+      "schema": "schemas/agent-runner/parked.condition-event.json"
+    },
+    "parked-resume-request.ts": {
+      "schema": "schemas/agent-runner/parked.resume-request.json",
+      "stripRules": true
+    },
+    "parked-run-result.ts": {
+      "schema": "schemas/agent-runner/parked.run-result.json"
+    },
+    "parked-wait-condition.ts": {
+      "schema": "schemas/agent-runner/parked.wait-condition.json"
+    },
+    "planner-brief-plan-summary.ts": {
+      "schema": "schemas/youtrack/planner.brief-plan-summary.json"
+    },
+    "planner-brief-project-error.ts": {
+      "schema": "schemas/youtrack/planner.brief-project-error.json"
+    },
+    "planner-brief-project-request.ts": {
+      "schema": "schemas/youtrack/planner.brief-project-request.json"
+    },
+    "planner-brief-project-response.ts": {
+      "schema": "schemas/youtrack/planner.brief-project-response.json"
+    },
+    "planner-client-issues-check.ts": {
+      "schema": "schemas/youtrack/planner.client-issues-check.json"
+    },
+    "planner-client-issues-pass.ts": {
+      "schema": "schemas/youtrack/planner.client-issues-pass.json"
+    },
+    "planner-client-issues-setting-request.ts": {
+      "schema": "schemas/youtrack/planner.client-issues-setting-request.json"
+    },
+    "planner-client-issues-setting.ts": {
+      "schema": "schemas/youtrack/planner.client-issues-setting.json",
+      "stripRules": true
+    },
+    "planner-client-project-request.ts": {
+      "schema": "schemas/youtrack/planner.client-project-request.json"
+    },
+    "planner-client-project-response.ts": {
+      "schema": "schemas/youtrack/planner.client-project-response.json"
+    },
+    "planner-confirm-request.ts": {
+      "schema": "schemas/youtrack/planner.confirm-request.json"
+    },
+    "planner-error.ts": {
+      "schema": "schemas/youtrack/planner.error.json"
+    },
+    "planner-from-findings-request.ts": {
+      "schema": "schemas/youtrack/planner.from-findings-request.json"
+    },
+    "planner-model.ts": {
+      "schema": "schemas/youtrack/planner.model.json"
+    },
+    "planner-plan-issue.ts": {
+      "schema": "schemas/youtrack/planner.plan-issue.json"
+    },
+    "planner-plan-request.ts": {
+      "schema": "schemas/youtrack/planner.plan-request.json"
+    },
+    "planner-plan-run.ts": {
+      "schema": "schemas/youtrack/planner.plan-run.json"
+    },
+    "planner-plan-summary.ts": {
+      "schema": "schemas/youtrack/planner.plan-summary.json"
+    },
+    "planner-project-delete-request.ts": {
+      "schema": "schemas/youtrack/planner.project-delete-request.json"
+    },
+    "planner-project-delete-response.ts": {
+      "schema": "schemas/youtrack/planner.project-delete-response.json"
+    },
+    "planner-project.ts": {
+      "schema": "schemas/youtrack/planner.project.json"
+    },
+    "planner-setup-error.ts": {
+      "schema": "schemas/youtrack/planner.setup-error.json"
+    },
+    "planner-setup-gate.ts": {
+      "schema": "schemas/youtrack/planner.setup-gate.json"
+    },
+    "planner-setup-progress-request.ts": {
+      "schema": "schemas/youtrack/planner.setup-progress-request.json"
+    },
+    "planner-setup-progress-response.ts": {
+      "schema": "schemas/youtrack/planner.setup-progress-response.json"
+    },
+    "questions-draft.ts": {
+      "schema": "schemas/agent-runner/questions.draft.json"
+    },
+    "questions-question.ts": {
+      "schema": "schemas/agent-runner/questions.question.json"
+    },
+    "questions-send-result.ts": {
+      "schema": "schemas/agent-runner/questions.send-result.json"
+    },
+    "registry-entry.ts": {
+      "schema": "schemas/control-plane/registry.entry.json"
+    },
+    "release-record.ts": {
+      "schema": "schemas/factory/release.record.json"
+    },
+    "runner-dispatch-request.ts": {
+      "schema": "schemas/agent-runner/runner.dispatch-request.json",
+      "stripRules": true
+    },
+    "runner-dispatch-reservation.ts": {
+      "schema": "schemas/agent-runner/runner.dispatch-reservation.json",
+      "stripRules": true,
+      "typeAliases": [
+        "RunnerRunPreparation"
+      ]
+    },
+    "runner-run-record.ts": {
+      "schema": "schemas/agent-runner/runner.run-record.json",
+      "stripRules": true,
+      "typeAliases": [
+        "RunnerRunPreparation"
+      ]
+    },
+    "spec-drift-item.ts": {
+      "schema": "schemas/spec/spec.drift-item.json"
+    },
+    "spec-status.ts": {
+      "schema": "schemas/spec/spec.status.json"
+    },
+    "stage-companion-turn.ts": {
+      "schema": "schemas/stage/companion.turn.yaml"
+    },
+    "state-event.ts": {
+      "schema": "schemas/state-feed/state.event.json"
+    },
+    "telemetry.ts": {
+      "schema": "schemas/app/telemetry.json"
+    },
+    "usage-event.ts": {
+      "schema": "schemas/app/usage.event.json"
+    },
+    "verification-record.ts": {
+      "schema": "schemas/agent-runner/verification.record.json",
+      "stripRules": true,
+      "typeAliases": [
+        "VerificationRecord"
+      ]
+    },
+    "verification-request.ts": {
+      "schema": "schemas/agent-runner/verification.request.json",
+      "stripRules": true,
+      "arrays": "anyLength"
+    },
+    "verification-result.ts": {
+      "schema": "schemas/agent-runner/verification.result.json",
+      "stripRules": true,
+      "typeAliases": [
+        "VerificationResult",
+        "TestReceipt",
+        "VerificationRecord",
+        "VerificationCriterion"
+      ]
+    },
+    "verification-test-receipt.ts": {
+      "schema": "schemas/agent-runner/verification.test-receipt.json"
+    }
+  },
+  "python": {
+    "agent_runner/brain_candidate.py": {
+      "schema": "schemas/agent-runner/brain.candidate.json"
+    },
+    "agent_runner/brain_change.py": {
+      "schema": "schemas/agent-runner/brain.change.json"
+    },
+    "agent_runner/brain_cli_result.py": {
+      "schema": "schemas/agent-runner/brain.cli-result.json"
+    },
+    "agent_runner/brain_functions.py": {
+      "schema": "schemas/agent-runner/brain.functions.json"
+    },
+    "agent_runner/brain_job.py": {
+      "schema": "schemas/agent-runner/brain.job.json",
+      "mode": "folder"
+    },
+    "agent_runner/brain_job_page.py": {
+      "schema": "schemas/agent-runner/brain.job-page.json",
+      "mode": "folder"
+    },
+    "agent_runner/brain_job_request.py": {
+      "schema": "schemas/agent-runner/brain.job-request.json"
+    },
+    "agent_runner/brain_note.py": {
+      "schema": "schemas/agent-runner/brain.note.json"
+    },
+    "agent_runner/brain_repo_summary.py": {
+      "schema": "schemas/agent-runner/brain.repo-summary.json",
+      "mode": "folder"
+    },
+    "agent_runner/brain_run_bundle.py": {
+      "schema": "schemas/agent-runner/brain.run-bundle.json",
+      "mode": "folder"
+    },
+    "agent_runner/brain_run_record.py": {
+      "schema": "schemas/agent-runner/brain.run-record.json",
+      "mode": "folder"
+    },
+    "agent_runner/brain_settings.py": {
+      "schema": "schemas/agent-runner/brain.settings.json",
+      "mode": "folder"
+    },
+    "agent_runner/brain_settings_audit_entry.py": {
+      "schema": "schemas/agent-runner/brain.settings-audit-entry.json"
+    },
+    "agent_runner/brain_settings_update.py": {
+      "schema": "schemas/agent-runner/brain.settings-update.json"
+    },
+    "agent_runner/brain_stats.py": {
+      "schema": "schemas/agent-runner/brain.stats.json",
+      "mode": "folder"
+    },
+    "agent_runner/brain_task_lessons.py": {
+      "schema": "schemas/agent-runner/brain.task-lessons.json"
+    },
+    "agent_runner/brain_task_lessons_request.py": {
+      "schema": "schemas/agent-runner/brain.task-lessons-request.json"
+    },
+    "agent_runner/brain_task_report.py": {
+      "schema": "schemas/agent-runner/brain.task-report.json"
+    },
+    "agent_runner/brain_task_report_result.py": {
+      "schema": "schemas/agent-runner/brain.task-report-result.json",
+      "mode": "folder"
+    },
+    "agent_runner/brain_usage.py": {
+      "schema": "schemas/agent-runner/brain.usage.json"
+    },
+    "agent_runner/parked_condition_event.py": {
+      "schema": "schemas/agent-runner/parked.condition-event.json"
+    },
+    "agent_runner/parked_resume_request.py": {
+      "schema": "schemas/agent-runner/parked.resume-request.json",
+      "mode": "folder",
+      "stripRules": true
+    },
+    "agent_runner/parked_run_result.py": {
+      "schema": "schemas/agent-runner/parked.run-result.json",
+      "mode": "folder"
+    },
+    "agent_runner/parked_wait_condition.py": {
+      "schema": "schemas/agent-runner/parked.wait-condition.json",
+      "mode": "folder"
+    },
+    "agent_runner/questions_draft.py": {
+      "schema": "schemas/agent-runner/questions.draft.json"
+    },
+    "agent_runner/questions_question.py": {
+      "schema": "schemas/agent-runner/questions.question.json"
+    },
+    "agent_runner/questions_send_result.py": {
+      "schema": "schemas/agent-runner/questions.send-result.json"
+    },
+    "agent_runner/runner_dispatch_request.py": {
+      "schema": "schemas/agent-runner/runner.dispatch-request.json",
+      "stripRules": true
+    },
+    "agent_runner/runner_dispatch_reservation.py": {
+      "schema": "schemas/agent-runner/runner.dispatch-reservation.json",
+      "mode": "folder"
+    },
+    "agent_runner/runner_run_record.py": {
+      "schema": "schemas/agent-runner/runner.run-record.json",
+      "rename": {
+        "State1": "PreparationState",
+        "Kind": "LimitKind",
+        "State2": "TaskWorkspaceState"
+      }
+    },
+    "agent_runner/runner_transcript_snapshot.py": {
+      "schema": "schemas/agent-runner/runner.transcript-snapshot.json"
+    },
+    "agent_runner/verification_record.py": {
+      "schema": "schemas/agent-runner/verification.record.json"
+    },
+    "agent_runner/verification_request.py": {
+      "schema": "schemas/agent-runner/verification.request.json"
+    },
+    "agent_runner/verification_result.py": {
+      "schema": "schemas/agent-runner/verification.result.json",
+      "mode": "folder",
+      "rename": {
+        "State\\d+": "State1"
+      }
+    },
+    "agent_runner/verification_test_receipt.py": {
+      "schema": "schemas/agent-runner/verification.test-receipt.json"
+    },
+    "ai_gateway/job.py": {
+      "schema": "schemas/ai-gateway/job.yaml"
+    },
+    "ai_gateway/model_manifest.py": {
+      "schema": "schemas/ai-gateway/model-manifest.json"
+    },
+    "ai_gateway/preflight.py": {
+      "schema": "schemas/ai-gateway/preflight.yaml",
+      "plainEnums": [
+        "Decision"
+      ]
+    },
+    "ai_gateway/request.py": {
+      "schema": "schemas/ai-gateway/request.yaml"
+    },
+    "ai_gateway/research.py": {
+      "schema": "schemas/ai-gateway/research.yaml"
+    },
+    "app/deployment_identity.py": {
+      "schema": "schemas/app/deployment-identity.json"
+    },
+    "app/descriptor.py": {
+      "schema": "schemas/app/descriptor.json",
+      "rootModels": true,
+      "plainEnums": [
+        "WorkingDirectory"
+      ],
+      "rename": {
+        "Deploy": "ReleaseDeploy",
+        "Deploy1": "Deploy"
+      }
+    },
+    "app/dimension_event.py": {
+      "schema": "schemas/app/dimension.event.json"
+    },
+    "app/health.py": {
+      "schema": "schemas/app/health.yaml",
+      "plainEnums": [
+        "Status"
+      ]
+    },
+    "app/manifest.py": {
+      "schema": "schemas/app/manifest.yaml",
+      "plainEnums": [
+        "Plan",
+        "Class",
+        "Method"
+      ]
+    },
+    "app/telemetry.py": {
+      "schema": "schemas/app/telemetry.json",
+      "docstrings": true
+    },
+    "app/usage_event.py": {
+      "schema": "schemas/app/usage.event.json"
+    },
+    "app_studio/app_mission.py": {
+      "schema": "schemas/app-studio/app.mission.json"
+    },
+    "app_studio/app_task_plan.py": {
+      "schema": "schemas/app-studio/app.task-plan.json"
+    },
+    "ci_runner/build_command.py": {
+      "schema": "schemas/ci-runner/build-command.yaml"
+    },
+    "ci_runner/build_result.py": {
+      "schema": "schemas/ci-runner/build-result.yaml",
+      "plainEnums": [
+        "Status"
+      ]
+    },
+    "connector/connector_invoke_request.py": {
+      "schema": "schemas/connector/connector.invoke.request.json"
+    },
+    "connector/connector_invoke_response.py": {
+      "schema": "schemas/connector/connector.invoke.response.json",
+      "plainEnums": [
+        "Status"
+      ]
+    },
+    "connector/connector_vocabulary.py": {
+      "schema": "schemas/connector/connector.vocabulary.json",
+      "plainEnums": [
+        "Mode"
+      ]
+    },
+    "control_plane/hexagon_commands.py": {
+      "schema": "schemas/control-plane/hexagon.commands.json"
+    },
+    "control_plane/hexagon_descriptor.py": {
+      "schema": "schemas/control-plane/hexagon.descriptor.json"
+    },
+    "control_plane/registry_entry.py": {
+      "schema": "schemas/control-plane/registry.entry.json"
+    },
+    "conventions/conventions_candidate.py": {
+      "schema": "schemas/conventions/conventions.candidate.json"
+    },
+    "conventions/conventions_conflict.py": {
+      "schema": "schemas/conventions/conventions.conflict.json"
+    },
+    "conventions/conventions_finding.py": {
+      "schema": "schemas/conventions/conventions.finding.json"
+    },
+    "conventions/conventions_repo_result.py": {
+      "schema": "schemas/conventions/conventions.repo-result.json",
+      "mode": "folder"
+    },
+    "conventions/conventions_rule.py": {
+      "schema": "schemas/conventions/conventions.rule.json",
+      "rename": {
+        "AppliesTo": "ConventionsRuleScope",
+        "Exception": "ConventionsRuleException"
+      }
+    },
+    "conventions/conventions_run.py": {
+      "schema": "schemas/conventions/conventions.run.json",
+      "mode": "folder"
+    },
+    "conventions/conventions_shelf_lesson.py": {
+      "schema": "schemas/conventions/conventions.shelf-lesson.json"
+    },
+    "delivery/delivery_decision.py": {
+      "schema": "schemas/delivery/delivery.decision.json",
+      "mode": "tree"
+    },
+    "delivery/delivery_defect_task.py": {
+      "schema": "schemas/delivery/delivery.defect-task.json",
+      "mode": "tree"
+    },
+    "delivery/delivery_defect_task_request.py": {
+      "schema": "schemas/delivery/delivery.defect-task-request.json",
+      "mode": "tree",
+      "rootModels": true
+    },
+    "delivery/delivery_deployment_receipt.py": {
+      "schema": "schemas/delivery/delivery.deployment-receipt.json",
+      "mode": "tree",
+      "rootModels": true
+    },
+    "delivery/delivery_error.py": {
+      "schema": "schemas/delivery/delivery.error.json"
+    },
+    "delivery/delivery_evidence.py": {
+      "schema": "schemas/delivery/delivery.evidence.json",
+      "mode": "tree"
+    },
+    "delivery/delivery_issue.py": {
+      "schema": "schemas/delivery/delivery.issue.json",
+      "mode": "tree"
+    },
+    "delivery/delivery_issue_page.py": {
+      "schema": "schemas/delivery/delivery.issue-page.json",
+      "mode": "tree"
+    },
+    "delivery/delivery_issue_ref.py": {
+      "schema": "schemas/delivery/delivery.issue-ref.json"
+    },
+    "delivery/delivery_operation_coverage.py": {
+      "schema": "schemas/delivery/delivery.operation-coverage.json"
+    },
+    "delivery/delivery_producer_result.py": {
+      "schema": "schemas/delivery/delivery.producer-result.json",
+      "mode": "tree",
+      "rename": {
+        "Outcome\\d+": "Outcome1"
+      }
+    },
+    "delivery/delivery_sync_operation.py": {
+      "schema": "schemas/delivery/delivery.sync-operation.json",
+      "mode": "tree"
+    },
+    "delivery/delivery_sync_request.py": {
+      "schema": "schemas/delivery/delivery.sync-request.json",
+      "mode": "tree"
+    },
+    "delivery/delivery_workflow.py": {
+      "schema": "schemas/delivery/delivery.workflow.json"
+    },
+    "demand_coordinator/demand.py": {
+      "schema": "schemas/demand-coordinator/demand.json",
+      "rename": {
+        "Dispatch": "DemandDispatch"
+      }
+    },
+    "demand_coordinator/demand_fulfillment.py": {
+      "schema": "schemas/demand-coordinator/demand.fulfillment.json"
+    },
+    "factory/factory_app_conception.py": {
+      "schema": "schemas/factory/factory.app-conception.json"
+    },
+    "factory/factory_app_conception_approval.py": {
+      "schema": "schemas/factory/factory.app-conception-approval.json"
+    },
+    "factory/factory_continuation.py": {
+      "schema": "schemas/factory/factory.continuation.json"
+    },
+    "factory/factory_evidence_receipt.py": {
+      "schema": "schemas/factory/factory.evidence-receipt.json"
+    },
+    "factory/factory_handover_setup.py": {
+      "schema": "schemas/factory/factory.handover-setup.json"
+    },
+    "factory/factory_outcome.py": {
+      "schema": "schemas/factory/factory.outcome.json",
+      "mode": "folder"
+    },
+    "factory/factory_recovery_checkpoint.py": {
+      "schema": "schemas/factory/factory.recovery-checkpoint.json"
+    },
+    "factory/release_record.py": {
+      "schema": "schemas/factory/release.record.json",
+      "annotated": true
+    },
+    "launcher/branch_status.py": {
+      "schema": "schemas/launcher/branch-status.json",
+      "annotated": true
+    },
+    "launcher/change_request_read_result.py": {
+      "schema": "schemas/launcher/change-request.read-result.json",
+      "annotated": true,
+      "rename": {
+        "ForgeKind": "ChangeRequestForgeKind",
+        "MergeMethod": "ChangeRequestMergeMethod",
+        "PipelineState": "ChangeRequestPipelineState",
+        "ReviewComment": "ChangeRequestReviewComment",
+        "Forge": "ChangeRequestForge",
+        "Merged": "ChangeRequestMerge",
+        "Pipeline": "ChangeRequestPipeline"
+      }
+    },
+    "launcher/checks_read_result.py": {
+      "schema": "schemas/launcher/checks.read-result.json"
+    },
+    "launcher/client_issues_read_result.py": {
+      "schema": "schemas/launcher/client-issues.read-result.json",
+      "annotated": true,
+      "rename": {
+        "ForgeKind": "ClientIssuesForgeKind",
+        "Forge": "ClientIssuesForge"
+      }
+    },
+    "launcher/command_error.py": {
+      "schema": "schemas/launcher/command.error.json"
+    },
+    "launcher/command_request.py": {
+      "schema": "schemas/launcher/command.request.json"
+    },
+    "launcher/command_result.py": {
+      "schema": "schemas/launcher/command.result.json"
+    },
+    "launcher/connection.py": {
+      "schema": "schemas/launcher/connection.json",
+      "annotated": true
+    },
+    "launcher/connection_run.py": {
+      "schema": "schemas/launcher/connection-run.json",
+      "annotated": true
+    },
+    "launcher/connection_test.py": {
+      "schema": "schemas/launcher/connection-test.json",
+      "annotated": true
+    },
+    "launcher/onboard_client_receipt.py": {
+      "schema": "schemas/launcher/onboard-client-receipt.json"
+    },
+    "launcher/provider_account.py": {
+      "schema": "schemas/launcher/provider-account.json",
+      "annotated": true
+    },
+    "launcher/publication_receipt.py": {
+      "schema": "schemas/launcher/publication-receipt.json",
+      "annotated": true,
+      "plainEnums": [
+        "Command",
+        "ExitCode",
+        "ExitCode1",
+        "Mode",
+        "ExitCode2"
+      ],
+      "keepNoneMembers": true
+    },
+    "launcher/review_login.py": {
+      "schema": "schemas/launcher/review-login.json"
+    },
+    "launcher/setup_receipt.py": {
+      "schema": "schemas/launcher/setup-receipt.json",
+      "annotated": true
+    },
+    "observe/observe_finding.py": {
+      "schema": "schemas/observe/observe.finding.json"
+    },
+    "observe/owner_notice.py": {
+      "schema": "schemas/observe/owner.notice.json"
+    },
+    "spec/spec_drift_item.py": {
+      "schema": "schemas/spec/spec.drift-item.json"
+    },
+    "spec/spec_status.py": {
+      "schema": "schemas/spec/spec.status.json",
+      "mode": "tree"
+    },
+    "stage/companion_turn.py": {
+      "schema": "schemas/stage/companion.turn.yaml"
+    },
+    "state_feed/state_event.py": {
+      "schema": "schemas/state-feed/state.event.json"
+    },
+    "youtrack/planner_brief_plan_summary.py": {
+      "schema": "schemas/youtrack/planner.brief-plan-summary.json"
+    },
+    "youtrack/planner_brief_project_error.py": {
+      "schema": "schemas/youtrack/planner.brief-project-error.json"
+    },
+    "youtrack/planner_brief_project_request.py": {
+      "schema": "schemas/youtrack/planner.brief-project-request.json"
+    },
+    "youtrack/planner_brief_project_response.py": {
+      "schema": "schemas/youtrack/planner.brief-project-response.json"
+    },
+    "youtrack/planner_client_issues_check.py": {
+      "schema": "schemas/youtrack/planner.client-issues-check.json",
+      "annotated": true
+    },
+    "youtrack/planner_client_issues_pass.py": {
+      "schema": "schemas/youtrack/planner.client-issues-pass.json",
+      "annotated": true
+    },
+    "youtrack/planner_client_issues_setting.py": {
+      "schema": "schemas/youtrack/planner.client-issues-setting.json",
+      "annotated": true
+    },
+    "youtrack/planner_client_issues_setting_request.py": {
+      "schema": "schemas/youtrack/planner.client-issues-setting-request.json",
+      "annotated": true
+    },
+    "youtrack/planner_client_project_request.py": {
+      "schema": "schemas/youtrack/planner.client-project-request.json"
+    },
+    "youtrack/planner_client_project_response.py": {
+      "schema": "schemas/youtrack/planner.client-project-response.json"
+    },
+    "youtrack/planner_confirm_request.py": {
+      "schema": "schemas/youtrack/planner.confirm-request.json"
+    },
+    "youtrack/planner_error.py": {
+      "schema": "schemas/youtrack/planner.error.json"
+    },
+    "youtrack/planner_from_findings_request.py": {
+      "schema": "schemas/youtrack/planner.from-findings-request.json",
+      "mode": "tree"
+    },
+    "youtrack/planner_model.py": {
+      "schema": "schemas/youtrack/planner.model.json"
+    },
+    "youtrack/planner_plan_issue.py": {
+      "schema": "schemas/youtrack/planner.plan-issue.json"
+    },
+    "youtrack/planner_plan_request.py": {
+      "schema": "schemas/youtrack/planner.plan-request.json"
+    },
+    "youtrack/planner_plan_run.py": {
+      "schema": "schemas/youtrack/planner.plan-run.json",
+      "mode": "tree"
+    },
+    "youtrack/planner_plan_summary.py": {
+      "schema": "schemas/youtrack/planner.plan-summary.json"
+    },
+    "youtrack/planner_project.py": {
+      "schema": "schemas/youtrack/planner.project.json"
+    },
+    "youtrack/planner_project_delete_request.py": {
+      "schema": "schemas/youtrack/planner.project-delete-request.json"
+    },
+    "youtrack/planner_project_delete_response.py": {
+      "schema": "schemas/youtrack/planner.project-delete-response.json"
+    },
+    "youtrack/planner_setup_error.py": {
+      "schema": "schemas/youtrack/planner.setup-error.json"
+    },
+    "youtrack/planner_setup_gate.py": {
+      "schema": "schemas/youtrack/planner.setup-gate.json"
+    },
+    "youtrack/planner_setup_progress_request.py": {
+      "schema": "schemas/youtrack/planner.setup-progress-request.json"
+    },
+    "youtrack/planner_setup_progress_response.py": {
+      "schema": "schemas/youtrack/planner.setup-progress-response.json"
+    }
+  },
+  "writtenByHand": {
+    "gen/python/platform_contracts/__init__.py": "The package's exports.",
+    "gen/python/platform_contracts/agent_runner/__init__.py": "The package's exports.",
+    "gen/python/platform_contracts/ai_gateway/__init__.py": "The package's exports.",
+    "gen/python/platform_contracts/app/__init__.py": "The package's exports.",
+    "gen/python/platform_contracts/app_studio/__init__.py": "The package's exports.",
+    "gen/python/platform_contracts/ci_runner/__init__.py": "The package's exports.",
+    "gen/python/platform_contracts/connector/__init__.py": "The package's exports.",
+    "gen/python/platform_contracts/control_plane/__init__.py": "The package's exports.",
+    "gen/python/platform_contracts/conventions/__init__.py": "The package's exports.",
+    "gen/python/platform_contracts/delivery/__init__.py": "The package's exports.",
+    "gen/python/platform_contracts/demand_coordinator/__init__.py": "The package's exports.",
+    "gen/python/platform_contracts/factory/__init__.py": "The package's exports.",
+    "gen/python/platform_contracts/launcher/__init__.py": "The package's exports.",
+    "gen/python/platform_contracts/observe/__init__.py": "The package's exports.",
+    "gen/python/platform_contracts/spec/__init__.py": "The package's exports.",
+    "gen/python/platform_contracts/stage/__init__.py": "The package's exports.",
+    "gen/python/platform_contracts/state_feed/__init__.py": "The package's exports.",
+    "gen/python/platform_contracts/youtrack/__init__.py": "The package's exports.",
+    "gen/ts/index.ts": "The package's exports: which names of which file a consumer sees."
+  },
+  "schemasWithoutBinding": {
+    "python": [
+      "schemas/delivery-api/app-deploy-lookup.openapi.yaml",
+      "schemas/delivery-api/ci-runner-results.openapi.yaml",
+      "schemas/delivery-api/youtrack-delivery.openapi.yaml",
+      "schemas/demand-coordinator/demand.approval-receipt.json",
+      "schemas/demand-coordinator/demand.queue-entry.json",
+      "schemas/launcher/review-environment.openapi.yaml",
+      "schemas/state-feed/state-event-java.yaml"
+    ],
+    "typescript": [
+      "schemas/agent-runner/runner.transcript-snapshot.json",
+      "schemas/delivery-api/app-deploy-lookup.openapi.yaml",
+      "schemas/delivery-api/ci-runner-results.openapi.yaml",
+      "schemas/delivery-api/youtrack-delivery.openapi.yaml",
+      "schemas/demand-coordinator/demand.approval-receipt.json",
+      "schemas/factory/factory.continuation.json",
+      "schemas/factory/factory.evidence-receipt.json",
+      "schemas/factory/factory.outcome.json",
+      "schemas/factory/factory.recovery-checkpoint.json",
+      "schemas/launcher/review-environment.openapi.yaml",
+      "schemas/state-feed/state-event-java.yaml"
+    ]
+  },
+  "exceptions": {
+    "gen/python/platform_contracts/agent_runner/brain_functions.py": {
+      "reason": "The published model accepts `spec_sync` and `spec_seed` by field name as well as by alias (`populate_by_name`, on this one class). The generator can only do that for every class of a file.",
+      "generated": "1c266ebc08c8f159",
+      "committed": "f169ec305ab672cc"
+    },
+    "gen/python/platform_contracts/ai_gateway/model_manifest.py": {
+      "reason": "`capabilities` is published as `dict[str, ...]`; the generated type also checks each key against the schema's pattern, so it refuses manifests the published one accepts.",
+      "generated": "8d2074db205030d5",
+      "committed": "43dff75ac18aaebb"
+    },
+    "gen/python/platform_contracts/control_plane/registry_entry.py": {
+      "reason": "`requiredChecks` is published as a list of the class `RequiredCheck`, while every other such list in the file is plain. The generator does all of them or none.",
+      "generated": "66661c3d3647d655",
+      "committed": "8383cc326134251a"
+    },
+    "gen/python/platform_contracts/delivery/delivery_deployment_receipt.py": {
+      "reason": "The published module has its own class `DeploymentIdentity`; the generated one uses `app.deployment_identity.AppDeploymentIdentity`, another name and another class.",
+      "generated": "794bdc2c6495b52f",
+      "committed": "06b622e5a7964700"
+    },
+    "gen/python/platform_contracts/factory/release_record.py": {
+      "reason": "The removed server settings are published as a list of plain strings; the generated type is a list of a new class `RemovedItem`.",
+      "generated": "db30783ab87ebc13",
+      "committed": "1af35180006344f5"
+    },
+    "gen/python/platform_contracts/launcher/connection.py": {
+      "reason": "`account` may be left out but is published as `str`, so None is refused, as in the schema; the generated type is `str | None`.",
+      "generated": "5ac0300d0f87506a",
+      "committed": "16f0422d7f91dc83"
+    },
+    "gen/python/platform_contracts/launcher/onboard_client_receipt.py": {
+      "reason": "The generated module has one more class, `NoSecretText`, made from a rule about the whole receipt. It describes no part of the receipt.",
+      "generated": "025a61229464f483",
+      "committed": "443449c837de5b60"
+    },
+    "gen/ts/planner-plan-run.ts": {
+      "reason": "Its inlined copy of PlannerPlanIssue lacks the optional `requirements` that planner.plan-issue has: the file was not regenerated when the field came. Taking it over adds a field to a published type, which needs a release.",
+      "generated": "651e7b5fdaf2b9d8",
+      "committed": "fa9803c7cd8bc116"
+    },
+    "gen/ts/release-record.ts": {
+      "reason": "Made by a call nobody recorded: `steps` is spelled out as about 93000 lines of intersections. No option of the pinned generator gives it, and the 273-line form it gives is another type for `steps`.",
+      "generated": "c2ba6643e52e0252",
+      "committed": "f394411a032812c4"
+    }
+  }
+}

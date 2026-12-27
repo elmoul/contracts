@@ -3,12 +3,12 @@
 
 from __future__ import annotations
 
-from pydantic import BaseModel, ConfigDict, Field
+from pydantic import BaseModel, ConfigDict, constr
 
 
 class OwnerQuestionDraft(BaseModel):
     model_config = ConfigDict(
         extra='forbid',
     )
-    answer: str = Field(..., max_length=20000, min_length=1)
+    answer: constr(min_length=1, max_length=20000)
     acceptedRecommendation: bool

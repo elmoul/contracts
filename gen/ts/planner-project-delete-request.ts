@@ -6,7 +6,7 @@
  */
 
 /**
- * The `backlog-planner` request body to delete, for good, a YouTrack project the planner created from a Harvest brief. It is the owner's act (the owner deletes the app, ruling 2026-12-18), relayed by Factory. The planner refuses unless the project was brief-created and `confirmName` equals `appName`. Rule no schema can state: `confirmName` must equal `appName` exactly; the planner checks it and answers `refused` with reason `name-mismatch`, and the conformance test checks the pair. Success and refusal are both `planner.project-delete-response` in `{\"data\": ...}`; transport and validation failures are `{\"error\": <planner.error>}`.
+ * The `backlog-planner` request body to delete, for good, a YouTrack project the planner created from a Harvest brief. It is the owner's act (the owner deletes the app, ruling 2026-12-18), relayed by Factory. The planner refuses unless the project was brief-created and `confirmName` equals `appName`. Rule no schema can state: `confirmName` must equal `appName` exactly; the planner checks it and answers `refused` with reason `name-mismatch`, and the conformance test checks the pair. Success and refusal are both `planner.project-delete-response` in `{"data": ...}`; transport and validation failures are `{"error": <planner.error>}`.
  */
 export interface PlannerProjectDeleteRequest {
   /**

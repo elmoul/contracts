@@ -2,10 +2,13 @@
 #   filename:  spec/spec.status.json
 
 from __future__ import annotations
-from enum import StrEnum
-from pydantic import BaseModel, ConfigDict, conint, constr
+
 from datetime import date
-from platform_contracts.agent_runner import brain_job
+from enum import StrEnum
+
+from pydantic import BaseModel, ConfigDict, conint, constr
+
+from ..agent_runner import brain_job
 
 
 class Kind(StrEnum):

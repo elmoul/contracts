@@ -82,7 +82,8 @@ export interface BrainLastRun {
 export interface BrainJob {
   id: string;
   repo: string;
-  command: "triage" | "harvest" | "curate" | "seed" | "migrate" | "note-action" | "spec-sync" | "spec-seed" | "shelf-propose";
+  command:
+    "triage" | "harvest" | "curate" | "seed" | "migrate" | "note-action" | "spec-sync" | "spec-seed" | "shelf-propose";
   runId: string | null;
   state: "queued" | "running" | "done" | "deferred" | "failed";
   attempts: number;

@@ -49,6 +49,12 @@ jobs:
           pip install ./gen/python jsonschema pyyaml
           python tests/run_all.py
 
+      - name: Bindings - compare gen/ts and gen/python with what schemas/ generate
+        run: |
+          pip install -r tools/bindings/requirements.txt
+          npm ci --prefix tools/bindings
+          python tools/bindings/bindings.py check
+
   # Runs only on a version tag push (vX.Y.Z) — a real D031 acceptance test:
   # each language installs through its actual documented consumer path
   # against the tag that was just pushed, in a clean environment, not just a

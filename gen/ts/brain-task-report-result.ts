@@ -34,13 +34,14 @@ export interface BrainTaskReportResult {
 export interface BrainJob {
   id: string;
   repo: string;
-  command: "triage" | "harvest" | "curate" | "seed" | "migrate" | "note-action" | "spec-sync" | "spec-seed" | "shelf-propose";
+  command:
+    "triage" | "harvest" | "curate" | "seed" | "migrate" | "note-action" | "spec-sync" | "spec-seed" | "shelf-propose";
   runId: string | null;
   state: "queued" | "running" | "done" | "deferred" | "failed";
   attempts: number;
   nextAttemptAt: string | null;
   model: string | null;
-  effort: "low" | "medium" | "high" | "xhigh" | null;
+  effort: ("low" | "medium" | "high" | "xhigh") | null;
   result: BrainCliResult | null;
   createdAt: string;
   updatedAt: string;
@@ -66,7 +67,7 @@ export interface BrainCliResult {
    */
   error: string | null;
   model: string | null;
-  effort: "low" | "medium" | "high" | "xhigh" | null;
+  effort: ("low" | "medium" | "high" | "xhigh") | null;
   /**
    * Tokens the command's AI calls spent.
    */
