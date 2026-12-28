@@ -35,6 +35,10 @@ class DemandDispatch(BaseModel):
     effort: Effort = Field(..., description='Reasoning effort the raiser suggests.')
 
 
+class OnClose(StrEnum):
+    agent = 'agent'
+
+
 class Demand(BaseModel):
     model_config = ConfigDict(
         extra='forbid',
@@ -96,4 +100,9 @@ class Demand(BaseModel):
         description="Optional (v0.80.0). The raiser's suggestion of the model and effort this demand's work should run on. A suggestion only: the dispatcher (the demand-coordinator's automatic dispatch, or the owner dispatching by hand) may override it, and a dispatcher that cannot honour it says so rather than silently swapping. Absent means the raiser has no suggestion and the dispatcher's own defaults apply, exactly as it read before this field existed; every demand file written without it remains valid.",
         examples=[{'model': 'claude-opus-5-5', 'effort': 'high'}],
         title='DemandDispatch',
+    )
+    on_close: OnClose | None = Field(
+        None,
+        alias='on-close',
+        description="Optional (v0.104.0). `agent`: the origin asks that an agent does the follow-up in the origin's repository before the demand is filed, that is, moved to `demands/archive/`. Write it only when there is work for an agent once the demand is approved. Absent means plain filing: after the approval the file is moved and committed by plain code, and no agent reads 'What we do once closed'. A note to a person belongs in the markdown body, not in this field. Every demand file written without it remains valid.",
     )

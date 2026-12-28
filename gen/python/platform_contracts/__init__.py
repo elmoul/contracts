@@ -31,6 +31,8 @@ from platform_contracts.factory import (
     release_record,
 )
 from platform_contracts.agent_runner import (
+    runner_demand_filing_request,
+    runner_demand_filing_result,
     runner_dispatch_request,
     runner_dispatch_reservation,
     runner_run_record,
@@ -174,6 +176,8 @@ __all__ = [
     "factory_app_conception",
     "factory_app_conception_approval",
     "release_record",
+    "runner_demand_filing_request",
+    "runner_demand_filing_result",
     "runner_dispatch_request",
     "runner_dispatch_reservation",
     "runner_run_record",

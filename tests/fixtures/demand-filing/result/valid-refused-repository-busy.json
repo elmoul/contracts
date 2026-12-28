@@ -1,0 +1,5 @@
+{
+  "outcome": "refused",
+  "reason": "repository-busy",
+  "message": "A run is live in conventions; ask again when it has ended."
+}

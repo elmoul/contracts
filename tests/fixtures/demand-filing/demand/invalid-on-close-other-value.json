@@ -1,0 +1,15 @@
+{
+  "id": "factory-20261228-contracts-example",
+  "date": "2026-12-28",
+  "from": "factory",
+  "to": [
+    "contracts"
+  ],
+  "capability": "An example of a demand",
+  "acceptance-criteria": [
+    "The example validates"
+  ],
+  "needs-owner": false,
+  "status": "open",
+  "on-close": "plain"
+}

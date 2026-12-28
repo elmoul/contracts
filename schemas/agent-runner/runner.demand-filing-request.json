@@ -1,0 +1,50 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://platform/contracts/agent-runner/runner.demand-filing-request",
+  "title": "RunnerDemandFilingRequest",
+  "description": "Asks `agent-runner` to file one approved demand by plain code, without an agent: move `demands/<file>` to `demands/archive/<file>` in the origin's repository, set `status: archived` in it, and commit these two paths. The answer is `runner.demand-filing-result`.\n\nWhether and when a demand may be filed is decided by the one who asks (`demand-coordinator`: the approval, the owner's time to take it back, `on-close` on the demand). `agent-runner` checks only that it can be done safely.\n\nAsking twice is safe: a demand that is filed already answers `already-filed`. So a request whose answer was lost may be sent again as it was.",
+  "type": "object",
+  "required": [
+    "repo",
+    "demandId",
+    "file",
+    "requestedBy"
+  ],
+  "additionalProperties": false,
+  "properties": {
+    "repo": {
+      "type": "string",
+      "pattern": "^[a-z][a-z0-9-]+$",
+      "description": "Functional name (D002) of the repository that holds the demand file: the demand's origin (`from`), not its target. It must be on the runner's own list.",
+      "examples": [
+        "conventions"
+      ]
+    },
+    "demandId": {
+      "type": "string",
+      "pattern": "^[a-z][a-z0-9-]+-\\d{8}-[a-z0-9-]+$",
+      "description": "The demand to file, same shape as `id` in `demand.json`. The file must hold this id, else the filing is refused.",
+      "examples": [
+        "conventions-20261228-contracts-filing-without-an-agent"
+      ]
+    },
+    "file": {
+      "type": "string",
+      "pattern": "^[A-Za-z0-9][A-Za-z0-9._-]*\\.md$",
+      "maxLength": 255,
+      "description": "The name of the demand's file in `demands/`, without a folder: no slash, no backslash, and not starting with a dot, so it cannot lead out of `demands/`. The runner still checks the path it makes of it.",
+      "examples": [
+        "2026-12-28-contracts-filing-without-an-agent.md"
+      ]
+    },
+    "requestedBy": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 100,
+      "description": "Who asks: the functional name of the service, or `owner`. For the log only; it gives no right. The route's credential does that.",
+      "examples": [
+        "demand-coordinator"
+      ]
+    }
+  }
+}

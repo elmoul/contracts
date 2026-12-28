@@ -106,6 +106,11 @@
           "effort": "high"
         }
       ]
+    },
+    "on-close": {
+      "type": "string",
+      "enum": ["agent"],
+      "description": "Optional (v0.104.0). `agent`: the origin asks that an agent does the follow-up in the origin's repository before the demand is filed, that is, moved to `demands/archive/`. Write it only when there is work for an agent once the demand is approved. Absent means plain filing: after the approval the file is moved and committed by plain code, and no agent reads 'What we do once closed'. A note to a person belongs in the markdown body, not in this field. Every demand file written without it remains valid."
     }
   },
   "additionalProperties": false

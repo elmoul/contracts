@@ -1,0 +1,5 @@
+{
+  "outcome": "refused",
+  "reason": "no-branch-checked-out",
+  "message": "conventions is on a commit, not on a branch."
+}

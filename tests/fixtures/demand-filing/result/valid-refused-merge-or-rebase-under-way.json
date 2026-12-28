@@ -1,0 +1,5 @@
+{
+  "outcome": "refused",
+  "reason": "merge-or-rebase-under-way",
+  "message": "A rebase is not finished in conventions."
+}

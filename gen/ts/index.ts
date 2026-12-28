@@ -67,6 +67,9 @@ export type { DeliveryDefectTaskRequest } from "./delivery-defect-task-request";
 export type { DeliveryDefectTask } from "./delivery-defect-task";
 export type { AppDeploymentIdentity } from "./deployment-identity";
 export type { RunnerDispatchRequest } from "./runner-dispatch-request";
+// Filing a demand without an agent (v0.104.0, demand conventions-20261228-contracts-filing-without-an-agent).
+export type { RunnerDemandFilingRequest } from "./runner-demand-filing-request";
+export type { RunnerDemandFilingResult } from "./runner-demand-filing-result";
 export type { RunnerRunRecord, RunnerRunWorkspace, RunnerRunFallback, RunnerUsageSegment, RunnerRunPreparation, RunnerRunLimit } from "./runner-run-record";
 // Only the reservation itself is re-exported here. Its `run` property `$ref`s
 // runner.run-record.json, which json-schema-to-typescript resolves by INLINING a

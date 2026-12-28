@@ -15,6 +15,16 @@ Fixes/clarifications bump patch.
 
 ## [Unreleased]
 
+## v0.104.0 - 2026-12-28
+
+**An approved demand can be filed without an agent: the shapes** (version 0.104.0). Fulfils demand `conventions-20261228-contracts-filing-without-an-agent`. Java, TypeScript and Python versions at 0.104.0. Additive (minor).
+
+- **Added** `agent-runner/runner.demand-filing-request`: `repo`, `demandId`, `file` (a bare name ending in `.md`, no folder) and `requestedBy`. All required.
+- **Added** `agent-runner/runner.demand-filing-result`: `outcome` is `filed` with the full `commit`, `already-filed`, or `refused` with a `reason` and a `message` of one sentence. Reasons: `repository-busy` (the only one that passes by itself: ask again later), `demand-file-missing`, `demand-id-mismatch`, `uncommitted-changes`, `merge-or-rebase-under-way`, `no-branch-checked-out`, `repository-not-listed`, `archive-file-exists`, `commit-failed`.
+- **Added** `demand-coordinator/demand`: optional `on-close`, with the only value `agent`: an agent does the follow-up before the demand is filed. Absent means plain filing. Every demand file valid before stays valid.
+- **Bindings:** Java `io.platform.contracts.agentrunner.RunnerDemandFilingRequest` and `RunnerDemandFilingResult`, `Demand.getOnClose()`; TypeScript `RunnerDemandFilingRequest`, `RunnerDemandFilingResult`; Python `runner_demand_filing_request`, `runner_demand_filing_result`. Which of `commit`, `reason` and `message` is there is an `if/then`, which the generated types do not hold: check it in code. The Java `Demand` constructor with all arguments has one more.
+- **Order:** the demand is a closed shape, so a reader on an older pin refuses a demand file that has `on-close`. demand-coordinator re-pins and is rebuilt before any repository writes the field.
+
 ## v0.103.0 — 2026-12-27
 
 **The answer of treasury's kill-switch status has a schema** (version 0.103.0). Fulfils demand `ai-gateway-20261227-contracts-kill-switch-status`. Java, TypeScript and Python versions at 0.103.0. Additive (minor).

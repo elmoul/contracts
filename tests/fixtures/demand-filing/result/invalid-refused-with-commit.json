@@ -1,0 +1,6 @@
+{
+  "outcome": "refused",
+  "reason": "repository-busy",
+  "message": "A run is live in conventions; ask again when it has ended.",
+  "commit": "7d1f0c52b9ae46830c5de1f7a2b8c94e6035fd1a"
+}

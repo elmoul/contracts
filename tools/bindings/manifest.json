@@ -372,6 +372,13 @@
     "release-record.ts": {
       "schema": "schemas/factory/release.record.json"
     },
+    "runner-demand-filing-request.ts": {
+      "schema": "schemas/agent-runner/runner.demand-filing-request.json"
+    },
+    "runner-demand-filing-result.ts": {
+      "schema": "schemas/agent-runner/runner.demand-filing-result.json",
+      "stripRules": true
+    },
     "runner-dispatch-request.ts": {
       "schema": "schemas/agent-runner/runner.dispatch-request.json",
       "stripRules": true
@@ -527,6 +534,13 @@
     },
     "agent_runner/questions_send_result.py": {
       "schema": "schemas/agent-runner/questions.send-result.json"
+    },
+    "agent_runner/runner_demand_filing_request.py": {
+      "schema": "schemas/agent-runner/runner.demand-filing-request.json"
+    },
+    "agent_runner/runner_demand_filing_result.py": {
+      "schema": "schemas/agent-runner/runner.demand-filing-result.json",
+      "stripRules": true
     },
     "agent_runner/runner_dispatch_request.py": {
       "schema": "schemas/agent-runner/runner.dispatch-request.json",

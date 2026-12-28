@@ -1,0 +1,5 @@
+{
+  "outcome": "refused",
+  "reason": "demand-file-missing",
+  "message": "The file is neither in demands/ nor filed in demands/archive/."
+}

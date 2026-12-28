@@ -1,0 +1,5 @@
+{
+  "outcome": "refused",
+  "reason": "archive-file-exists",
+  "message": "demands/archive/ holds a file of this name already."
+}

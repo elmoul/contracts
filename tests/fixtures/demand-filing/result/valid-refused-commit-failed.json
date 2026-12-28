@@ -1,0 +1,5 @@
+{
+  "outcome": "refused",
+  "reason": "commit-failed",
+  "message": "A hook refused the commit; the two paths were put back."
+}

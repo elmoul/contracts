@@ -48,6 +48,8 @@ export type { DeliveryDefectTaskRequest } from "./delivery-defect-task-request";
 export type { DeliveryDefectTask } from "./delivery-defect-task";
 export type { AppDeploymentIdentity } from "./deployment-identity";
 export type { RunnerDispatchRequest } from "./runner-dispatch-request";
+export type { RunnerDemandFilingRequest } from "./runner-demand-filing-request";
+export type { RunnerDemandFilingResult } from "./runner-demand-filing-result";
 export type { RunnerRunRecord, RunnerRunWorkspace, RunnerRunFallback, RunnerUsageSegment, RunnerRunPreparation, RunnerRunLimit } from "./runner-run-record";
 export type { RunnerDispatchReservation } from "./runner-dispatch-reservation";
 export type { BrainCliResult } from "./brain-cli-result";

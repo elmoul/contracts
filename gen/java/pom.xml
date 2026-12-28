@@ -6,7 +6,7 @@
 
     <groupId>io.platform</groupId>
     <artifactId>contracts</artifactId>
-    <version>0.103.0</version>
+    <version>0.104.0</version>
     <packaging>jar</packaging>
 
     <name>platform-contracts</name>
@@ -266,6 +266,8 @@
                                 <sourcePath>${project.basedir}/../../schemas/agent-runner/parked.run-result.json</sourcePath>
                                 <sourcePath>${project.basedir}/../../schemas/agent-runner/parked.condition-event.json</sourcePath>
                                 <sourcePath>${project.basedir}/../../schemas/agent-runner/parked.resume-request.json</sourcePath>
+                                <sourcePath>${project.basedir}/../../schemas/agent-runner/runner.demand-filing-request.json</sourcePath>
+                                <sourcePath>${project.basedir}/../../schemas/agent-runner/runner.demand-filing-result.json</sourcePath>
                             </sourcePaths>
                             <targetPackage>io.platform.contracts.agentrunner</targetPackage>
                             <outputDirectory>${project.basedir}/target/generated-sources/jsonschema2pojo</outputDirectory>
