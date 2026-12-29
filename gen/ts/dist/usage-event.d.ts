@@ -43,4 +43,16 @@ export interface UsageEvent {
      * ISO-8601 timestamp of when the AI call completed
      */
     timestamp: string;
+    /**
+     * The agent-runner run that made the call (`runner.run-record.id`). Absent when no agent run made it, or when the sender does not know the run. A reader that does not know this field loses nothing it had.
+     */
+    runId?: string;
+    /**
+     * Input tokens the provider stored in this call, to be read again later. They are not part of `tokensIn`. Absent means not reported, which is not the same as 0. A reader that does not know this field loses nothing it had: `tokensIn` keeps its meaning.
+     */
+    cacheWriteTokens?: number;
+    /**
+     * Input tokens stored by an earlier call and read again in this one. They are not part of `tokensIn`. Absent means not reported, which is not the same as 0. A reader that does not know this field loses nothing it had: `tokensIn` keeps its meaning.
+     */
+    cacheReadTokens?: number;
 }

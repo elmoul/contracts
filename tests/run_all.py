@@ -56,6 +56,7 @@ VALIDATORS = [
     "validate_observe.py",
     "validate_conception.py",
     "validate_treasury.py",
+    "validate_usage_event.py",
     "validate_bindings.py",
     "check_state_event_sync.py",
 ]

@@ -15,6 +15,14 @@ Fixes/clarifications bump patch.
 
 ## [Unreleased]
 
+## v0.105.0 - 2026-12-29
+
+**A usage event can say its agent run and the text that was kept** (version 0.105.0). Fulfils demand `conventions-20261229-contracts-usage-event-says-the-run-and-the-kept-text`. Java, TypeScript and Python versions at 0.105.0. Additive (minor).
+
+- **Added** `app/usage.event`: optional `runId` (the agent-runner run that made the call), `cacheWriteTokens` and `cacheReadTokens` (whole numbers, 0 or more). The two counts are not part of `tokensIn`, which keeps its meaning. Absent means not reported, not 0. Every event valid before stays valid.
+- **Java:** the `UsageEvent` constructor with all arguments has three more, at the end: `runId`, `cacheWriteTokens`, `cacheReadTokens`. Code that calls it does not compile after a re-pin until they are added; pass `null` for what is not known. Unset fields are not written. The class does not refuse a negative number, as for `tokensIn`; the schema and the Python binding do.
+- **Order:** the event is a closed shape, so a reader that checks strictly on an older pin refuses an event with the new fields. treasury, the only reader today, does not check strictly: it takes such an event and drops the three fields. It re-pins to use them.
+
 ## v0.104.0 - 2026-12-28
 
 **An approved demand can be filed without an agent: the shapes** (version 0.104.0). Fulfils demand `conventions-20261228-contracts-filing-without-an-agent`. Java, TypeScript and Python versions at 0.104.0. Additive (minor).
