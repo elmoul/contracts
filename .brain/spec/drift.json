@@ -1,34 +1,34 @@
 [
   {
-    "id": "planned-now-built-9cd6d982",
+    "id": "planned-now-built-6d36f46b",
     "kind": "planned-now-built",
-    "summary": "Section 8 lists CI regeneration of the bindings with a diff check against gen/ as planned. verify.yml now runs tools/bindings/bindings.py check for the TypeScript and Python bindings, including dist/. The check as described does not cover Java.",
+    "summary": "Section 8 lists `work.changed` in `state.event` as planned and blocked by a `contracts` demand. v0.106.0 added it, with Java classes `WorkChangedEvent` and `WorkChangedPayload`.",
     "file": "CHANGELOG.md",
-    "line": null,
+    "line": 22,
     "contractSection": "8"
   },
   {
-    "id": "code-vs-contract-ef93d3df",
+    "id": "code-vs-contract-c1e91ac4",
     "kind": "code-vs-contract",
-    "summary": "Section 3 says the no-hand-edit rule for gen/ is checked by review only and that nothing compares gen/ with a fresh regeneration. The verify run now compares the TypeScript and Python bindings with what the generators give.",
+    "summary": "Section 3 says nothing compares `gen/` with a fresh regeneration. `tools/bindings/bindings.py check` compares the TypeScript and Python files with `schemas/`, as README.md documents. Whether CI runs it (the section 8 item) could not be confirmed, because the content of `verify.yml` was not among the sources read.",
     "file": "tools/bindings/bindings.py",
     "line": null,
     "contractSection": "3"
   },
   {
-    "id": "code-vs-contract-2a2388d0",
+    "id": "code-vs-contract-231fdac9",
     "kind": "code-vs-contract",
-    "summary": "The section 4 family table has no treasury family, but the schema treasury/kill-switch.status, with its bindings, was released in v0.103.0.",
-    "file": "CHANGELOG.md",
-    "line": null,
-    "contractSection": "4"
-  },
-  {
-    "id": "code-vs-contract-200811e9",
-    "kind": "code-vs-contract",
-    "summary": "Section 6 says build tool versions are locked in gen/java/pom.xml, openapitools.json and gen/ts/package.json. The TypeScript and Python generator versions are now pinned under tools/bindings/ (package.json, requirements.txt).",
+    "summary": "Section 6 says build tool versions are locked in `gen/java/pom.xml`, `openapitools.json` and `gen/ts/package.json`. The TypeScript and Python generators are pinned in `tools/bindings/package.json` and `tools/bindings/requirements.txt`; `gen/ts/package.json` lists only `typescript`.",
     "file": "tools/bindings/package.json",
     "line": null,
     "contractSection": "6"
+  },
+  {
+    "id": "code-vs-contract-8d879d44",
+    "kind": "code-vs-contract",
+    "summary": "The section 4 interface table has no family or contract id for `treasury/kill-switch.status`, which v0.103.0 added.",
+    "file": "CHANGELOG.md",
+    "line": null,
+    "contractSection": "4"
   }
 ]
