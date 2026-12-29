@@ -19,7 +19,8 @@ export type StateEvent =
   | AgentRunEvent
   | DesignMissionEvent
   | DesignSystemEvent
-  | AppMissionEvent;
+  | AppMissionEvent
+  | WorkChangedEvent;
 /**
  * Which wall the event was produced on (D011). Optional — absent means host, preserving compatibility with producers that predate this field.
  */
@@ -452,4 +453,50 @@ export interface AppMissionPayload {
    * The wave this gate outcome was recorded on, for the one gate that repeats per wave (`wave-review`). Absent for the gates that occur once.
    */
   gateWave?: number;
+}
+export interface WorkChangedEvent {
+  type: "work.changed";
+  /**
+   * ISO-8601 timestamp when the event was produced
+   */
+  timestamp: string;
+  payload: WorkChangedPayload;
+  origin?: Origin;
+}
+/**
+ * A change in one piece of work: a demand, a Factory task or a rebuild. Sent by demand-coordinator, factory and launcher. All fields are operational: never a secret, a setting value or free text from a client.
+ */
+export interface WorkChangedPayload {
+  /**
+   * The functional name of the sender.
+   */
+  source: "demand-coordinator" | "factory" | "launcher";
+  /**
+   * What sort of work this is.
+   */
+  kind: "demand" | "task" | "rebuild";
+  /**
+   * The demand id, the task code, or the component name.
+   */
+  id: string;
+  /**
+   * The sender's own word for where it stands now, lower case with hyphens.
+   */
+  state: string;
+  /**
+   * `owner` means it waits for a decision or an act of the owner.
+   */
+  attention: "none" | "owner" | "blocked" | "failed";
+  /**
+   * True when nothing more will happen to it.
+   */
+  ended: boolean;
+  /**
+   * The repository it is about.
+   */
+  repo?: string;
+  /**
+   * The plain title the console already shows.
+   */
+  title?: string;
 }

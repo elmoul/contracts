@@ -14,7 +14,8 @@
     { "$ref": "#/definitions/AgentRunEvent" },
     { "$ref": "#/definitions/DesignMissionEvent" },
     { "$ref": "#/definitions/DesignSystemEvent" },
-    { "$ref": "#/definitions/AppMissionEvent" }
+    { "$ref": "#/definitions/AppMissionEvent" },
+    { "$ref": "#/definitions/WorkChangedEvent" }
   ],
   "definitions": {
     "ComponentHealthEvent": {
@@ -632,6 +633,72 @@
           "type": "integer",
           "minimum": 0,
           "description": "The wave this gate outcome was recorded on, for the one gate that repeats per wave (`wave-review`). Absent for the gates that occur once."
+        }
+      }
+    },
+    "WorkChangedEvent": {
+      "title": "WorkChangedEvent",
+      "type": "object",
+      "required": ["type", "timestamp", "payload"],
+      "additionalProperties": false,
+      "properties": {
+        "type": { "const": "work.changed" },
+        "timestamp": {
+          "type": "string",
+          "format": "date-time",
+          "description": "ISO-8601 timestamp when the event was produced"
+        },
+        "payload": { "$ref": "#/definitions/WorkChangedPayload" },
+        "origin": { "$ref": "#/definitions/Origin" }
+      }
+    },
+    "WorkChangedPayload": {
+      "title": "WorkChangedPayload",
+      "description": "A change in one piece of work: a demand, a Factory task or a rebuild. Sent by demand-coordinator, factory and launcher. All fields are operational: never a secret, a setting value or free text from a client.",
+      "type": "object",
+      "required": ["source", "kind", "id", "state", "attention", "ended"],
+      "additionalProperties": false,
+      "properties": {
+        "source": {
+          "type": "string",
+          "enum": ["demand-coordinator", "factory", "launcher"],
+          "description": "The functional name of the sender."
+        },
+        "kind": {
+          "type": "string",
+          "enum": ["demand", "task", "rebuild"],
+          "description": "What sort of work this is."
+        },
+        "id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 200,
+          "description": "The demand id, the task code, or the component name."
+        },
+        "state": {
+          "type": "string",
+          "maxLength": 60,
+          "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$",
+          "description": "The sender's own word for where it stands now, lower case with hyphens."
+        },
+        "attention": {
+          "type": "string",
+          "enum": ["none", "owner", "blocked", "failed"],
+          "description": "`owner` means it waits for a decision or an act of the owner."
+        },
+        "ended": {
+          "type": "boolean",
+          "description": "True when nothing more will happen to it."
+        },
+        "repo": {
+          "type": "string",
+          "minLength": 1,
+          "description": "The repository it is about."
+        },
+        "title": {
+          "type": "string",
+          "maxLength": 200,
+          "description": "The plain title the console already shows."
         }
       }
     }

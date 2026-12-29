@@ -656,6 +656,69 @@ components:
             repeats per wave (`wave-review`). Absent for the gates that occur once.
       additionalProperties: false
 
+    WorkChangedEvent:
+      type: object
+      x-class-extra-annotation: "@com.fasterxml.jackson.annotation.JsonInclude(com.fasterxml.jackson.annotation.JsonInclude.Include.NON_NULL)"
+      required:
+        - type
+        - timestamp
+        - payload
+      properties:
+        type:
+          type: string
+          enum: ["work.changed"]
+          description: Discriminator value, always "work.changed"
+        timestamp:
+          type: string
+          format: date-time
+          description: ISO-8601 timestamp when the event was produced
+        payload:
+          $ref: "#/components/schemas/WorkChangedPayload"
+        origin:
+          $ref: "#/components/schemas/Origin"
+      additionalProperties: false
+
+    WorkChangedPayload:
+      type: object
+      x-class-extra-annotation: "@com.fasterxml.jackson.annotation.JsonInclude(com.fasterxml.jackson.annotation.JsonInclude.Include.NON_NULL)"
+      description: "A change in one piece of work: a demand, a Factory task or a rebuild. Sent by demand-coordinator, factory and launcher. All fields are operational: never a secret, a setting value or free text from a client."
+      required: ["source", "kind", "id", "state", "attention", "ended"]
+      properties:
+        source:
+          type: "string"
+          enum: ["demand-coordinator", "factory", "launcher"]
+          description: "The functional name of the sender."
+        kind:
+          type: "string"
+          enum: ["demand", "task", "rebuild"]
+          description: "What sort of work this is."
+        id:
+          type: "string"
+          minLength: 1
+          maxLength: 200
+          description: "The demand id, the task code, or the component name."
+        state:
+          type: "string"
+          maxLength: 60
+          pattern: "^[a-z0-9]+(-[a-z0-9]+)*$"
+          description: "The sender's own word for where it stands now, lower case with hyphens."
+        attention:
+          type: "string"
+          enum: ["none", "owner", "blocked", "failed"]
+          description: "`owner` means it waits for a decision or an act of the owner."
+        ended:
+          type: "boolean"
+          description: "True when nothing more will happen to it."
+        repo:
+          type: "string"
+          minLength: 1
+          description: "The repository it is about."
+        title:
+          type: "string"
+          maxLength: 200
+          description: "The plain title the console already shows."
+      additionalProperties: false
+
     Origin:
       type: string
       enum: ["host", "hub"]

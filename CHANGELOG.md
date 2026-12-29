@@ -15,6 +15,16 @@ Fixes/clarifications bump patch.
 
 ## [Unreleased]
 
+## v0.106.0 - 2026-12-29
+
+**`state.event` can say that a piece of work changed** (version 0.106.0). Fulfils demand `conventions-20261229-contracts-work-changed-event`. Java, TypeScript and Python versions at 0.106.0. Additive (minor).
+
+- **Added** `state-feed/state.event` type `work.changed`: a demand, a Factory task or a rebuild changed, so a reader can be woken instead of asking again. Payload: `source`, `kind`, `id`, `state`, `attention`, `ended` (required), `repo` and `title` (optional). Closed.
+- **Who may send it:** `demand-coordinator`, `factory` and `launcher`, which `source` names. All fields are operational: never a secret, a setting value or free text from a client.
+- The other eleven types are unchanged, and every event valid before stays valid.
+- **Java:** `WorkChangedEvent` and `WorkChangedPayload`. The classes refuse an unknown `source`, `kind` or `attention`; they do not check `maxLength` or the pattern of `state`. Validate against the schema where that matters. An unset `repo`, `title` or `origin` is not written (the older state event classes write `null`).
+- **Order:** a reader on an older pin does not know the type. state-feed re-pins before any producer sends it.
+
 ## v0.105.0 - 2026-12-29
 
 **A usage event can say its agent run and the text that was kept** (version 0.105.0). Fulfils demand `conventions-20261229-contracts-usage-event-says-the-run-and-the-kept-text`. Java, TypeScript and Python versions at 0.105.0. Additive (minor).

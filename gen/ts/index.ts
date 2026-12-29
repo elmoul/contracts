@@ -25,6 +25,7 @@ export type {
   DesignMissionEvent, DesignMissionPayload,
   DesignSystemEvent, DesignSystemPayload,
   AppMissionEvent, AppMissionPayload,
+  WorkChangedEvent, WorkChangedPayload,
 } from "./state-event";
 export type { HexagonDescriptor } from "./hexagon-descriptor";
 export type { HexagonCommands } from "./hexagon-commands";

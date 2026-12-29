@@ -656,6 +656,47 @@ def expect_invalid(schema: dict, doc: dict, label: str) -> None:
     print(f"PASS  {label} (rejected: {errors[0].message})")
 
 
+def work_changed(**overrides) -> dict:
+    payload = {
+        "source": "factory",
+        "kind": "task",
+        "id": "TASK-12",
+        "state": "waiting-for-review",
+        "attention": "owner",
+        "ended": False,
+    }
+    payload.update(overrides)
+    return {"type": "work.changed", "timestamp": "2026-12-29T12:00:00Z", "payload": payload}
+
+
+def check_work_changed(schema: dict) -> None:
+    fixtures = ROOT / "tests" / "fixtures" / "state-event"
+    for kind in ("demand", "task", "rebuild"):
+        doc = json.loads((fixtures / f"work-changed-{kind}.json").read_text(encoding="utf-8"))
+        assert doc["payload"]["kind"] == kind
+        expect_valid(schema, doc, f"work.changed: {kind} fixture")
+    expect_valid(schema, {**work_changed(), "origin": "host"}, "work.changed: with origin")
+    expect_valid(schema, work_changed(id="i" * 200, state="s" * 60, title="t" * 200), "work.changed: longest id, state and title")
+    for field in ("source", "kind", "id", "state", "attention", "ended"):
+        doc = work_changed()
+        del doc["payload"][field]
+        expect_invalid(schema, doc, f"work.changed: missing {field} (known-bad)")
+    for label, overrides in {
+        "unknown source": {"source": "state-feed"},
+        "unknown kind": {"kind": "run"},
+        "unknown attention": {"attention": "urgent"},
+        "unknown field": {"note": "x"},
+        "too long title": {"title": "t" * 201},
+        "too long id": {"id": "i" * 201},
+        "empty id": {"id": ""},
+        "too long state": {"state": "s" * 61},
+        "state not lower case with hyphens": {"state": "In Review"},
+        "ended not a boolean": {"ended": "no"},
+        "empty repo": {"repo": ""},
+    }.items():
+        expect_invalid(schema, work_changed(**overrides), f"work.changed: {label} (known-bad)")
+
+
 def main() -> int:
     schema = load_state_event_schema()
 
@@ -714,6 +755,7 @@ def main() -> int:
     expect_valid(schema, GOOD_CI_RUN_WITH_HEAD_SHA, "ci.run: known-good event with 40-hex headSha (additive, v0.34.0)")
     expect_invalid(schema, BAD_CI_RUN_HEAD_SHA_SHORT, "ci.run: abbreviated headSha (known-bad)")
     expect_invalid(schema, BAD_CI_RUN_HEAD_SHA_UPPERCASE, "ci.run: uppercase headSha (known-bad)")
+    check_work_changed(schema)
     return 0
 
 

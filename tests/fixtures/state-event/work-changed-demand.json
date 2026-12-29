@@ -1,0 +1,14 @@
+{
+  "type": "work.changed",
+  "timestamp": "2026-12-29T12:00:00Z",
+  "payload": {
+    "source": "demand-coordinator",
+    "kind": "demand",
+    "id": "conventions-20261229-contracts-work-changed-event",
+    "state": "done",
+    "attention": "none",
+    "ended": true,
+    "repo": "contracts",
+    "title": "An event for a change in a piece of work"
+  }
+}
