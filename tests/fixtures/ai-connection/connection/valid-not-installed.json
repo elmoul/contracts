@@ -1,0 +1,18 @@
+{
+  "id": "gemini",
+  "runtime": "gemini",
+  "program": {
+    "name": "gemini",
+    "installed": false,
+    "version": null
+  },
+  "state": "not-installed",
+  "reason": "The program is not installed.",
+  "plan": null,
+  "endsAt": null,
+  "endsEarliestAt": null,
+  "checkedAt": "2026-12-30T10:00:00Z",
+  "models": null,
+  "usage": null,
+  "signInWays": []
+}

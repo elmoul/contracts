@@ -1,0 +1,149 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://platform/contracts/agent-runner/ai.connection",
+  "title": "AiConnection",
+  "description": "`agent-runner`'s view of one connection to an AI provider by subscription: whether the provider's program is there, whether it is signed in, what it offers and how much of the plan is used.\n\nEvery key is always there; what is not known is null. It never carries a token, a key or a mail address.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "id",
+    "runtime",
+    "program",
+    "state",
+    "reason",
+    "plan",
+    "endsAt",
+    "endsEarliestAt",
+    "checkedAt",
+    "models",
+    "usage",
+    "signInWays"
+  ],
+  "properties": {
+    "id": {
+      "type": "string",
+      "enum": ["claude", "chatgpt", "gemini"],
+      "description": "The provider connection."
+    },
+    "runtime": {
+      "type": "string",
+      "minLength": 1,
+      "description": "The name of the runtime that uses this connection, as on `GET /runtimes`."
+    },
+    "program": {
+      "type": "object",
+      "title": "AiProgram",
+      "description": "The provider's program on the machine that runs agents.",
+      "additionalProperties": false,
+      "required": ["name", "installed", "version"],
+      "properties": {
+        "name": {
+          "type": "string",
+          "minLength": 1
+        },
+        "installed": {
+          "type": "boolean"
+        },
+        "version": {
+          "type": ["string", "null"],
+          "description": "Null when the program is not installed or does not say."
+        }
+      }
+    },
+    "state": {
+      "type": "string",
+      "enum": ["connected", "ending", "signed-out", "not-installed", "unknown"],
+      "description": "`connected`: signed in. `ending`: signed in, and the sign-in ends soon. `signed-out`: not signed in. `not-installed`: the program is not there. `unknown`: it could not be checked; this is not `signed-out`."
+    },
+    "reason": {
+      "type": ["string", "null"],
+      "description": "Why the state is what it is, in one plain sentence for a person. No secrets, and no output of the program as it is."
+    },
+    "plan": {
+      "type": ["string", "null"],
+      "description": "The name of the subscription plan, as the provider says it."
+    },
+    "endsAt": {
+      "type": ["string", "null"],
+      "format": "date-time",
+      "description": "When the sign-in ends, when that is known."
+    },
+    "endsEarliestAt": {
+      "type": ["string", "null"],
+      "format": "date-time",
+      "description": "The earliest the sign-in may end, when only a range is known."
+    },
+    "checkedAt": {
+      "type": "string",
+      "format": "date-time",
+      "description": "When this was last checked."
+    },
+    "models": {
+      "type": ["array", "null"],
+      "description": "The models the connection offers. Null when they could not be read; an empty list means it offers none.",
+      "items": {
+        "type": "object",
+        "title": "AiModel",
+        "additionalProperties": false,
+        "required": ["id", "label", "efforts", "defaultEffort", "isDefault"],
+        "properties": {
+          "id": {
+            "type": "string",
+            "minLength": 1
+          },
+          "label": {
+            "type": "string",
+            "minLength": 1
+          },
+          "efforts": {
+            "type": "array",
+            "description": "The effort levels the model takes; empty when it takes none.",
+            "items": {
+              "type": "string",
+              "minLength": 1
+            }
+          },
+          "defaultEffort": {
+            "type": ["string", "null"]
+          },
+          "isDefault": {
+            "type": "boolean"
+          }
+        }
+      }
+    },
+    "usage": {
+      "type": ["object", "null"],
+      "title": "AiUsage",
+      "description": "How much of the plan's limit is used. Null when it could not be read, never zeros.",
+      "additionalProperties": false,
+      "required": ["usedPercent", "windowMinutes", "resetsAt", "limitReached"],
+      "properties": {
+        "usedPercent": {
+          "type": "number",
+          "minimum": 0
+        },
+        "windowMinutes": {
+          "type": "integer",
+          "minimum": 1,
+          "description": "The length of the limit's window."
+        },
+        "resetsAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "limitReached": {
+          "type": "boolean"
+        }
+      }
+    },
+    "signInWays": {
+      "type": "array",
+      "description": "The ways a sign-in can be started: `this-pc`, on the machine that runs agents; `any-device`, from any device. Empty when none can.",
+      "items": {
+        "type": "string",
+        "enum": ["this-pc", "any-device"]
+      }
+    }
+  }
+}

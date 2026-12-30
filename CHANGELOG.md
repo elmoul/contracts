@@ -15,6 +15,17 @@ Fixes/clarifications bump patch.
 
 ## [Unreleased]
 
+## v0.107.0 - 2026-12-30
+
+**Shapes for a connection to an AI provider and for a sign-in in progress** (version 0.107.0). Fulfils demand `conventions-20261230-contracts-ai-connection`. Java, TypeScript and Python versions at 0.107.0. Additive (minor).
+
+- **Added** `agent-runner/ai.connection`: provider, runtime, program, state, plan, sign-in end, models, usage and the ways to sign in. Closed.
+- **Added** `agent-runner/ai.sign-in`, `agent-runner/ai.sign-in-request` (`way`) and `agent-runner/ai.sign-in-code` (`code`, 1 to 2000 characters). All closed.
+- No field for a token, a key or a mail address. `url`, `userCode` and `code` are never logged and never stored.
+- Every key of `ai.connection` and `ai.sign-in` is required; what is not known is null. The schemas do not tie `state` to other fields.
+- **Java:** `AiConnection`, `AiProgram`, `AiModel`, `AiUsage`, `AiSignIn`, `AiSignInRequest`, `AiSignInCode` in `io.platform.contracts.agentrunner`. A null is written as `null`, not left out. Jackson needs `JavaTimeModule` with timestamps off.
+- No existing schema changed.
+
 ## v0.106.0 - 2026-12-29
 
 **`state.event` can say that a piece of work changed** (version 0.106.0). Fulfils demand `conventions-20261229-contracts-work-changed-event`. Java, TypeScript and Python versions at 0.106.0. Additive (minor).

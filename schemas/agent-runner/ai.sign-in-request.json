@@ -1,0 +1,16 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://platform/contracts/agent-runner/ai.sign-in-request",
+  "title": "AiSignInRequest",
+  "description": "What is sent to `agent-runner` to start a sign-in to an AI provider.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["way"],
+  "properties": {
+    "way": {
+      "type": "string",
+      "enum": ["this-pc", "any-device"],
+      "description": "One of the connection's `signInWays`."
+    }
+  }
+}

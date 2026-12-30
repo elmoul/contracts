@@ -6,7 +6,7 @@
 
     <groupId>io.platform</groupId>
     <artifactId>contracts</artifactId>
-    <version>0.106.0</version>
+    <version>0.107.0</version>
     <packaging>jar</packaging>
 
     <name>platform-contracts</name>
@@ -253,6 +253,31 @@
                             <useTitleAsClassname>true</useTitleAsClassname>
                             <dateTimeType>java.time.OffsetDateTime</dateTimeType>
                             <useJakartaValidation>true</useJakartaValidation>
+                        </configuration>
+                    </execution>
+                    <execution>
+                        <id>agent-runner-ai-connection</id>
+                        <goals>
+                            <goal>generate</goal>
+                        </goals>
+                        <configuration>
+                            <sourcePaths>
+                                <sourcePath>${project.basedir}/../../schemas/agent-runner/ai.connection.json</sourcePath>
+                                <sourcePath>${project.basedir}/../../schemas/agent-runner/ai.sign-in.json</sourcePath>
+                                <sourcePath>${project.basedir}/../../schemas/agent-runner/ai.sign-in-request.json</sourcePath>
+                                <sourcePath>${project.basedir}/../../schemas/agent-runner/ai.sign-in-code.json</sourcePath>
+                            </sourcePaths>
+                            <targetPackage>io.platform.contracts.agentrunner</targetPackage>
+                            <outputDirectory>${project.basedir}/target/generated-sources/jsonschema2pojo</outputDirectory>
+                            <annotationStyle>jackson2</annotationStyle>
+                            <includeAdditionalProperties>false</includeAdditionalProperties>
+                            <includeConstructors>true</includeConstructors>
+                            <generateBuilders>false</generateBuilders>
+                            <useTitleAsClassname>true</useTitleAsClassname>
+                            <dateTimeType>java.time.OffsetDateTime</dateTimeType>
+                            <useJakartaValidation>true</useJakartaValidation>
+                            <!-- every key of these shapes is required: a null is written, not left out -->
+                            <inclusionLevel>ALWAYS</inclusionLevel>
                         </configuration>
                     </execution>
                     <execution>

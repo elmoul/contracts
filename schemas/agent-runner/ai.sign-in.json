@@ -1,0 +1,66 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://platform/contracts/agent-runner/ai.sign-in",
+  "title": "AiSignIn",
+  "description": "One sign-in to an AI provider, while it is in progress and after it has ended.\n\nEvery key is always there; what is not known is null. It never carries a token, a key or a mail address.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "id",
+    "connection",
+    "way",
+    "state",
+    "url",
+    "userCode",
+    "takesCode",
+    "startedAt",
+    "endsAt",
+    "error"
+  ],
+  "properties": {
+    "id": {
+      "type": "string",
+      "minLength": 1,
+      "description": "The id of this sign-in."
+    },
+    "connection": {
+      "type": "string",
+      "enum": ["claude", "chatgpt", "gemini"],
+      "description": "The `id` of the `ai.connection` being signed in."
+    },
+    "way": {
+      "type": "string",
+      "enum": ["this-pc", "any-device"]
+    },
+    "state": {
+      "type": "string",
+      "enum": ["starting", "waiting", "succeeded", "failed", "cancelled", "expired"],
+      "description": "`starting`: the program is being started. `waiting`: it waits for the owner. The other four are ends."
+    },
+    "url": {
+      "type": ["string", "null"],
+      "description": "The provider's page the owner opens to sign in. Never logged, never stored."
+    },
+    "userCode": {
+      "type": ["string", "null"],
+      "description": "The code the owner types at the provider. Never logged, never stored."
+    },
+    "takesCode": {
+      "type": "boolean",
+      "description": "The provider gives a code to paste back, sent as `ai.sign-in-code`."
+    },
+    "startedAt": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "endsAt": {
+      "type": "string",
+      "format": "date-time",
+      "description": "When this sign-in attempt is given up if it has not succeeded."
+    },
+    "error": {
+      "type": ["string", "null"],
+      "description": "What went wrong, in one plain sentence for a person. No secrets, and no output of the program as it is."
+    }
+  }
+}

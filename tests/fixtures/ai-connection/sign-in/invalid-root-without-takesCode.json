@@ -1,0 +1,11 @@
+{
+  "id": "signin-1",
+  "connection": "claude",
+  "way": "any-device",
+  "state": "waiting",
+  "url": "https://provider.example/device",
+  "userCode": "ABCD-EFGH",
+  "startedAt": "2026-12-30T10:00:00Z",
+  "endsAt": "2026-12-30T10:15:00Z",
+  "error": null
+}

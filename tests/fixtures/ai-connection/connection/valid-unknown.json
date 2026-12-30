@@ -1,0 +1,21 @@
+{
+  "id": "claude",
+  "runtime": "claude",
+  "program": {
+    "name": "claude",
+    "installed": true,
+    "version": "2.0.0"
+  },
+  "state": "unknown",
+  "reason": "The program did not answer.",
+  "plan": null,
+  "endsAt": null,
+  "endsEarliestAt": null,
+  "checkedAt": "2026-12-30T10:00:00Z",
+  "models": null,
+  "usage": null,
+  "signInWays": [
+    "this-pc",
+    "any-device"
+  ]
+}

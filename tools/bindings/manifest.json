@@ -31,6 +31,18 @@
     "app-task-plan.ts": {
       "schema": "schemas/app-studio/app.task-plan.json"
     },
+    "ai-connection.ts": {
+      "schema": "schemas/agent-runner/ai.connection.json"
+    },
+    "ai-sign-in.ts": {
+      "schema": "schemas/agent-runner/ai.sign-in.json"
+    },
+    "ai-sign-in-request.ts": {
+      "schema": "schemas/agent-runner/ai.sign-in-request.json"
+    },
+    "ai-sign-in-code.ts": {
+      "schema": "schemas/agent-runner/ai.sign-in-code.json"
+    },
     "brain-candidate.ts": {
       "schema": "schemas/agent-runner/brain.candidate.json"
     },
@@ -442,6 +454,18 @@
     }
   },
   "python": {
+    "agent_runner/ai_connection.py": {
+      "schema": "schemas/agent-runner/ai.connection.json"
+    },
+    "agent_runner/ai_sign_in.py": {
+      "schema": "schemas/agent-runner/ai.sign-in.json"
+    },
+    "agent_runner/ai_sign_in_request.py": {
+      "schema": "schemas/agent-runner/ai.sign-in-request.json"
+    },
+    "agent_runner/ai_sign_in_code.py": {
+      "schema": "schemas/agent-runner/ai.sign-in-code.json"
+    },
     "agent_runner/brain_candidate.py": {
       "schema": "schemas/agent-runner/brain.candidate.json"
     },

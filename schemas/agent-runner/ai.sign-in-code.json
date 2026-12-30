@@ -1,0 +1,17 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://platform/contracts/agent-runner/ai.sign-in-code",
+  "title": "AiSignInCode",
+  "description": "The code the provider gave the owner, pasted back into a sign-in whose `takesCode` is true.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["code"],
+  "properties": {
+    "code": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 2000,
+      "description": "The code as the provider showed it. Never logged, never stored."
+    }
+  }
+}

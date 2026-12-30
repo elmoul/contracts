@@ -1,0 +1,12 @@
+{
+  "id": "signin-1",
+  "connection": "claude",
+  "way": "any-device",
+  "state": "other",
+  "url": "https://provider.example/device",
+  "userCode": "ABCD-EFGH",
+  "takesCode": false,
+  "startedAt": "2026-12-30T10:00:00Z",
+  "endsAt": "2026-12-30T10:15:00Z",
+  "error": null
+}

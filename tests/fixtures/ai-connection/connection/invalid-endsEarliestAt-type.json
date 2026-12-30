@@ -1,0 +1,44 @@
+{
+  "id": "claude",
+  "runtime": "claude",
+  "program": {
+    "name": "claude",
+    "installed": true,
+    "version": "2.0.0"
+  },
+  "state": "connected",
+  "reason": null,
+  "plan": "max",
+  "endsAt": "2027-01-05T00:00:00Z",
+  "endsEarliestAt": 5,
+  "checkedAt": "2026-12-30T10:00:00Z",
+  "models": [
+    {
+      "id": "model-a",
+      "label": "Model A",
+      "efforts": [
+        "low",
+        "high"
+      ],
+      "defaultEffort": "high",
+      "isDefault": true
+    },
+    {
+      "id": "model-b",
+      "label": "Model B",
+      "efforts": [],
+      "defaultEffort": null,
+      "isDefault": false
+    }
+  ],
+  "usage": {
+    "usedPercent": 41.5,
+    "windowMinutes": 300,
+    "resetsAt": "2026-12-30T10:00:00Z",
+    "limitReached": false
+  },
+  "signInWays": [
+    "this-pc",
+    "any-device"
+  ]
+}
