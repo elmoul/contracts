@@ -76,6 +76,9 @@ export type { AiConnection, AiProgram, AiModel, AiUsage } from "./ai-connection"
 export type { AiSignIn } from "./ai-sign-in";
 export type { AiSignInRequest } from "./ai-sign-in-request";
 export type { AiSignInCode } from "./ai-sign-in-code";
+// A test of one provider and one model (v0.108.0, demand conventions-20261230-contracts-ai-test-of-a-model).
+export type { AiTest } from "./ai-test";
+export type { AiTestRequest } from "./ai-test-request";
 export type { RunnerRunRecord, RunnerRunWorkspace, RunnerRunFallback, RunnerUsageSegment, RunnerRunPreparation, RunnerRunLimit } from "./runner-run-record";
 // Only the reservation itself is re-exported here. Its `run` property `$ref`s
 // runner.run-record.json, which json-schema-to-typescript resolves by INLINING a

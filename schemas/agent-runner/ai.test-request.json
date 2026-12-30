@@ -1,0 +1,27 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://platform/contracts/agent-runner/ai.test-request",
+  "title": "AiTestRequest",
+  "description": "What is sent to `agent-runner` to test one provider and one model with one message.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["model", "effort", "message"],
+  "properties": {
+    "model": {
+      "type": "string",
+      "minLength": 1,
+      "description": "The model to test: an `id` of `GET /runtimes`."
+    },
+    "effort": {
+      "type": ["string", "null"],
+      "minLength": 1,
+      "description": "The effort to ask for; null for none."
+    },
+    "message": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 2000,
+      "description": "The message sent to the model. Never logged, never stored."
+    }
+  }
+}

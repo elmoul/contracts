@@ -43,6 +43,13 @@
     "ai-sign-in-code.ts": {
       "schema": "schemas/agent-runner/ai.sign-in-code.json"
     },
+    "ai-test-request.ts": {
+      "schema": "schemas/agent-runner/ai.test-request.json"
+    },
+    "ai-test.ts": {
+      "schema": "schemas/agent-runner/ai.test.json",
+      "stripRules": true
+    },
     "brain-candidate.ts": {
       "schema": "schemas/agent-runner/brain.candidate.json"
     },
@@ -465,6 +472,13 @@
     },
     "agent_runner/ai_sign_in_code.py": {
       "schema": "schemas/agent-runner/ai.sign-in-code.json"
+    },
+    "agent_runner/ai_test_request.py": {
+      "schema": "schemas/agent-runner/ai.test-request.json"
+    },
+    "agent_runner/ai_test.py": {
+      "schema": "schemas/agent-runner/ai.test.json",
+      "stripRules": true
     },
     "agent_runner/brain_candidate.py": {
       "schema": "schemas/agent-runner/brain.candidate.json"

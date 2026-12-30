@@ -54,6 +54,8 @@ export type { AiConnection, AiProgram, AiModel, AiUsage } from "./ai-connection"
 export type { AiSignIn } from "./ai-sign-in";
 export type { AiSignInRequest } from "./ai-sign-in-request";
 export type { AiSignInCode } from "./ai-sign-in-code";
+export type { AiTest } from "./ai-test";
+export type { AiTestRequest } from "./ai-test-request";
 export type { RunnerRunRecord, RunnerRunWorkspace, RunnerRunFallback, RunnerUsageSegment, RunnerRunPreparation, RunnerRunLimit } from "./runner-run-record";
 export type { RunnerDispatchReservation } from "./runner-dispatch-reservation";
 export type { BrainCliResult } from "./brain-cli-result";

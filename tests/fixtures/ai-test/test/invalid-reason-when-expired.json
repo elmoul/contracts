@@ -1,0 +1,17 @@
+{
+  "id": "test-1",
+  "runtime": "claude",
+  "model": "model-a",
+  "effort": "high",
+  "modelUsed": null,
+  "state": "expired",
+  "answer": null,
+  "answerCut": false,
+  "error": null,
+  "reason": "no-answer",
+  "startedAt": "2026-12-30T10:00:00Z",
+  "endedAt": "2026-12-30T10:00:05Z",
+  "durationMs": 5000,
+  "tokensIn": null,
+  "tokensOut": null
+}

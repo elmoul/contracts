@@ -31,6 +31,7 @@ VALIDATORS = [
     "validate_runner.py",
     "validate_demand_filing.py",
     "validate_ai_connection.py",
+    "validate_ai_test.py",
     "validate_parked.py",
     "validate_command.py",
     "validate_delivery.py",

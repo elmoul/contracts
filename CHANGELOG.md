@@ -15,6 +15,16 @@ Fixes/clarifications bump patch.
 
 ## [Unreleased]
 
+## v0.108.0 - 2026-12-30
+
+**Shapes for a test of one provider and one model with one message** (version 0.108.0). Fulfils demand `conventions-20261230-contracts-ai-test-of-a-model`. Java, TypeScript and Python versions at 0.108.0. Additive (minor).
+
+- **Added** `agent-runner/ai.test-request` (`model`, `effort` or null, `message` of 1 to 2000 characters) and `agent-runner/ai.test`. Both closed, every key required; what is not known is null.
+- `message` and `answer` are never logged and never stored.
+- The schema holds: `answer` only when `state` is `answered`; `error` and `reason` only when `failed`. **The generated Java, TypeScript and Python types do not hold these rules**; check them in code or validate against the schema.
+- **Java:** `AiTest`, `AiTestRequest` in `io.platform.contracts.agentrunner`. A null is written as `null`, not left out. Jackson needs `JavaTimeModule` with timestamps off. Generated `toString()` prints `message` and `answer`: do not log the objects whole.
+- No existing schema changed.
+
 ## v0.107.0 - 2026-12-30
 
 **Shapes for a connection to an AI provider and for a sign-in in progress** (version 0.107.0). Fulfils demand `conventions-20261230-contracts-ai-connection`. Java, TypeScript and Python versions at 0.107.0. Additive (minor).

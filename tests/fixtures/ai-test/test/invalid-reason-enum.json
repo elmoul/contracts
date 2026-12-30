@@ -1,0 +1,17 @@
+{
+  "id": "test-1",
+  "runtime": "claude",
+  "model": "model-a",
+  "effort": "high",
+  "modelUsed": null,
+  "state": "failed",
+  "answer": null,
+  "answerCut": false,
+  "error": "The program is not signed in.",
+  "reason": "broken",
+  "startedAt": "2026-12-30T10:00:00Z",
+  "endedAt": "2026-12-30T10:00:05Z",
+  "durationMs": 5000,
+  "tokensIn": null,
+  "tokensOut": null
+}

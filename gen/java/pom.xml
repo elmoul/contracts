@@ -6,7 +6,7 @@
 
     <groupId>io.platform</groupId>
     <artifactId>contracts</artifactId>
-    <version>0.107.0</version>
+    <version>0.108.0</version>
     <packaging>jar</packaging>
 
     <name>platform-contracts</name>
@@ -266,6 +266,8 @@
                                 <sourcePath>${project.basedir}/../../schemas/agent-runner/ai.sign-in.json</sourcePath>
                                 <sourcePath>${project.basedir}/../../schemas/agent-runner/ai.sign-in-request.json</sourcePath>
                                 <sourcePath>${project.basedir}/../../schemas/agent-runner/ai.sign-in-code.json</sourcePath>
+                                <sourcePath>${project.basedir}/../../schemas/agent-runner/ai.test-request.json</sourcePath>
+                                <sourcePath>${project.basedir}/../../schemas/agent-runner/ai.test.json</sourcePath>
                             </sourcePaths>
                             <targetPackage>io.platform.contracts.agentrunner</targetPackage>
                             <outputDirectory>${project.basedir}/target/generated-sources/jsonschema2pojo</outputDirectory>

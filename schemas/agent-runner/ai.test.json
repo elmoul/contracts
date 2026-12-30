@@ -1,0 +1,127 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://platform/contracts/agent-runner/ai.test",
+  "title": "AiTest",
+  "description": "One test of one provider and one model with one message, while it is running and after it has ended.\n\nEvery key is always there; what is not known is null. `answer` is set only when `state` is `answered`; `error` and `reason` are set only when it is `failed`. The generated types do not hold these rules, so a reader checks them in code. It never carries a token, a key or a mail address.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "id",
+    "runtime",
+    "model",
+    "effort",
+    "modelUsed",
+    "state",
+    "answer",
+    "answerCut",
+    "error",
+    "reason",
+    "startedAt",
+    "endedAt",
+    "durationMs",
+    "tokensIn",
+    "tokensOut"
+  ],
+  "properties": {
+    "id": {
+      "type": "string",
+      "minLength": 1,
+      "description": "The id of this test."
+    },
+    "runtime": {
+      "type": "string",
+      "minLength": 1,
+      "description": "The name of the runtime tested, as on `GET /runtimes`, or `ai-gateway` for the gateway's own Claude login."
+    },
+    "model": {
+      "type": "string",
+      "minLength": 1,
+      "description": "The model that was asked for."
+    },
+    "effort": {
+      "type": ["string", "null"],
+      "minLength": 1,
+      "description": "The effort that was asked for; null for none."
+    },
+    "modelUsed": {
+      "type": ["string", "null"],
+      "minLength": 1,
+      "description": "The model the program or provider says answered."
+    },
+    "state": {
+      "type": "string",
+      "enum": ["running", "answered", "failed", "stopped", "expired"],
+      "description": "`running`: no end yet. The other four are ends."
+    },
+    "answer": {
+      "type": ["string", "null"],
+      "maxLength": 8000,
+      "description": "What the model answered. Set only when `state` is `answered`. Never logged, never stored."
+    },
+    "answerCut": {
+      "type": "boolean",
+      "description": "The answer was longer than `answer` can hold and was cut."
+    },
+    "error": {
+      "type": ["string", "null"],
+      "description": "What went wrong, in one plain sentence for a person. Set only when `state` is `failed`. No secrets, and no output of the program as it is."
+    },
+    "reason": {
+      "type": ["string", "null"],
+      "enum": [
+        "signed-out",
+        "not-installed",
+        "model-not-available",
+        "limit-reached",
+        "blocked-by-treasury",
+        "no-answer",
+        "other",
+        null
+      ],
+      "description": "Why it failed, for a program. Set only when `state` is `failed`."
+    },
+    "startedAt": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "endedAt": {
+      "type": ["string", "null"],
+      "format": "date-time"
+    },
+    "durationMs": {
+      "type": ["integer", "null"],
+      "minimum": 0
+    },
+    "tokensIn": {
+      "type": ["integer", "null"],
+      "minimum": 0
+    },
+    "tokensOut": {
+      "type": ["integer", "null"],
+      "minimum": 0
+    }
+  },
+  "allOf": [
+    {
+      "if": {
+        "properties": { "state": { "const": "answered" } },
+        "required": ["state"]
+      },
+      "else": {
+        "properties": { "answer": { "type": "null" } }
+      }
+    },
+    {
+      "if": {
+        "properties": { "state": { "const": "failed" } },
+        "required": ["state"]
+      },
+      "else": {
+        "properties": {
+          "error": { "type": "null" },
+          "reason": { "type": "null" }
+        }
+      }
+    }
+  ]
+}
