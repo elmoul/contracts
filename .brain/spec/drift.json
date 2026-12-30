@@ -1,24 +1,24 @@
 [
   {
-    "id": "planned-now-built-26c81e81",
+    "id": "planned-now-built-0db51c87",
     "kind": "planned-now-built",
-    "summary": "Section 8 lists `work.changed` in `state.event` as planned and waiting for a contracts demand. It was added in v0.106.0, with Java classes `WorkChangedEvent` and `WorkChangedPayload`.",
-    "file": "CHANGELOG.md",
-    "line": 33,
+    "summary": "Section 8 still lists `work.changed` in `state.event` as planned and waiting for a demand. It was added in v0.106.0, and the Java classes `WorkChangedEvent` and `WorkChangedPayload` are tracked.",
+    "file": "gen/java/src/main/java/io/platform/contracts/events/WorkChangedEvent.java",
+    "line": null,
     "contractSection": "8"
   },
   {
-    "id": "code-vs-contract-907a1640",
+    "id": "code-vs-contract-816af0ed",
     "kind": "code-vs-contract",
-    "summary": "Section 3 says nothing compares `gen/` with a fresh regeneration. `tools/bindings/bindings.py check` compares the TypeScript and Python files with `schemas/`. Whether CI runs it, which is the section 8 item (D179), was not verified from these sources.",
+    "summary": "Section 3 says nothing compares `gen/` with a fresh regeneration. The repository has `tools/bindings/bindings.py check`, which compares the TypeScript and Python files with `schemas/`. The sources given do not show whether CI runs it.",
     "file": "README.md",
     "line": 23,
     "contractSection": "3"
   },
   {
-    "id": "code-vs-contract-52a5e57b",
+    "id": "code-vs-contract-ae1e1c09",
     "kind": "code-vs-contract",
-    "summary": "Section 6 says build tool versions are locked in `gen/java/pom.xml`, `openapitools.json` and `gen/ts/package.json`. The TypeScript generators are pinned in `tools/bindings/package.json` and the Python generator in `tools/bindings/requirements.txt`.",
+    "summary": "Section 6 says build tool versions are locked in `gen/java/pom.xml`, `openapitools.json` and `gen/ts/package.json`. The TypeScript generators are pinned in `tools/bindings/package.json` and the Python generator in `tools/bindings/requirements.txt`; `gen/ts/package.json` lists only `typescript`.",
     "file": "tools/bindings/package.json",
     "line": 6,
     "contractSection": "6"
