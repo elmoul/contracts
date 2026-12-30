@@ -1,34 +1,26 @@
 [
   {
-    "id": "planned-now-built-6d36f46b",
+    "id": "planned-now-built-26c81e81",
     "kind": "planned-now-built",
-    "summary": "Section 8 lists `work.changed` in `state.event` as planned and blocked by a `contracts` demand. v0.106.0 added it, with Java classes `WorkChangedEvent` and `WorkChangedPayload`.",
+    "summary": "Section 8 lists `work.changed` in `state.event` as planned and waiting for a contracts demand. It was added in v0.106.0, with Java classes `WorkChangedEvent` and `WorkChangedPayload`.",
     "file": "CHANGELOG.md",
-    "line": 22,
+    "line": 33,
     "contractSection": "8"
   },
   {
-    "id": "code-vs-contract-c1e91ac4",
+    "id": "code-vs-contract-907a1640",
     "kind": "code-vs-contract",
-    "summary": "Section 3 says nothing compares `gen/` with a fresh regeneration. `tools/bindings/bindings.py check` compares the TypeScript and Python files with `schemas/`, as README.md documents. Whether CI runs it (the section 8 item) could not be confirmed, because the content of `verify.yml` was not among the sources read.",
-    "file": "tools/bindings/bindings.py",
-    "line": null,
+    "summary": "Section 3 says nothing compares `gen/` with a fresh regeneration. `tools/bindings/bindings.py check` compares the TypeScript and Python files with `schemas/`. Whether CI runs it, which is the section 8 item (D179), was not verified from these sources.",
+    "file": "README.md",
+    "line": 23,
     "contractSection": "3"
   },
   {
-    "id": "code-vs-contract-231fdac9",
+    "id": "code-vs-contract-52a5e57b",
     "kind": "code-vs-contract",
-    "summary": "Section 6 says build tool versions are locked in `gen/java/pom.xml`, `openapitools.json` and `gen/ts/package.json`. The TypeScript and Python generators are pinned in `tools/bindings/package.json` and `tools/bindings/requirements.txt`; `gen/ts/package.json` lists only `typescript`.",
+    "summary": "Section 6 says build tool versions are locked in `gen/java/pom.xml`, `openapitools.json` and `gen/ts/package.json`. The TypeScript generators are pinned in `tools/bindings/package.json` and the Python generator in `tools/bindings/requirements.txt`.",
     "file": "tools/bindings/package.json",
-    "line": null,
+    "line": 6,
     "contractSection": "6"
-  },
-  {
-    "id": "code-vs-contract-8d879d44",
-    "kind": "code-vs-contract",
-    "summary": "The section 4 interface table has no family or contract id for `treasury/kill-switch.status`, which v0.103.0 added.",
-    "file": "CHANGELOG.md",
-    "line": null,
-    "contractSection": "4"
   }
 ]
