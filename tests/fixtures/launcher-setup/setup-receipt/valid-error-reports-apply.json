@@ -1,0 +1,41 @@
+{
+  "app": "foodex",
+  "command": "error-reports",
+  "mode": "apply",
+  "steps": [
+    {
+      "action": "create-project",
+      "target": "foodex",
+      "secret": false,
+      "wanted": "project foodex"
+    },
+    {
+      "action": "set-privacy",
+      "target": "foodex",
+      "secret": false,
+      "wanted": "privacy settings on"
+    },
+    {
+      "action": "set-secret",
+      "target": "SENTRY_DSN",
+      "secret": true,
+      "result": "kept"
+    },
+    {
+      "action": "declare-observe",
+      "target": "app.yaml",
+      "secret": false,
+      "wanted": "observe.errors"
+    }
+  ],
+  "ok": true,
+  "code": "ok",
+  "reason": "Done.",
+  "writes": [
+    {
+      "what": "file-written",
+      "target": "app.yaml",
+      "at": "2026-12-31T10:00:00Z"
+    }
+  ]
+}

@@ -325,7 +325,7 @@ export interface AppObserveErrors {
    */
   region?: "eu" | "us";
   /**
-   * A NAME the launcher resolves to a stored read token. Never a secret value, token or key path.
+   * A NAME the launcher resolves to a stored read token: that of a read-token reference, or of a `sentry` provider account of the launcher (`launcher.provider-account`). Never a secret value, token or key path.
    */
   tokenRef: string;
 }

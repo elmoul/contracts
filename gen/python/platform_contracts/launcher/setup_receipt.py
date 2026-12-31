@@ -14,6 +14,7 @@ class Command(StrEnum):
     vercel_project = 'vercel-project'
     github_secrets = 'github-secrets'
     vps_app_setup = 'vps-app-setup'
+    error_reports = 'error-reports'
 
 
 class Mode(StrEnum):
@@ -136,7 +137,12 @@ class LauncherSetupReceipt(BaseModel):
             pattern='^[a-z][a-z0-9-]+$',
         ),
     ]
-    command: Annotated[Command, Field(description='Which setup command ran.')]
+    command: Annotated[
+        Command,
+        Field(
+            description="Which setup command ran. `error-reports` makes the app's Sentry project or keeps the one that is there, turns its privacy settings on, sets the repository secret `SENTRY_DSN`, and declares `observe.errors` in app.yaml."
+        ),
+    ]
     mode: Annotated[
         Mode, Field(description='`plan` writes nothing; `apply` performs the plan.')
     ]

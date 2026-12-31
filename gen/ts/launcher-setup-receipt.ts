@@ -6,17 +6,19 @@
  */
 
 /**
- * The plan or the receipt of one production setup command `launcher` runs for one app (`launcher.setup-receipt/1`): `dns-records`, `vercel-project`, `github-secrets` or `vps-app-setup`. One envelope for all four, plan and apply. Phase 7, production setup without hand steps (D174). Fulfils demand `conventions-20261222-contracts-phase7-provider-accounts-and-setup-receipts`.
+ * The plan or the receipt of one production setup command `launcher` runs for one app (`launcher.setup-receipt/1`): `dns-records`, `vercel-project`, `github-secrets`, `vps-app-setup` or `error-reports`. One envelope for all five, plan and apply. Phase 7, production setup without hand steps (D174). Fulfils demand `conventions-20261222-contracts-phase7-provider-accounts-and-setup-receipts`.
  *
  * **Plan and apply.** `mode: plan` says what apply would do and writes nothing, so `writes` is empty. `mode: apply` lists in `writes` every write that was made, including those made before a failure. `ok`, `code` and `reason` give the outcome: `code` is a stable short code, `reason` one line.
  *
  * **No secret value ever appears.** A step about a secret has `secret: true`: its `target` is the secret's name, it has no `current` and no `wanted`, and its `result` is `set` or `kept` (in a plan: what apply would do), never the value. `result` is required on such a step when `ok` is true and the step is not the owner's. `reason`, `current`, `wanted` and `result` are scrubbed one-line text; no field may carry a token, a key or a password.
  *
+ * **`error-reports`.** Makes the app's Sentry project or keeps the one that is there, turns its privacy settings on, sets the repository secret `SENTRY_DSN`, and declares `observe.errors` in app.yaml. Its secret step carries the name `SENTRY_DSN` and `set` or `kept`, never the address.
+ *
  * **Owner steps.** Something no provider API can do is a step carrying `ownerStep` (what to do and a direct link). The launcher never performs it.
  *
  * **Hostnames.** On `dns-records`, every step `target` and write `target` is a host name, and names only the app's own hostnames. The schema checks the shape; that the name belongs to the app is the launcher's rule.
  *
- * **Conditional rules in this schema** (`if`/`then`; generated TypeScript, Python and Java types do not enforce them): `mode: plan` has empty `writes`; a `secret: true` step has no `current` or `wanted`, a name as `target` and `result` `set` or `kept`; `ok: true` requires `result` on every secret step that is not an owner step; `dns-records` targets are host names.
+ * **Conditional rules in this schema** (`if`/`then`; generated TypeScript, Python and Java types do not enforce them): `mode: plan` has empty `writes`; a `secret: true` step has no `current` or `wanted`, a name as `target` and `result` `set` or `kept`; `ok: true` requires `result` on every secret step that is not an owner step; on `error-reports` the only secret step target is `SENTRY_DSN`, and a step with that target is `secret: true`; `dns-records` targets are host names.
  */
 export type LauncherSetupReceipt = {
   /**
@@ -24,9 +26,9 @@ export type LauncherSetupReceipt = {
    */
   app: string;
   /**
-   * Which setup command ran.
+   * Which setup command ran. `error-reports` makes the app's Sentry project or keeps the one that is there, turns its privacy settings on, sets the repository secret `SENTRY_DSN`, and declares `observe.errors` in app.yaml.
    */
-  command: "dns-records" | "vercel-project" | "github-secrets" | "vps-app-setup";
+  command: "dns-records" | "vercel-project" | "github-secrets" | "vps-app-setup" | "error-reports";
   /**
    * `plan` writes nothing; `apply` performs the plan.
    */

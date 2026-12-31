@@ -1,0 +1,19 @@
+{
+  "name": "sentry-main",
+  "kind": "porkbun",
+  "sentry": {
+    "tokenFile": "C:/Users/owner/.secrets/sentry.token",
+    "organization": "moulworks",
+    "region": "eu",
+    "team": "apps"
+  },
+  "createdAt": "2026-12-31T10:00:00Z",
+  "updatedAt": "2026-12-31T10:00:00Z",
+  "porkbun": {
+    "apiKeyFile": "/s/key",
+    "secretKeyFile": "/s/secret",
+    "allowedDomains": [
+      "example.com"
+    ]
+  }
+}

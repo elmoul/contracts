@@ -302,7 +302,7 @@ class Errors(BaseModel):
     )
     tokenRef: constr(min_length=1) = Field(
         ...,
-        description='A NAME the launcher resolves to a stored read token. Never a secret value, token or key path.',
+        description='A NAME the launcher resolves to a stored read token: that of a read-token reference, or of a `sentry` provider account of the launcher (`launcher.provider-account`). Never a secret value, token or key path.',
     )
 
 

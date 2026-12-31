@@ -15,6 +15,15 @@ Fixes/clarifications bump patch.
 
 ## [Unreleased]
 
+## v0.109.0 - 2026-12-31
+
+**A Sentry account and the `error-reports` set-up command** (version 0.109.0). Fulfils demand `conventions-20261231-contracts-a-sentry-account-and-the-error-reports-command`. Java, TypeScript and Python versions at 0.109.0. Additive (minor).
+
+- **Added** kind `sentry` to `launcher/provider-account`, with a closed block `sentry`: `tokenFile` (absolute path), `organization` and `region` (`eu` | `us`) required, `team` optional. A kind requires its own block and refuses the other three.
+- **Added** command `error-reports` to `launcher/setup-receipt`. The schema holds that its only secret step target is `SENTRY_DSN`, and that a step with that target is `secret: true`. **The generated types do not hold these rules.**
+- **Clarified** `app.descriptor` `observe.errors.tokenRef`: the name may be that of a read-token reference or of a `sentry` provider account of the launcher. The shape is unchanged.
+- A reader that matches `kind` or `command` exhaustively needs the new value before a producer sends it.
+
 ## v0.108.0 - 2026-12-30
 
 **Shapes for a test of one provider and one model with one message** (version 0.108.0). Fulfils demand `conventions-20261230-contracts-ai-test-of-a-model`. Java, TypeScript and Python versions at 0.108.0. Additive (minor).

@@ -1,0 +1,11 @@
+{
+  "name": "sentry-single-team",
+  "kind": "sentry",
+  "sentry": {
+    "tokenFile": "/home/owner/.secrets/sentry",
+    "organization": "moulworks",
+    "region": "us"
+  },
+  "createdAt": "2026-12-31T10:00:00Z",
+  "updatedAt": "2026-12-31T10:00:00Z"
+}

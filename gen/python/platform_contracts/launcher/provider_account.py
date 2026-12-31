@@ -13,6 +13,7 @@ class Kind(StrEnum):
     vercel = 'vercel'
     porkbun = 'porkbun'
     vps = 'vps'
+    sentry = 'sentry'
 
 
 class Vercel(BaseModel):
@@ -139,6 +140,42 @@ class Vps(BaseModel):
     ]
 
 
+class Region(StrEnum):
+    eu = 'eu'
+    us = 'us'
+
+
+class Sentry(BaseModel):
+    model_config = ConfigDict(
+        extra='forbid',
+    )
+    tokenFile: Annotated[
+        str,
+        Field(
+            description='Absolute path of the file holding the Sentry token. The path only, never the token.',
+            max_length=1024,
+            pattern='^(/|[A-Za-z]:[\\\\/])[^\\r\\n]*$',
+        ),
+    ]
+    organization: Annotated[
+        str,
+        Field(
+            description="The Sentry organization's slug (public).",
+            max_length=64,
+            pattern='^[A-Za-z0-9][A-Za-z0-9_-]*$',
+        ),
+    ]
+    region: Annotated[Region, Field(description="The organization's data region.")]
+    team: Annotated[
+        str | None,
+        Field(
+            description="The Sentry team's slug (public). Absent when the organization has one team.",
+            max_length=64,
+            pattern='^[A-Za-z0-9][A-Za-z0-9_-]*$',
+        ),
+    ] = None
+
+
 class LastTest(BaseModel):
     model_config = ConfigDict(
         extra='forbid',
@@ -177,6 +214,9 @@ class LauncherProviderAccount(BaseModel):
     ] = None
     vps: Annotated[
         Vps | None, Field(description='Present exactly when `kind` is `vps`.')
+    ] = None
+    sentry: Annotated[
+        Sentry | None, Field(description='Present exactly when `kind` is `sentry`.')
     ] = None
     createdAt: Annotated[
         AwareDatetime, Field(description='When the record was first stored.')

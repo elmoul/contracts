@@ -22,7 +22,7 @@ SCHEMAS = ROOT / "schemas" / "launcher"
 sys.path.insert(0, str(ROOT / "gen" / "python"))
 
 GROUPS = ["provider-account", "setup-receipt"]
-COMMANDS = ["dns-records", "vercel-project", "github-secrets", "vps-app-setup"]
+COMMANDS = ["dns-records", "vercel-project", "github-secrets", "vps-app-setup", "error-reports"]
 PATH_FIELDS = ["tokenFile", "apiKeyFile", "secretKeyFile", "registryTokenFile", "sshKey"]
 
 # Obviously fake, built at run time so no secret scanner reads this file as holding one.
@@ -87,7 +87,7 @@ def main():
                 print(f"PASS  {group}/{f.name} (rejected: {errs[0].message[:70]})")
 
     # Every kind, command and mode has an example.
-    assert {d["kind"] for d in valid_docs["provider-account"].values()} == {"vercel", "porkbun", "vps"}
+    assert {d["kind"] for d in valid_docs["provider-account"].values()} == {"vercel", "porkbun", "vps", "sentry"}
     seen = {(d["command"], d["mode"]) for d in valid_docs["setup-receipt"].values()}
     assert seen >= {(c, m) for c in COMMANDS for m in ("plan", "apply")}, seen
 

@@ -6,15 +6,15 @@
  */
 
 /**
- * One production provider account kept by `launcher` (`launcher.provider-account/1`): the Vercel, Porkbun or VPS access the setup commands (`launcher.setup-receipt`) use. Phase 7, production setup without hand steps (D174). Fulfils demand `conventions-20261222-contracts-phase7-provider-accounts-and-setup-receipts`.
+ * One production provider account kept by `launcher` (`launcher.provider-account/1`): the Vercel, Porkbun, VPS or Sentry access the setup commands (`launcher.setup-receipt`) use. Phase 7, production setup without hand steps (D174). Fulfils demand `conventions-20261222-contracts-phase7-provider-accounts-and-setup-receipts`.
  *
- * **No secret value ever appears in this record.** It holds references and public facts only. `tokenFile`, `apiKeyFile`, `secretKeyFile`, `registryTokenFile` and `sshKey` are absolute paths of files on the launcher's host, outside any repository; the launcher reads them at the moment of use. Nothing here may carry a token, an API key, a password, a private key or a key passphrase, and a reader that finds one must treat the record as invalid. Every object is closed, so there is no field to put a value in.
+ * **No secret value ever appears in this record.** It holds references and public facts only. `tokenFile`, `apiKeyFile`, `secretKeyFile`, `registryTokenFile` and `sshKey` (and `sentry.tokenFile`) are absolute paths of files on the launcher's host, outside any repository; the launcher reads them at the moment of use. Nothing here may carry a token, an API key, a password, a private key or a key passphrase, and a reader that finds one must treat the record as invalid. Every object is closed, so there is no field to put a value in.
  *
- * **One block per kind.** `kind` names the provider, and the record carries exactly the block of the same name (`vercel`, `porkbun` or `vps`), never another kind's.
+ * **One block per kind.** `kind` names the provider, and the record carries exactly the block of the same name (`vercel`, `porkbun`, `vps` or `sentry`), never another kind's.
  *
  * **Test.** `testedAt` and `lastTest` are absent when the account was never tested. `lastTest.line` is one line for the owner and never contains a secret value; the schema can only bound it, so the producer must scrub it.
  *
- * **Conditional rules in this schema** (`allOf` of `if`/`then`; generated TypeScript, Python and Java types do not enforce them): `kind` requires its own block and refuses the other two.
+ * **Conditional rules in this schema** (`allOf` of `if`/`then`; generated TypeScript, Python and Java types do not enforce them): `kind` requires its own block and refuses the other three.
  */
 export type LauncherProviderAccount = {
   /**
@@ -24,7 +24,7 @@ export type LauncherProviderAccount = {
   /**
    * Which provider the account belongs to.
    */
-  kind: "vercel" | "porkbun" | "vps";
+  kind: "vercel" | "porkbun" | "vps" | "sentry";
   /**
    * Present exactly when `kind` is `vercel`.
    */
@@ -90,6 +90,27 @@ export type LauncherProviderAccount = {
        */
       network: string;
     };
+  };
+  /**
+   * Present exactly when `kind` is `sentry`.
+   */
+  sentry?: {
+    /**
+     * Absolute path of the file holding the Sentry token. The path only, never the token.
+     */
+    tokenFile: string;
+    /**
+     * The Sentry organization's slug (public).
+     */
+    organization: string;
+    /**
+     * The organization's data region.
+     */
+    region: "eu" | "us";
+    /**
+     * The Sentry team's slug (public). Absent when the organization has one team.
+     */
+    team?: string;
   };
   /**
    * When the record was first stored.

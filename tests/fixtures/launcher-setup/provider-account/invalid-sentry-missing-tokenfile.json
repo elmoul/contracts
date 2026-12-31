@@ -1,0 +1,11 @@
+{
+  "name": "sentry-main",
+  "kind": "sentry",
+  "sentry": {
+    "organization": "moulworks",
+    "region": "eu",
+    "team": "apps"
+  },
+  "createdAt": "2026-12-31T10:00:00Z",
+  "updatedAt": "2026-12-31T10:00:00Z"
+}

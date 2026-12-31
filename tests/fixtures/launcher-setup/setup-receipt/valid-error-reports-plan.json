@@ -1,0 +1,35 @@
+{
+  "app": "foodex",
+  "command": "error-reports",
+  "mode": "plan",
+  "steps": [
+    {
+      "action": "create-project",
+      "target": "foodex",
+      "secret": false,
+      "wanted": "project foodex"
+    },
+    {
+      "action": "set-privacy",
+      "target": "foodex",
+      "secret": false,
+      "wanted": "privacy settings on"
+    },
+    {
+      "action": "set-secret",
+      "target": "SENTRY_DSN",
+      "secret": true,
+      "result": "set"
+    },
+    {
+      "action": "declare-observe",
+      "target": "app.yaml",
+      "secret": false,
+      "wanted": "observe.errors"
+    }
+  ],
+  "ok": true,
+  "code": "ok",
+  "reason": "Planned.",
+  "writes": []
+}

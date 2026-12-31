@@ -2,7 +2,7 @@
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "$id": "https://platform/contracts/launcher/provider-account",
   "title": "LauncherProviderAccount",
-  "description": "One production provider account kept by `launcher` (`launcher.provider-account/1`): the Vercel, Porkbun or VPS access the setup commands (`launcher.setup-receipt`) use. Phase 7, production setup without hand steps (D174). Fulfils demand `conventions-20261222-contracts-phase7-provider-accounts-and-setup-receipts`.\n\n**No secret value ever appears in this record.** It holds references and public facts only. `tokenFile`, `apiKeyFile`, `secretKeyFile`, `registryTokenFile` and `sshKey` are absolute paths of files on the launcher's host, outside any repository; the launcher reads them at the moment of use. Nothing here may carry a token, an API key, a password, a private key or a key passphrase, and a reader that finds one must treat the record as invalid. Every object is closed, so there is no field to put a value in.\n\n**One block per kind.** `kind` names the provider, and the record carries exactly the block of the same name (`vercel`, `porkbun` or `vps`), never another kind's.\n\n**Test.** `testedAt` and `lastTest` are absent when the account was never tested. `lastTest.line` is one line for the owner and never contains a secret value; the schema can only bound it, so the producer must scrub it.\n\n**Conditional rules in this schema** (`allOf` of `if`/`then`; generated TypeScript, Python and Java types do not enforce them): `kind` requires its own block and refuses the other two.",
+  "description": "One production provider account kept by `launcher` (`launcher.provider-account/1`): the Vercel, Porkbun, VPS or Sentry access the setup commands (`launcher.setup-receipt`) use. Phase 7, production setup without hand steps (D174). Fulfils demand `conventions-20261222-contracts-phase7-provider-accounts-and-setup-receipts`.\n\n**No secret value ever appears in this record.** It holds references and public facts only. `tokenFile`, `apiKeyFile`, `secretKeyFile`, `registryTokenFile` and `sshKey` (and `sentry.tokenFile`) are absolute paths of files on the launcher's host, outside any repository; the launcher reads them at the moment of use. Nothing here may carry a token, an API key, a password, a private key or a key passphrase, and a reader that finds one must treat the record as invalid. Every object is closed, so there is no field to put a value in.\n\n**One block per kind.** `kind` names the provider, and the record carries exactly the block of the same name (`vercel`, `porkbun`, `vps` or `sentry`), never another kind's.\n\n**Test.** `testedAt` and `lastTest` are absent when the account was never tested. `lastTest.line` is one line for the owner and never contains a secret value; the schema can only bound it, so the producer must scrub it.\n\n**Conditional rules in this schema** (`allOf` of `if`/`then`; generated TypeScript, Python and Java types do not enforce them): `kind` requires its own block and refuses the other three.",
   "type": "object",
   "required": ["name", "kind", "createdAt", "updatedAt"],
   "additionalProperties": false,
@@ -15,7 +15,7 @@
     },
     "kind": {
       "type": "string",
-      "enum": ["vercel", "porkbun", "vps"],
+      "enum": ["vercel", "porkbun", "vps", "sentry"],
       "description": "Which provider the account belongs to."
     },
     "vercel": {
@@ -121,6 +121,37 @@
         }
       }
     },
+    "sentry": {
+      "type": "object",
+      "description": "Present exactly when `kind` is `sentry`.",
+      "required": ["tokenFile", "organization", "region"],
+      "additionalProperties": false,
+      "properties": {
+        "tokenFile": {
+          "type": "string",
+          "maxLength": 1024,
+          "pattern": "^(/|[A-Za-z]:[\\\\/])[^\\r\\n]*$",
+          "description": "Absolute path of the file holding the Sentry token. The path only, never the token."
+        },
+        "organization": {
+          "type": "string",
+          "maxLength": 64,
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9_-]*$",
+          "description": "The Sentry organization's slug (public)."
+        },
+        "region": {
+          "type": "string",
+          "enum": ["eu", "us"],
+          "description": "The organization's data region."
+        },
+        "team": {
+          "type": "string",
+          "maxLength": 64,
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9_-]*$",
+          "description": "The Sentry team's slug (public). Absent when the organization has one team."
+        }
+      }
+    },
     "createdAt": { "type": "string", "format": "date-time", "description": "When the record was first stored." },
     "updatedAt": { "type": "string", "format": "date-time", "description": "When the record last changed." },
     "testedAt": { "type": "string", "format": "date-time", "description": "When the last Test finished. Absent when never tested." },
@@ -145,15 +176,19 @@
   "allOf": [
     {
       "if": { "properties": { "kind": { "const": "vercel" } }, "required": ["kind"] },
-      "then": { "required": ["vercel"], "not": { "anyOf": [{ "required": ["porkbun"] }, { "required": ["vps"] }] } }
+      "then": { "required": ["vercel"], "not": { "anyOf": [{ "required": ["porkbun"] }, { "required": ["vps"] }, { "required": ["sentry"] }] } }
     },
     {
       "if": { "properties": { "kind": { "const": "porkbun" } }, "required": ["kind"] },
-      "then": { "required": ["porkbun"], "not": { "anyOf": [{ "required": ["vercel"] }, { "required": ["vps"] }] } }
+      "then": { "required": ["porkbun"], "not": { "anyOf": [{ "required": ["vercel"] }, { "required": ["vps"] }, { "required": ["sentry"] }] } }
     },
     {
       "if": { "properties": { "kind": { "const": "vps" } }, "required": ["kind"] },
-      "then": { "required": ["vps"], "not": { "anyOf": [{ "required": ["vercel"] }, { "required": ["porkbun"] }] } }
+      "then": { "required": ["vps"], "not": { "anyOf": [{ "required": ["vercel"] }, { "required": ["porkbun"] }, { "required": ["sentry"] }] } }
+    },
+    {
+      "if": { "properties": { "kind": { "const": "sentry" } }, "required": ["kind"] },
+      "then": { "required": ["sentry"], "not": { "anyOf": [{ "required": ["vercel"] }, { "required": ["porkbun"] }, { "required": ["vps"] }] } }
     }
   ]
 }

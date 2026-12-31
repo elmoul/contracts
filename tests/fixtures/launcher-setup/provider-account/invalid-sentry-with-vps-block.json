@@ -1,0 +1,22 @@
+{
+  "name": "sentry-main",
+  "kind": "sentry",
+  "sentry": {
+    "tokenFile": "C:/Users/owner/.secrets/sentry.token",
+    "organization": "moulworks",
+    "region": "eu",
+    "team": "apps"
+  },
+  "createdAt": "2026-12-31T10:00:00Z",
+  "updatedAt": "2026-12-31T10:00:00Z",
+  "vps": {
+    "host": "vps.moulworks.com",
+    "user": "deploy",
+    "sshKey": "C:/Users/owner/.ssh/vps_deploy",
+    "registryTokenFile": "C:/Users/owner/.secrets/ghcr-read.token",
+    "proxy": {
+      "sitesDir": "/opt/edge/sites",
+      "network": "edge"
+    }
+  }
+}

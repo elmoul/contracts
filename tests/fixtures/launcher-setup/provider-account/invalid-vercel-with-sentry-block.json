@@ -1,0 +1,15 @@
+{
+  "name": "sentry-main",
+  "kind": "vercel",
+  "sentry": {
+    "tokenFile": "C:/Users/owner/.secrets/sentry.token",
+    "organization": "moulworks",
+    "region": "eu",
+    "team": "apps"
+  },
+  "createdAt": "2026-12-31T10:00:00Z",
+  "updatedAt": "2026-12-31T10:00:00Z",
+  "vercel": {
+    "tokenFile": "/home/owner/.secrets/vercel"
+  }
+}
