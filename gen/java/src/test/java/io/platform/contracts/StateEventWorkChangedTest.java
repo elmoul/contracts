@@ -23,11 +23,11 @@ class StateEventWorkChangedTest {
 
     @Test
     void everyKindReadsAndWritesBackTheSamePayload() throws Exception {
-        for (String kind : new String[] {"demand", "task", "rebuild"}) {
+        for (String kind : new String[] {"demand", "task", "rebuild", "app-deleting", "app-deleted", "app-delete-failed"}) {
             WorkChangedEvent event = mapper.readValue(fixture(kind), WorkChangedEvent.class);
 
             assertEquals(WorkChangedEvent.TypeEnum.WORK_CHANGED, event.getType());
-            assertEquals(WorkChangedPayload.KindEnum.fromValue(kind), event.getPayload().getKind());
+            assertEquals(WorkChangedPayload.KindEnum.fromValue(kind.split("-")[0]), event.getPayload().getKind());
             assertEquals(
                     mapper.readTree(fixture(kind)).get("payload"),
                     mapper.readTree(mapper.writeValueAsString(event.getPayload())));

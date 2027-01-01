@@ -15,6 +15,7 @@ class Command(StrEnum):
     github_secrets = 'github-secrets'
     vps_app_setup = 'vps-app-setup'
     error_reports = 'error-reports'
+    production_takedown = 'production-takedown'
 
 
 class Mode(StrEnum):
@@ -91,7 +92,7 @@ class Step(BaseModel):
     result: Annotated[
         str | None,
         Field(
-            description='What happened to the step. `set` or `kept` on a secret step.',
+            description='What happened to the step. On a secret step `set` or `kept`; on `production-takedown` `would-remove` (plan) or `removed` (apply).',
             max_length=300,
             pattern='^[^\\r\\n]*$',
         ),
@@ -140,7 +141,7 @@ class LauncherSetupReceipt(BaseModel):
     command: Annotated[
         Command,
         Field(
-            description="Which setup command ran. `error-reports` makes the app's Sentry project or keeps the one that is there, turns its privacy settings on, sets the repository secret `SENTRY_DSN`, and declares `observe.errors` in app.yaml."
+            description="Which setup command ran. `error-reports` makes the app's Sentry project or keeps the one that is there, turns its privacy settings on, sets the repository secret `SENTRY_DSN`, and declares `observe.errors` in app.yaml. `production-takedown`: removes what the platform made in production for one app. Its steps may be the owner's."
         ),
     ]
     mode: Annotated[

@@ -25,7 +25,7 @@ import com.fasterxml.jackson.annotation.JsonTypeName;
 import com.fasterxml.jackson.annotation.JsonIgnore;
 
 /**
- * A change in one piece of work: a demand, a Factory task or a rebuild. Sent by demand-coordinator, factory and launcher. All fields are operational: never a secret, a setting value or free text from a client.
+ * A change in one piece of work: a demand, a Factory task, a rebuild or an app. Sent by demand-coordinator, factory and launcher. All fields are operational: never a secret, a setting value or free text from a client.
  */
 @JsonPropertyOrder({
   WorkChangedPayload.JSON_PROPERTY_SOURCE,
@@ -37,7 +37,7 @@ import com.fasterxml.jackson.annotation.JsonIgnore;
   WorkChangedPayload.JSON_PROPERTY_REPO,
   WorkChangedPayload.JSON_PROPERTY_TITLE
 })
-@jakarta.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-29T15:06:41.650506+01:00[Africa/Casablanca]", comments = "Generator version: 7.23.0")
+@jakarta.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2027-01-01T01:21:01.203783900+01:00[Africa/Casablanca]", comments = "Generator version: 7.23.0")
 @com.fasterxml.jackson.annotation.JsonInclude(com.fasterxml.jackson.annotation.JsonInclude.Include.NON_NULL)
 public class WorkChangedPayload {
   /**
@@ -82,14 +82,16 @@ public class WorkChangedPayload {
   private SourceEnum source;
 
   /**
-   * What sort of work this is.
+   * What sort of work this is: a demand, a Factory task, a rebuild or an app.
    */
   public enum KindEnum {
     DEMAND(String.valueOf("demand")),
     
     TASK(String.valueOf("task")),
     
-    REBUILD(String.valueOf("rebuild"));
+    REBUILD(String.valueOf("rebuild")),
+    
+    APP(String.valueOf("app"));
 
     private String value;
 
@@ -220,7 +222,7 @@ public class WorkChangedPayload {
   }
 
   /**
-   * What sort of work this is.
+   * What sort of work this is: a demand, a Factory task, a rebuild or an app.
    * @return kind
    */
   @jakarta.annotation.Nonnull
@@ -245,7 +247,7 @@ public class WorkChangedPayload {
   }
 
   /**
-   * The demand id, the task code, or the component name.
+   * The demand id, the task code, the component name, or the app&#39;s functional name.
    * @return id
    */
   @jakarta.annotation.Nonnull

@@ -2,7 +2,7 @@
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "$id": "https://platform/contracts/launcher/setup-receipt",
   "title": "LauncherSetupReceipt",
-  "description": "The plan or the receipt of one production setup command `launcher` runs for one app (`launcher.setup-receipt/1`): `dns-records`, `vercel-project`, `github-secrets`, `vps-app-setup` or `error-reports`. One envelope for all five, plan and apply. Phase 7, production setup without hand steps (D174). Fulfils demand `conventions-20261222-contracts-phase7-provider-accounts-and-setup-receipts`.\n\n**Plan and apply.** `mode: plan` says what apply would do and writes nothing, so `writes` is empty. `mode: apply` lists in `writes` every write that was made, including those made before a failure. `ok`, `code` and `reason` give the outcome: `code` is a stable short code, `reason` one line.\n\n**No secret value ever appears.** A step about a secret has `secret: true`: its `target` is the secret's name, it has no `current` and no `wanted`, and its `result` is `set` or `kept` (in a plan: what apply would do), never the value. `result` is required on such a step when `ok` is true and the step is not the owner's. `reason`, `current`, `wanted` and `result` are scrubbed one-line text; no field may carry a token, a key or a password.\n\n**`error-reports`.** Makes the app's Sentry project or keeps the one that is there, turns its privacy settings on, sets the repository secret `SENTRY_DSN`, and declares `observe.errors` in app.yaml. Its secret step carries the name `SENTRY_DSN` and `set` or `kept`, never the address.\n\n**Owner steps.** Something no provider API can do is a step carrying `ownerStep` (what to do and a direct link). The launcher never performs it.\n\n**Hostnames.** On `dns-records`, every step `target` and write `target` is a host name, and names only the app's own hostnames. The schema checks the shape; that the name belongs to the app is the launcher's rule.\n\n**Conditional rules in this schema** (`if`/`then`; generated TypeScript, Python and Java types do not enforce them): `mode: plan` has empty `writes`; a `secret: true` step has no `current` or `wanted`, a name as `target` and `result` `set` or `kept`; `ok: true` requires `result` on every secret step that is not an owner step; on `error-reports` the only secret step target is `SENTRY_DSN`, and a step with that target is `secret: true`; `dns-records` targets are host names.",
+  "description": "The plan or the receipt of one production setup command `launcher` runs for one app (`launcher.setup-receipt/1`): `dns-records`, `vercel-project`, `github-secrets`, `vps-app-setup`, `error-reports` or `production-takedown`. One envelope for all six, plan and apply. Phase 7, production setup without hand steps (D174). Fulfils demand `conventions-20261222-contracts-phase7-provider-accounts-and-setup-receipts`.\n\n**Plan and apply.** `mode: plan` says what apply would do and writes nothing, so `writes` is empty. `mode: apply` lists in `writes` every write that was made, including those made before a failure. `ok`, `code` and `reason` give the outcome: `code` is a stable short code, `reason` one line.\n\n**No secret value ever appears.** A step about a secret has `secret: true`: its `target` is the secret's name, it has no `current` and no `wanted`, and its `result` is `set` or `kept` (in a plan: what apply would do), on `production-takedown` `would-remove` (plan) or `removed` (apply), never the value. `result` is required on such a step when `ok` is true and the step is not the owner's. `reason`, `current`, `wanted` and `result` are scrubbed one-line text; no field may carry a token, a key or a password.\n\n**`error-reports`.** Makes the app's Sentry project or keeps the one that is there, turns its privacy settings on, sets the repository secret `SENTRY_DSN`, and declares `observe.errors` in app.yaml. Its secret step carries the name `SENTRY_DSN` and `set` or `kept`, never the address.\n\n**`production-takedown`.** Removes what the platform made in production for one app. Its steps may be the owner's. A secret step carries the name of a repository secret and `would-remove` (plan) or `removed` (apply), never the value.\n\n**Owner steps.** Something no provider API can do is a step carrying `ownerStep` (what to do and a direct link). The launcher never performs it.\n\n**Hostnames.** On `dns-records`, every step `target` and write `target` is a host name, and names only the app's own hostnames. The schema checks the shape; that the name belongs to the app is the launcher's rule.\n\n**Conditional rules in this schema** (`if`/`then`; generated TypeScript, Python and Java types do not enforce them): `mode: plan` has empty `writes`; a `secret: true` step has no `current` or `wanted`, a name as `target` and `result` `set` or `kept`, except on `production-takedown`, where it is `would-remove` on a plan and `removed` on an apply; `ok: true` requires `result` on every secret step that is not an owner step; on `error-reports` the only secret step target is `SENTRY_DSN`, and a step with that target is `secret: true`; `dns-records` targets are host names.",
   "type": "object",
   "required": ["app", "command", "mode", "steps", "ok", "code", "reason", "writes"],
   "additionalProperties": false,
@@ -14,8 +14,8 @@
     },
     "command": {
       "type": "string",
-      "enum": ["dns-records", "vercel-project", "github-secrets", "vps-app-setup", "error-reports"],
-      "description": "Which setup command ran. `error-reports` makes the app's Sentry project or keeps the one that is there, turns its privacy settings on, sets the repository secret `SENTRY_DSN`, and declares `observe.errors` in app.yaml."
+      "enum": ["dns-records", "vercel-project", "github-secrets", "vps-app-setup", "error-reports", "production-takedown"],
+      "description": "Which setup command ran. `error-reports` makes the app's Sentry project or keeps the one that is there, turns its privacy settings on, sets the repository secret `SENTRY_DSN`, and declares `observe.errors` in app.yaml. `production-takedown`: removes what the platform made in production for one app. Its steps may be the owner's."
     },
     "mode": {
       "type": "string",
@@ -63,7 +63,7 @@
             "type": "string",
             "maxLength": 300,
             "pattern": "^[^\\r\\n]*$",
-            "description": "What happened to the step. `set` or `kept` on a secret step."
+            "description": "What happened to the step. On a secret step `set` or `kept`; on `production-takedown` `would-remove` (plan) or `removed` (apply)."
           },
           "ownerStep": {
             "type": "object",
@@ -92,7 +92,7 @@
           "not": { "anyOf": [{ "required": ["current"] }, { "required": ["wanted"] }] },
           "properties": {
             "target": { "pattern": "^[A-Za-z_][A-Za-z0-9_.-]{0,99}$" },
-            "result": { "enum": ["set", "kept"] }
+            "result": { "enum": ["set", "kept", "would-remove", "removed"] }
           }
         }
       }
@@ -179,6 +179,33 @@
           }
         }
       }
+    },
+    {
+      "if": { "properties": { "command": { "const": "production-takedown" } }, "required": ["command"] },
+      "else": { "properties": { "steps": { "items": {
+        "if": { "properties": { "secret": { "const": true } }, "required": ["secret"] },
+        "then": { "properties": { "result": {"enum": ["set", "kept"]} } }
+      } } } }
+    },
+    {
+      "if": { "allOf": [
+        { "properties": { "command": { "const": "production-takedown" } }, "required": ["command"] },
+        { "properties": { "mode": { "const": "plan" } }, "required": ["mode"] }
+      ] },
+      "then": { "properties": { "steps": { "items": {
+        "if": { "properties": { "secret": { "const": true } }, "required": ["secret"] },
+        "then": { "properties": { "result": {"const": "would-remove"} } }
+      } } } }
+    },
+    {
+      "if": { "allOf": [
+        { "properties": { "command": { "const": "production-takedown" } }, "required": ["command"] },
+        { "properties": { "mode": { "const": "apply" } }, "required": ["mode"] }
+      ] },
+      "then": { "properties": { "steps": { "items": {
+        "if": { "properties": { "secret": { "const": true } }, "required": ["secret"] },
+        "then": { "properties": { "result": {"const": "removed"} } }
+      } } } }
     },
     {
       "if": { "properties": { "command": { "const": "dns-records" } }, "required": ["command"] },

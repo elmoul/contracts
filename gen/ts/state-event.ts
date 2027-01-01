@@ -464,7 +464,7 @@ export interface WorkChangedEvent {
   origin?: Origin;
 }
 /**
- * A change in one piece of work: a demand, a Factory task or a rebuild. Sent by demand-coordinator, factory and launcher. All fields are operational: never a secret, a setting value or free text from a client.
+ * A change in one piece of work: a demand, a Factory task, a rebuild or an app. Sent by demand-coordinator, factory and launcher. All fields are operational: never a secret, a setting value or free text from a client.
  */
 export interface WorkChangedPayload {
   /**
@@ -472,11 +472,11 @@ export interface WorkChangedPayload {
    */
   source: "demand-coordinator" | "factory" | "launcher";
   /**
-   * What sort of work this is.
+   * What sort of work this is: a demand, a Factory task, a rebuild or an app.
    */
-  kind: "demand" | "task" | "rebuild";
+  kind: "demand" | "task" | "rebuild" | "app";
   /**
-   * The demand id, the task code, or the component name.
+   * The demand id, the task code, the component name, or the app's functional name.
    */
   id: string;
   /**

@@ -22,7 +22,7 @@ SCHEMAS = ROOT / "schemas" / "launcher"
 sys.path.insert(0, str(ROOT / "gen" / "python"))
 
 GROUPS = ["provider-account", "setup-receipt"]
-COMMANDS = ["dns-records", "vercel-project", "github-secrets", "vps-app-setup", "error-reports"]
+COMMANDS = ["dns-records", "vercel-project", "github-secrets", "vps-app-setup", "error-reports", "production-takedown"]
 PATH_FIELDS = ["tokenFile", "apiKeyFile", "secretKeyFile", "registryTokenFile", "sshKey"]
 
 # Obviously fake, built at run time so no secret scanner reads this file as holding one.

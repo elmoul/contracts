@@ -675,6 +675,11 @@ def check_work_changed(schema: dict) -> None:
         doc = json.loads((fixtures / f"work-changed-{kind}.json").read_text(encoding="utf-8"))
         assert doc["payload"]["kind"] == kind
         expect_valid(schema, doc, f"work.changed: {kind} fixture")
+    for state, attention, ended in (("deleting", "none", False), ("deleted", "none", True), ("delete-failed", "failed", True)):
+        doc = json.loads((fixtures / f"work-changed-app-{state}.json").read_text(encoding="utf-8"))
+        got = doc["payload"]
+        assert (got["kind"], got["state"], got["attention"], got["ended"]) == ("app", state, attention, ended)
+        expect_valid(schema, doc, f"work.changed: app {state} fixture")
     expect_valid(schema, {**work_changed(), "origin": "host"}, "work.changed: with origin")
     expect_valid(schema, work_changed(id="i" * 200, state="s" * 60, title="t" * 200), "work.changed: longest id, state and title")
     for field in ("source", "kind", "id", "state", "attention", "ended"):

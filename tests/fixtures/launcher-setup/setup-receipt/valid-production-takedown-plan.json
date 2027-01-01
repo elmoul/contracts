@@ -1,0 +1,23 @@
+{
+  "app": "foodex",
+  "command": "production-takedown",
+  "mode": "plan",
+  "steps": [
+    {
+      "action": "remove-project",
+      "target": "foodex",
+      "secret": false,
+      "current": "project foodex"
+    },
+    {
+      "action": "remove-secret",
+      "target": "SENTRY_DSN",
+      "secret": true,
+      "result": "would-remove"
+    }
+  ],
+  "ok": true,
+  "code": "ok",
+  "reason": "Plan made.",
+  "writes": []
+}

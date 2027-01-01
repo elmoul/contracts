@@ -1,0 +1,29 @@
+{
+  "app": "foodex",
+  "command": "production-takedown",
+  "mode": "apply",
+  "steps": [
+    {
+      "action": "remove-project",
+      "target": "foodex",
+      "secret": false,
+      "current": "project foodex"
+    },
+    {
+      "action": "remove-secret",
+      "target": "SENTRY_DSN",
+      "secret": true,
+      "result": "removed"
+    }
+  ],
+  "ok": true,
+  "code": "ok",
+  "reason": "Done.",
+  "writes": [
+    {
+      "what": "secret-removed",
+      "target": "SENTRY_DSN",
+      "at": "2027-01-01T10:00:00Z"
+    }
+  ]
+}

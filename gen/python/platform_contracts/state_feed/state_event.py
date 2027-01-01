@@ -395,6 +395,7 @@ class Kind(StrEnum):
     demand = 'demand'
     task = 'task'
     rebuild = 'rebuild'
+    app = 'app'
 
 
 class Attention(StrEnum):
@@ -409,9 +410,13 @@ class WorkChangedPayload(BaseModel):
         extra='forbid',
     )
     source: Source = Field(..., description='The functional name of the sender.')
-    kind: Kind = Field(..., description='What sort of work this is.')
+    kind: Kind = Field(
+        ...,
+        description='What sort of work this is: a demand, a Factory task, a rebuild or an app.',
+    )
     id: constr(min_length=1, max_length=200) = Field(
-        ..., description='The demand id, the task code, or the component name.'
+        ...,
+        description="The demand id, the task code, the component name, or the app's functional name.",
     )
     state: constr(pattern=r'^[a-z0-9]+(-[a-z0-9]+)*$', max_length=60) = Field(
         ...,

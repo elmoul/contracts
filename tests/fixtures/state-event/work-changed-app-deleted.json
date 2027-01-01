@@ -1,0 +1,12 @@
+{
+  "type": "work.changed",
+  "timestamp": "2027-01-01T12:00:00Z",
+  "payload": {
+    "source": "launcher",
+    "kind": "app",
+    "id": "foodex",
+    "state": "deleted",
+    "attention": "none",
+    "ended": true
+  }
+}

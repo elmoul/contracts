@@ -15,6 +15,15 @@ Fixes/clarifications bump patch.
 
 ## [Unreleased]
 
+## v0.110.0 - 2027-01-01
+
+**An app event and the takedown receipt** (version 0.110.0). Fulfils demand `conventions-20270101-contracts-an-app-event-and-the-takedown-receipt`. Java, TypeScript and Python versions at 0.110.0. Additive (minor).
+
+- **Added** `kind` `app` to `state.event` `work.changed`. Its `id` is the app's functional name.
+- **Added** command `production-takedown` to `launcher/setup-receipt`: removes what the platform made in production for one app. Its steps may be the owner's.
+- On that command a secret step's `result` is `would-remove` (plan) or `removed` (apply). The other commands stay `set` or `kept`. **The generated types do not hold these rules.**
+- A reader that matches `kind` or `command` exhaustively needs the new value before a producer sends it.
+
 ## v0.109.0 - 2026-12-31
 
 **A Sentry account and the `error-reports` set-up command** (version 0.109.0). Fulfils demand `conventions-20261231-contracts-a-sentry-account-and-the-error-reports-command`. Java, TypeScript and Python versions at 0.109.0. Additive (minor).

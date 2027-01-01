@@ -1,0 +1,41 @@
+{
+  "app": "foodex",
+  "command": "production-takedown",
+  "mode": "apply",
+  "steps": [
+    {
+      "action": "remove-secret",
+      "target": "SENTRY_DSN",
+      "secret": true,
+      "result": "removed"
+    },
+    {
+      "action": "remove-directory",
+      "target": "/srv/apps/foodex",
+      "secret": false,
+      "ownerStep": {
+        "instruction": "Delete the app directory on the server.",
+        "link": "https://example.com/servers"
+      }
+    },
+    {
+      "action": "revoke-key",
+      "target": "DEPLOY_KEY",
+      "secret": true,
+      "ownerStep": {
+        "instruction": "Revoke the key by hand.",
+        "link": "https://example.com/keys"
+      }
+    }
+  ],
+  "ok": true,
+  "code": "ok",
+  "reason": "Done.",
+  "writes": [
+    {
+      "what": "secret-removed",
+      "target": "SENTRY_DSN",
+      "at": "2027-01-01T10:00:00Z"
+    }
+  ]
+}

@@ -1,0 +1,17 @@
+{
+  "app": "foodex",
+  "command": "github-secrets",
+  "mode": "apply",
+  "steps": [
+    {
+      "action": "remove-secret",
+      "target": "SENTRY_DSN",
+      "secret": true,
+      "result": "removed"
+    }
+  ],
+  "ok": true,
+  "code": "ok",
+  "reason": "Done.",
+  "writes": []
+}

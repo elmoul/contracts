@@ -681,7 +681,7 @@ components:
     WorkChangedPayload:
       type: object
       x-class-extra-annotation: "@com.fasterxml.jackson.annotation.JsonInclude(com.fasterxml.jackson.annotation.JsonInclude.Include.NON_NULL)"
-      description: "A change in one piece of work: a demand, a Factory task or a rebuild. Sent by demand-coordinator, factory and launcher. All fields are operational: never a secret, a setting value or free text from a client."
+      description: "A change in one piece of work: a demand, a Factory task, a rebuild or an app. Sent by demand-coordinator, factory and launcher. All fields are operational: never a secret, a setting value or free text from a client."
       required: ["source", "kind", "id", "state", "attention", "ended"]
       properties:
         source:
@@ -690,13 +690,13 @@ components:
           description: "The functional name of the sender."
         kind:
           type: "string"
-          enum: ["demand", "task", "rebuild"]
-          description: "What sort of work this is."
+          enum: ["demand", "task", "rebuild", "app"]
+          description: "What sort of work this is: a demand, a Factory task, a rebuild or an app."
         id:
           type: "string"
           minLength: 1
           maxLength: 200
-          description: "The demand id, the task code, or the component name."
+          description: "The demand id, the task code, the component name, or the app's functional name."
         state:
           type: "string"
           maxLength: 60

@@ -1,0 +1,28 @@
+{
+  "app": "foodex",
+  "command": "production-takedown",
+  "mode": "apply",
+  "steps": [
+    {
+      "action": "remove-secret",
+      "target": "SENTRY_DSN",
+      "secret": true,
+      "result": "removed"
+    },
+    {
+      "action": "remove-secret",
+      "target": "DEPLOY_KEY",
+      "secret": true
+    }
+  ],
+  "ok": false,
+  "code": "provider-error",
+  "reason": "The provider refused the removal.",
+  "writes": [
+    {
+      "what": "secret-removed",
+      "target": "SENTRY_DSN",
+      "at": "2027-01-01T10:00:00Z"
+    }
+  ]
+}
