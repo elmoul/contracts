@@ -15,6 +15,17 @@ Fixes/clarifications bump patch.
 
 ## [Unreleased]
 
+## v0.111.0 - 2027-01-01
+
+**A project delete for an app no Harvest made, and a project that is kept** (version 0.111.0). Fulfils demand `conventions-20270101-contracts-a-project-delete-for-an-app-no-harvest-made`. Java, TypeScript and Python versions at 0.111.0. Additive (minor).
+
+- **Added** `onboarded` (only `true`) to `youtrack/planner.project-delete-request`: the app was onboarded, and `harvestId` is absent. Exactly one of the two is sent.
+- **Added** `keepProject` (only `true`) to the same request, for both kinds of app: the planner only lets the project go. Without it the project is deleted as before.
+- **Added** outcome `kept` to `youtrack/planner.project-delete-response`, with `deletedIssues` 0, sent only when keeping was asked.
+- **Added** refusal reasons `key-unknown` and `key-of-another-app`, for an onboarded app.
+- **The generated types do not hold the either-or nor the 0 on `kept`.** `harvestId` is now optional in the TypeScript and Python types: a planner that re-pins must check for it. These two shapes have no Java class.
+- The request is closed: the planner re-pins before Factory sends a new field.
+
 ## v0.110.0 - 2027-01-01
 
 **An app event and the takedown receipt** (version 0.110.0). Fulfils demand `conventions-20270101-contracts-an-app-event-and-the-takedown-receipt`. Java, TypeScript and Python versions at 0.110.0. Additive (minor).

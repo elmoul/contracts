@@ -12,12 +12,15 @@ class Outcome(StrEnum):
     deleted = 'deleted'
     already_absent = 'already-absent'
     refused = 'refused'
+    kept = 'kept'
 
 
 class Reason(StrEnum):
     not_brief_created = 'not-brief-created'
     name_mismatch = 'name-mismatch'
     youtrack_refused = 'youtrack-refused'
+    key_unknown = 'key-unknown'
+    key_of_another_app = 'key-of-another-app'
 
 
 class PlannerProjectDeleteResponse(BaseModel):
@@ -30,16 +33,16 @@ class PlannerProjectDeleteResponse(BaseModel):
     )
     outcome: Outcome = Field(
         ...,
-        description='`deleted`: the project and its issues are gone. `already-absent`: the tracker no longer has the project (a repeat call or an earlier delete), so the delete is idempotent and counts as success. `refused`: nothing was deleted; see `reason`.',
+        description="`deleted`: the project and its issues are gone. `already-absent`: the tracker no longer has the project (a repeat call or an earlier delete), so the delete is idempotent and counts as success. `refused`: nothing was deleted or let go; see `reason`. `kept`: the request asked to keep the project; the planner's records and deliveries for the key have ended, and the project and its issues are untouched. A repeat answers `kept` again.",
     )
     deletedIssues: conint(ge=0) = Field(
         ...,
-        description='How many issues were deleted with the project; 0 for `already-absent` and `refused`. It lets the owner see what the act removed.',
+        description='How many issues were deleted with the project; 0 for `already-absent`, `refused` and `kept`. It lets the owner see what the act removed.',
     )
     at: AwareDatetime = Field(
         ..., description='When the planner decided the outcome. Carries a UTC offset.'
     )
     reason: Reason | None = Field(
         None,
-        description='Present exactly when `outcome` is `refused`. `not-brief-created`: the planner did not create this project from a brief (or `harvestId` does not match), so it will not delete it. `name-mismatch`: `confirmName` differs from `appName`. `youtrack-refused`: the tracker rejected the deletion (permission or state).',
+        description="Present exactly when `outcome` is `refused`. `not-brief-created`: the planner did not create this project from a brief (or `harvestId` does not match), so it will not delete it. `name-mismatch`: `confirmName` differs from `appName`, or, for a project created from a brief, `appName` is not the name recorded for it. `youtrack-refused`: the tracker rejected the deletion (permission or state). `key-unknown`: the app was onboarded and the planner does not know the key. `key-of-another-app`: the app was onboarded, and by the planner's records the key belongs to another app or to one born from a Harvest.",
     )

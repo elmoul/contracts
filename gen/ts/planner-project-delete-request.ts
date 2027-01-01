@@ -6,23 +6,31 @@
  */
 
 /**
- * The `backlog-planner` request body to delete, for good, a YouTrack project the planner created from a Harvest brief. It is the owner's act (the owner deletes the app, ruling 2026-12-18), relayed by Factory. The planner refuses unless the project was brief-created and `confirmName` equals `appName`. Rule no schema can state: `confirmName` must equal `appName` exactly; the planner checks it and answers `refused` with reason `name-mismatch`, and the conformance test checks the pair. Success and refusal are both `planner.project-delete-response` in `{"data": ...}`; transport and validation failures are `{"error": <planner.error>}`.
+ * The `backlog-planner` request body to end a YouTrack project of an app the owner deletes: deleted for good, or kept and only let go (`keepProject`). It is the owner's act (the owner deletes the app, ruling 2026-12-18), relayed by Factory. **Two kinds of app, exactly one per request, held by this schema (`if`/`then`; the generated types do not hold it).** An app born from a Harvest: `harvestId` is present and `onboarded` absent; the planner refuses unless it created the project from that brief. An app that was onboarded and that no Harvest made: `onboarded` is true and `harvestId` absent; the planner refuses a key it does not know or knows as another app's. Rule no schema can state: `confirmName` must equal `appName` exactly; the planner checks it and answers `refused` with reason `name-mismatch`, and the conformance test checks the pair. Success and refusal are both `planner.project-delete-response` in `{"data": ...}`; transport and validation failures are `{"error": <planner.error>}`.
  */
 export interface PlannerProjectDeleteRequest {
   /**
-   * The tracker project to delete; same form as `planner.brief-project-request.projectKey` (the planner upper-cases it). It names the target.
+   * The tracker project to delete or let go; same form as `planner.brief-project-request.projectKey` (the planner upper-cases it). It names the target.
    */
   projectKey: string;
   /**
-   * The name of the app the project belongs to, as Factory holds it. The planner compares it with the name it recorded when it created the project, so a key reused for another app is not deleted.
+   * The name of the app the project belongs to, as Factory holds it. The planner compares it with the name it recorded for the project, where it has one, so a key reused for another app is not deleted.
    */
   appName: string;
   /**
-   * The id of the Harvest brief the project was created from (`planner.brief-project-request.briefId`). It is how the planner proves the project is brief-created and ties the delete to one origin.
+   * The id of the Harvest brief the project was created from (`planner.brief-project-request.briefId`). It is how the planner proves the project is brief-created and ties the delete to one origin. Required unless `onboarded` is true, and then absent.
    */
-  harvestId: string;
+  harvestId?: string;
   /**
-   * The app name the owner typed to confirm the destructive act. It must equal `appName` exactly; a mismatch is refused (`name-mismatch`) so a mistaken or scripted call cannot delete a project.
+   * True when the app was onboarded and no Harvest made it; `harvestId` is then absent. Left out for an app born from a Harvest; false is refused.
+   */
+  onboarded?: true;
+  /**
+   * True to keep the YouTrack project: the planner only lets it go. Its own records and deliveries for the key end; the project and its issues stay, unwritten. Left out, the project is deleted for good; false is refused. Allowed for both kinds of app.
+   */
+  keepProject?: true;
+  /**
+   * The app name the owner typed to confirm the act, also when the project is kept. It must equal `appName` exactly; a mismatch is refused (`name-mismatch`) so a mistaken or scripted call cannot delete or let go a project.
    */
   confirmName: string;
   /**

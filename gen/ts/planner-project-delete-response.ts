@@ -6,19 +6,19 @@
  */
 
 /**
- * The `data` payload of the answer to a planner project delete (`{"data": <this>}`), for both a performed delete and a refusal. A refusal is an answer, not a transport error, so Factory can show the reason; transport and validation failures stay `{"error": <planner.error>}`. Request: `planner.project-delete-request`.
+ * The `data` payload of the answer to a planner project delete (`{"data": <this>}`), for a performed delete, a project kept and let go, and a refusal. A refusal is an answer, not a transport error, so Factory can show the reason; transport and validation failures stay `{"error": <planner.error>}`. Request: `planner.project-delete-request`. Rules across the two that no schema can state: `kept` answers only a request with `keepProject`, `deleted` only one without it; `key-unknown` and `key-of-another-app` answer only a request with `onboarded`, `not-brief-created` only one with `harvestId`. In this schema (`if`/`then`; the generated types do not hold it): `reason` exactly on `refused`, and `deletedIssues` 0 on `kept`.
  */
-export interface PlannerProjectDeleteResponse {
+export type PlannerProjectDeleteResponse = {
   /**
    * The project the answer is about, in the planner's stored upper-case form, so the caller can match it to its request.
    */
   projectKey: string;
   /**
-   * `deleted`: the project and its issues are gone. `already-absent`: the tracker no longer has the project (a repeat call or an earlier delete), so the delete is idempotent and counts as success. `refused`: nothing was deleted; see `reason`.
+   * `deleted`: the project and its issues are gone. `already-absent`: the tracker no longer has the project (a repeat call or an earlier delete), so the delete is idempotent and counts as success. `refused`: nothing was deleted or let go; see `reason`. `kept`: the request asked to keep the project; the planner's records and deliveries for the key have ended, and the project and its issues are untouched. A repeat answers `kept` again.
    */
-  outcome: "deleted" | "already-absent" | "refused";
+  outcome: "deleted" | "already-absent" | "refused" | "kept";
   /**
-   * How many issues were deleted with the project; 0 for `already-absent` and `refused`. It lets the owner see what the act removed.
+   * How many issues were deleted with the project; 0 for `already-absent`, `refused` and `kept`. It lets the owner see what the act removed.
    */
   deletedIssues: number;
   /**
@@ -26,7 +26,7 @@ export interface PlannerProjectDeleteResponse {
    */
   at: string;
   /**
-   * Present exactly when `outcome` is `refused`. `not-brief-created`: the planner did not create this project from a brief (or `harvestId` does not match), so it will not delete it. `name-mismatch`: `confirmName` differs from `appName`. `youtrack-refused`: the tracker rejected the deletion (permission or state).
+   * Present exactly when `outcome` is `refused`. `not-brief-created`: the planner did not create this project from a brief (or `harvestId` does not match), so it will not delete it. `name-mismatch`: `confirmName` differs from `appName`, or, for a project created from a brief, `appName` is not the name recorded for it. `youtrack-refused`: the tracker rejected the deletion (permission or state). `key-unknown`: the app was onboarded and the planner does not know the key. `key-of-another-app`: the app was onboarded, and by the planner's records the key belongs to another app or to one born from a Harvest.
    */
-  reason?: "not-brief-created" | "name-mismatch" | "youtrack-refused";
-}
+  reason?: "not-brief-created" | "name-mismatch" | "youtrack-refused" | "key-unknown" | "key-of-another-app";
+};
